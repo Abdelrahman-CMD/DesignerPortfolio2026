@@ -60,16 +60,16 @@ test("direction color and contour isolate the same lower brain region", () => {
 
 test("editorial index anchors previews inside each link without vertical travel", () => {
   assert.doesNotMatch(home, /--preview-offset|alignPreview/);
-  assert.match(home, /key=\{previewProject === project.slug \? "active" : "idle"\} className="more-work-mosaic"/);
+  assert.doesNotMatch(home, /more-work-mosaic/);
   assert.match(css, /grid-template-columns: 2rem minmax\(0, 1fr\) 19rem 2rem/);
   assert.match(css, /\.more-work-preview \{ display: none; \}/);
-  assert.match(home, /duration: 0\.42/);
+  assert.match(css, /transition: opacity 450ms ease/);
 });
 
 test("project index pairs case details with localized notes and restrained title marking", () => {
   assert.match(home, /src=\{project.previewImage\}/);
   assert.match(home, /className="more-work-note">\{project.note\[locale\]\}/);
-  assert.match(home, /project.previewPosition, -1/);
+  assert.match(home, /objectPosition: project.previewPosition/);
   assert.match(css, /\.more-work-title-text \{[^}]*text-decoration-thickness: 1px/);
   assert.match(css, /\.more-work-preview-frame \{ display: grid; gap: 0\.5rem; position: relative/);
 });

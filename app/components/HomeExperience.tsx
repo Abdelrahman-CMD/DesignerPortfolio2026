@@ -661,39 +661,6 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
   const [isMindTouchReady, setIsMindTouchReady] = useState(false);
   const [activeNav, setActiveNav] = useState("");
   const [previewProject, setPreviewProject] = useState<string | null>(null);
-  const moreWorkRef = useRef<HTMLDivElement>(null);
-
-  useLayoutEffect(() => {
-    if (!window.matchMedia("(min-width: 721px) and (hover: hover) and (pointer: fine)").matches
-      || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const frame = moreWorkRef.current?.querySelector<HTMLElement>(".more-work-preview-frame.is-active");
-    const canvas = frame?.querySelector<HTMLCanvasElement>(".more-work-mosaic");
-    const image = frame?.querySelector<HTMLImageElement>(".more-work-preview-image img");
-    const project = moreProjects.find((item) => item.slug === previewProject);
-    if (!canvas || !image || !project) return;
-
-    const mosaic = createStoryMosaic(canvas, image, image.currentSrc || project.previewImage, project.previewPosition, -1);
-    const reveal = { progress: 0 };
-    mosaic.prepare();
-    mosaic.render(0, 0);
-    const tween = gsap.to(reveal, {
-      progress: 1,
-      duration: 0.42,
-      ease: "power2.out",
-      onUpdate: () => mosaic.render(reveal.progress, 0),
-      onComplete: () => {
-        image.style.opacity = "1";
-        canvas.style.opacity = "0";
-        mosaic.dispose();
-      },
-    });
-    return () => {
-      tween.kill();
-      mosaic.dispose();
-      image.style.opacity = "1";
-      canvas.style.opacity = "0";
-    };
-  }, [previewProject]);
   const [flippedNotes, setFlippedNotes] = useState<number[]>([]);
   const noteJokes = locale === "en"
     ? ["The brief was clear. Until we started asking questions.", "On paper, it was three screens.", "I was sure it worked. Good thing we tested it.", "Filename: final_final_really_this_time_v8."]
@@ -2601,7 +2568,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
           <p className="section-kicker"><span>+</span> {locale === "en" ? "Further explorations" : "Andere perspectieven"}</p>
           <h2 id="more-work-title">{locale === "en" ? "More projects" : "Meer projecten"}</h2>
         </header>
-        <div className="more-work-layout" ref={moreWorkRef}>
+        <div className="more-work-layout">
           <div className="more-work-list"
             onMouseLeave={(event) => { if (!event.currentTarget.matches(":focus-within")) setPreviewProject(null); }}
             onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPreviewProject(null); }}>
@@ -2621,7 +2588,6 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
                     <span className={`more-work-preview-frame${previewProject === project.slug ? " is-active" : ""}`}>
                       <span className="more-work-preview-image" style={{ background: project.bg }}>
                         <Image src={project.previewImage} alt="" fill sizes="(max-width: 980px) 192px, 304px" style={{ objectFit: "cover", objectPosition: project.previewPosition }} />
-                        <canvas key={previewProject === project.slug ? "active" : "idle"} className="more-work-mosaic" width="1" height="1" aria-hidden="true" />
                       </span>
                       <span className="more-work-note">{project.note[locale]}</span>
                     </span>
