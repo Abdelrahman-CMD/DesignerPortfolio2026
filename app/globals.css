@@ -5601,7 +5601,9 @@ html.is-cta-captured a { cursor: none !important; }
     outline-offset: 2px;
   }
   .mind-touch-detail {
-    min-height: 8.8rem;
+    height: fit-content;
+    align-self: start;
+    min-height: 0;
     padding: 1rem;
     border: 1px solid color-mix(in srgb, var(--zone-color) 46%, transparent);
     border-radius: 1rem;
@@ -5796,7 +5798,7 @@ html.is-cta-captured a { cursor: none !important; }
     margin-top: var(--space-4);
   }
   .mind-touch-tab { min-height: 3rem; font-size: var(--type-micro); }
-  .mind-touch-detail { min-height: 9.6rem; padding: 1rem; }
+  .mind-touch-detail { min-height: 0; padding: 1rem; }
   .mind-touch-detail strong { font-size: var(--type-sub); }
   .mind-touch-detail p { max-width: 30rem; font-size: var(--type-label); }
   .manifesto { display: block; min-height: 110vh; padding: var(--space-10) var(--space-2); }
@@ -5958,7 +5960,7 @@ html.is-cta-captured a { cursor: none !important; }
   color: var(--zone-ink);
 }
 .mind-touch-detail {
-    min-height: 8.5rem;
+    min-height: 0;
     padding: 1rem;
     border: 1px solid color-mix(in srgb, var(--zone-color) 46%, transparent);
     border-radius: 1rem;
@@ -9839,7 +9841,7 @@ html.is-cta-captured a { cursor: none !important; }
   }
 
   .mind-touch-detail {
-    min-height: 8.75rem;
+    min-height: 0;
   }
 
   .mind-brain-dots {
@@ -10901,10 +10903,10 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
   .mind-brain-contours { display: block; }
   .mind-brain-region { display: none; }
   .mind-brain-contours image:not(.is-active) { opacity: 0.18; }
-  .mind-touch-detail { min-height: 13rem; }
+  .mind-touch-detail { min-height: 0; }
 }
 @media (max-width: 420px) {
-  .mind-touch-detail { min-height: 16rem; }
+  .mind-touch-detail { min-height: 0; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 720px), (prefers-reduced-motion: no-preference) and (hover: none), (prefers-reduced-motion: no-preference) and (pointer: coarse) {
   .mind-brain-contours[data-intro="seen"] image {
