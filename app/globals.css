@@ -11222,13 +11222,13 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
 }
 .hero-feedback-preview .mind-title-line:nth-child(2),
 .hero-feedback-preview .mind-title-line:nth-child(3) { padding-left: 0; }
-.localized-surface[data-locale="nl"] .hero-feedback-preview .mind-title-line:nth-child(2) {
+.hero-feedback-preview .mind-title-line:nth-child(2) {
   font-size: min(1em, 10.8cqi);
   white-space: nowrap;
 }
 .hero-feedback-preview .mind-title-handwrite {
   font-size: 1.12em;
-  padding: 0.02em 0.04em 0.04em 0;
+  padding: 0.02em 0.04em 0.22em 0;
   letter-spacing: 0;
 }
 .hero-feedback-preview .mind-hero-lede {
