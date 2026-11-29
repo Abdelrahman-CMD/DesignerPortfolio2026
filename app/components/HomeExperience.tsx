@@ -153,6 +153,39 @@ const projects = [
 ] as const;
 
 const projectCount = String(projects.length).padStart(2, "0");
+const featuredProjects = projects.slice(0, 3);
+const projectIndexDetails: Record<string, {
+  previewImage: string;
+  previewPosition: string;
+  note: { nl: string; en: string };
+}> = {
+  "hijaman-cups": {
+    previewImage: "/projects/hijama-2026/faq-desktop.webp",
+    previewPosition: "center 22%",
+    note: { nl: "eerst de vragen, dan contact", en: "questions first, contact next" },
+  },
+  bayn: {
+    previewImage: "/projects/bayn-2026/article-desktop.webp",
+    previewPosition: "center 4%",
+    note: { nl: "lokale kennis, geen ruis", en: "local knowledge, less noise" },
+  },
+  atotz: {
+    previewImage: "/projects/live/atotz/bewijs-2-sectorroutes.jpg",
+    previewPosition: "center",
+    note: { nl: "één week, acht sectoren", en: "one week, eight sectors" },
+  },
+  guidance: {
+    previewImage: "/projects/guidance-2026/plans-desktop.webp",
+    previewPosition: "center 12%",
+    note: { nl: "kiezen begint bij overzicht", en: "clarity before choosing" },
+  },
+  ayn: {
+    previewImage: "/projects/ayn-2026/detail-desktop.webp",
+    previewPosition: "center 8%",
+    note: { nl: "meer dan een boek kiezen", en: "more than choosing a book" },
+  },
+};
+const moreProjects = projects.slice(3).map((project) => ({ ...project, ...projectIndexDetails[project.slug] }));
 const heroCtaRingCopy = {
   nl: {
     idle: "SCROLL OR PRESS · SCROLL OR PRESS · ",
@@ -627,6 +660,40 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
   };
   const [isMindTouchReady, setIsMindTouchReady] = useState(false);
   const [activeNav, setActiveNav] = useState("");
+  const [previewProject, setPreviewProject] = useState<string | null>(null);
+  const moreWorkRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    if (!window.matchMedia("(min-width: 721px) and (hover: hover) and (pointer: fine)").matches
+      || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const frame = moreWorkRef.current?.querySelector<HTMLElement>(".more-work-preview-frame.is-active");
+    const canvas = frame?.querySelector<HTMLCanvasElement>(".more-work-mosaic");
+    const image = frame?.querySelector<HTMLImageElement>(".more-work-preview-image img");
+    const project = moreProjects.find((item) => item.slug === previewProject);
+    if (!canvas || !image || !project) return;
+
+    const mosaic = createStoryMosaic(canvas, image, image.currentSrc || project.previewImage, project.previewPosition, -1);
+    const reveal = { progress: 0 };
+    mosaic.prepare();
+    mosaic.render(0, 0);
+    const tween = gsap.to(reveal, {
+      progress: 1,
+      duration: 0.42,
+      ease: "power2.out",
+      onUpdate: () => mosaic.render(reveal.progress, 0),
+      onComplete: () => {
+        image.style.opacity = "1";
+        canvas.style.opacity = "0";
+        mosaic.dispose();
+      },
+    });
+    return () => {
+      tween.kill();
+      mosaic.dispose();
+      image.style.opacity = "1";
+      canvas.style.opacity = "0";
+    };
+  }, [previewProject]);
   const [flippedNotes, setFlippedNotes] = useState<number[]>([]);
   const noteJokes = locale === "en"
     ? ["The brief was clear. Until we started asking questions.", "On paper, it was three screens.", "I was sure it worked. Good thing we tested it.", "Filename: final_final_really_this_time_v8."]
@@ -2116,7 +2183,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
       </header>
 
       <section
-        className="mind-hero"
+        className="mind-hero hero-feedback-preview"
         id="top"
         data-nav-theme="light"
         data-active-zone={activeMindZone ?? "idle"}
@@ -2218,6 +2285,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
                       <image
                         key={zone.id}
                         href={`/about/brain-mask-${zone.id}.png`}
+                        data-zone={zone.id}
                         width="261"
                         height="233"
                         preserveAspectRatio="none"
@@ -2464,7 +2532,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
         </header>
 
         <div className="project-grid">
-          {projects.map((project) => (
+          {featuredProjects.map((project) => (
             <article
               className={`project-entry project-${project.slug}`}
               key={project.slug}
@@ -2525,6 +2593,44 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
               ) : null}
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="more-work" aria-labelledby="more-work-title" data-nav-theme="light" data-nav-key="werk">
+        <header className="more-work-heading">
+          <p className="section-kicker"><span>+</span> {locale === "en" ? "Further explorations" : "Andere perspectieven"}</p>
+          <h2 id="more-work-title">{locale === "en" ? "More projects" : "Meer projecten"}</h2>
+        </header>
+        <div className="more-work-layout" ref={moreWorkRef}>
+          <div className="more-work-list"
+            onMouseLeave={(event) => { if (!event.currentTarget.matches(":focus-within")) setPreviewProject(null); }}
+            onBlurCapture={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setPreviewProject(null); }}>
+            {moreProjects.map((project) => (
+              <article className={`more-work-row${previewProject === project.slug ? " is-active" : ""}`} key={project.slug}
+                onMouseEnter={() => setPreviewProject(project.slug)} onFocusCapture={() => setPreviewProject(project.slug)}>
+                <a className="more-work-link" href={localeHref(project.href, locale)}
+                  onKeyDown={(event) => { if (event.key === "Escape") setPreviewProject(null); }}>
+                  <span className="more-work-number">{project.number}</span>
+                  <span className="more-work-mobile-image"><Image src={project.image} alt="" fill sizes="72px" style={{ objectFit: "cover" }} /></span>
+                  <span className="more-work-copy">
+                    <strong><span className="more-work-title-text">{project.name}</span></strong>
+                    <span>{translateText(locale, project.title)}</span>
+                    <small>{locale === "en" ? (project.category === "Klantproject" ? "Live client project" : "Independent concept") : (project.category === "Klantproject" ? "Live klantproject" : "Zelfstandig concept")}</small>
+                  </span>
+                  <span className="more-work-preview" aria-hidden="true">
+                    <span className={`more-work-preview-frame${previewProject === project.slug ? " is-active" : ""}`}>
+                      <span className="more-work-preview-image" style={{ background: project.bg }}>
+                        <Image src={project.previewImage} alt="" fill sizes="(max-width: 980px) 192px, 304px" style={{ objectFit: "cover", objectPosition: project.previewPosition }} />
+                        <canvas key={previewProject === project.slug ? "active" : "idle"} className="more-work-mosaic" width="1" height="1" aria-hidden="true" />
+                      </span>
+                      <span className="more-work-note">{project.note[locale]}</span>
+                    </span>
+                  </span>
+                  <span className="link-icon" aria-hidden="true"><ArrowUpRight /></span>
+                </a>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -2726,9 +2832,9 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
 
           <div className="postcard-links" aria-label="Contactkanalen">
             <a href="mailto:dhr_abdelrahman@outlook.com"><span className="link-icon" aria-hidden="true"><Mail /></span><span>E-mail</span></a>
-            <a href="https://www.linkedin.com/in/abdelrahman-ahmed-30896964/" target="_blank" rel="noreferrer"><span className="link-icon" aria-hidden="true"><Linkedin /></span><span>LinkedIn</span></a>
             <a href="https://wa.me/31621572124" target="_blank" rel="noreferrer"><span className="link-icon" aria-hidden="true"><MessageCircle /></span><span>WhatsApp</span></a>
-              <a href={localeHref("/cv", locale)}><span className="link-icon" aria-hidden="true"><FileText /></span><span>CV</span></a>
+            <a href="https://www.linkedin.com/in/abdelrahman-ahmed-30896964/" target="_blank" rel="noreferrer"><span className="link-icon" aria-hidden="true"><Linkedin /></span><span>LinkedIn</span></a>
+            <a href={localeHref("/cv", locale)}><span className="link-icon" aria-hidden="true"><FileText /></span><span>CV</span></a>
           </div>
 
           <div className="postcard-stamp" aria-hidden="true">

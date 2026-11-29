@@ -75,10 +75,11 @@ test("server-renders the complete portfolio homepage", async () => {
   assert.doesNotMatch(html, /—/);
   assert.match(html, /class="method-horizontal"/);
   assert.doesNotMatch(html, /class="method-grid"/);
-  assert.equal((html.match(/class="project-entry /g) ?? []).length, 8);
+  assert.equal((html.match(/class="project-entry /g) ?? []).length, 3);
+  assert.equal((html.match(/class="more-work-row(?: is-active)?"/g) ?? []).length, 5);
   assert.match(html, /class="project-grid"/);
   assert.deepEqual(
-    [...html.matchAll(/class="project-card-link" href="([^"]+)"/g)].map((match) => match[1]),
+    [...html.matchAll(/class="(?:project-card-link|more-work-link)" href="([^"]+)"/g)].map((match) => match[1]),
     [
       "/nl/cases/mirqa",
       "/nl/cases/oppas-by-chaima",
@@ -92,9 +93,10 @@ test("server-renders the complete portfolio homepage", async () => {
   );
   assert.deepEqual(
     [...html.matchAll(/class="project-external-link" href="([^"]+)"/g)].map((match) => match[1]),
-    ["https://oppasbychaima.nl/", "https://hijamancups.com/", "https://atotzdetachering.nl/"],
+    ["https://oppasbychaima.nl/"],
   );
-  assert.equal((html.match(/class="project-parallax-media"/g) ?? []).length, 8);
+  assert.equal((html.match(/class="project-parallax-media"/g) ?? []).length, 3);
+  assert.match(html, /Meer projecten/);
   assert.match(html, /05<\/strong> Conceptprojecten/);
   assert.match(html, /03<\/strong> Klantprojecten/);
   assert.match(html, /class="case-cursor"/);

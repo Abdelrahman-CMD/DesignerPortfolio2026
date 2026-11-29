@@ -53,6 +53,27 @@ test("touch mosaic avoids blur and contours wait for the reveal to complete", ()
   assert.match(css, /:not\(\[data-reveal="complete"\]\) \.mind-brain-contours \{ visibility: hidden; \}/);
 });
 
+test("direction color and contour isolate the same lower brain region", () => {
+  assert.match(home, /href=\{`\/about\/brain-mask-\$\{zone.id\}\.png`\}\s*data-zone=\{zone.id\}/);
+  assert.match(css, /\.mind-brain-region\[data-zone="direction"\],\s*\.mind-brain-contours image\[data-zone="direction"\] \{\s*clip-path: inset\(62% 6% 11% 59%\);/);
+});
+
+test("editorial index anchors previews inside each link without vertical travel", () => {
+  assert.doesNotMatch(home, /--preview-offset|alignPreview/);
+  assert.match(home, /key=\{previewProject === project.slug \? "active" : "idle"\} className="more-work-mosaic"/);
+  assert.match(css, /grid-template-columns: 2rem minmax\(0, 1fr\) 19rem 2rem/);
+  assert.match(css, /\.more-work-preview \{ display: none; \}/);
+  assert.match(home, /duration: 0\.42/);
+});
+
+test("project index pairs case details with localized notes and restrained title marking", () => {
+  assert.match(home, /src=\{project.previewImage\}/);
+  assert.match(home, /className="more-work-note">\{project.note\[locale\]\}/);
+  assert.match(home, /project.previewPosition, -1/);
+  assert.match(css, /\.more-work-title-text \{[^}]*text-decoration-thickness: 1px/);
+  assert.match(css, /\.more-work-preview-frame \{ display: grid; gap: 0\.5rem; position: relative/);
+});
+
 test("postcard tracks cannot grow to intrinsic unwrapped headline widths", () => {
   assert.match(css, /grid-template-columns: minmax\(0, 1\.6fr\) minmax\(0, 1fr\)/);
   assert.match(css, /\.contact h2 span, \.contact h2 em \{ white-space: normal; overflow-wrap: anywhere; \}/);
