@@ -709,7 +709,7 @@ export function LocalizedSurface({ children, locale, respectPreference = false }
     const localiseAnchor = (anchor: HTMLAnchorElement) => {
       if (anchor.hasAttribute("data-language-option")) return;
       const href = anchor.getAttribute("href");
-      if (href?.startsWith("/") && !href.startsWith("//")) {
+      if (href?.startsWith("/") && !href.startsWith("//") && !anchor.hasAttribute("download")) {
         const localised = localeHref(href, locale);
         if (localised !== href) anchor.setAttribute("href", localised);
       }

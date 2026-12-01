@@ -10,8 +10,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return {
     title: locale === "en" ? "Curriculum vitae" : "Curriculum vitae",
     description: locale === "en"
-      ? "A BSc in Communication & Multimedia Design plus sixteen years in retail: design and operations in one career."
-      : "Bachelor Communicatie en Multimedia Design plus zestien jaar retail-ervaring: design en organisatie in één loopbaan.",
+      ? "A BSc in Communication & Multimedia Design and retail experience since 2009: design and operations in one career."
+      : "Bachelor Communicatie en Multimedia Design en retailervaring sinds 2009: design en organisatie in één loopbaan.",
     alternates: {
       canonical: `/${locale}/cv`,
       languages: { "nl-NL": "/nl/cv", "en-GB": "/en/cv", "x-default": "/nl/cv" },

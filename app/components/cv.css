@@ -945,7 +945,7 @@ body:has(.cvx[data-theme="dark"]) { background: #131b26; }
 }
 .cvx .contact-grid{
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--s-6);
   padding-top: var(--s-7);
   border-top: 1px solid color-mix(in oklab, var(--ink-inverse) 18%, transparent);
@@ -1154,7 +1154,7 @@ body:has(.cvx[data-theme="dark"]) { background: #131b26; }
 .cvx .skills-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8mm !important; }
 .cvx .tools-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 8mm !important; }
 .cvx .seeking-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6mm !important; }
-.cvx .contact-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6mm !important; }
+.cvx .contact-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 6mm !important; }
 
 .cvx p, .cvx li, .cvx dd, .cvx .about-body p{ font-size: 9.8pt !important; line-height: 1.5 !important; }
 .cvx .lede, .cvx .hero-lede{ font-size: 10.6pt !important; line-height: 1.5 !important; }

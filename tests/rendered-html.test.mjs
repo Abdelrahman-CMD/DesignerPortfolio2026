@@ -683,3 +683,18 @@ test("never lets a hovered language button swallow its own label", async () => {
     assert.match(css, token);
   }
 });
+
+test("CV preserves privacy, chronological roles and the revised Dutch PDF download", async () => {
+  for (const locale of ["nl", "en"]) {
+    const response = await render(`/${locale}/cv`);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.doesNotMatch(html, /1995|tel:\+316|Hybride of remote|Hybrid or remote|Doorlopende designprojecten|Ongoing design projects|sixteen years|zestien jaar/);
+    assert.equal((html.match(/class="role reveal"/g) ?? []).length, 8);
+    if (locale === "nl") {
+      assert.equal((html.match(/href="\/cv\/Abdelrahman-Ahmed-CV-NL.pdf"/g) ?? []).length, 2);
+      assert.ok(html.indexOf("The Brink Agency") < html.indexOf("Meute"));
+      assert.match(html, /Retail sinds 2009/);
+    }
+  }
+});

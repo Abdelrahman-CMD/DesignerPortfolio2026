@@ -254,9 +254,11 @@ export function CvExperience({ locale }: { locale: Locale }) {
                   <LinkedInIcon />
                 </a>
               ) : null}
-              <button className="nav-icon" type="button" onClick={print} aria-label={downloadLabel}>
+              {nl ? <a className="nav-icon" href="/cv/Abdelrahman-Ahmed-CV-NL.pdf" download aria-label={downloadLabel}>
                 <Download size={16} aria-hidden="true" />
-              </button>
+              </a> : <button className="nav-icon" type="button" onClick={print} aria-label={downloadLabel}>
+                <Download size={16} aria-hidden="true" />
+              </button>}
               <span className="lang-pill" role="group" aria-label={nl ? "Taal" : "Language"}>
                 <a href={localeHref("/cv", "nl")} aria-current={nl ? "page" : undefined} onClick={(e) => wisselTaal("nl", e)}>NL</a>
                 <a href={localeHref("/cv", "en")} aria-current={nl ? undefined : "page"} onClick={(e) => wisselTaal("en", e)}>EN</a>
@@ -413,10 +415,13 @@ export function CvExperience({ locale }: { locale: Locale }) {
               </div>
             ))}
           </dl>
-          <button className="cv-download" type="button" onClick={print} aria-label={downloadLabel}>
+          {nl ? <a className="cv-download" href="/cv/Abdelrahman-Ahmed-CV-NL.pdf" download aria-label={downloadLabel}>
             <Download size={16} strokeWidth={1.7} aria-hidden="true" />
             <span>{t(cvContact.download, locale)}</span>
-          </button>
+          </a> : <button className="cv-download" type="button" onClick={print} aria-label={downloadLabel}>
+            <Download size={16} strokeWidth={1.7} aria-hidden="true" />
+            <span>{t(cvContact.download, locale)}</span>
+          </button>}
         </Sectie>
       </main>
 
