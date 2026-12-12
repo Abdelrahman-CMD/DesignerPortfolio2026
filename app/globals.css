@@ -10967,6 +10967,30 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.tc-page :is(h1, h2, h3, h4) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.tc-segment-grid > article,
+.tc-assumption-grid > article,
+.tc-evidence-decisions-intro,
+.tc-journey-stages > li {
+  min-width: 0;
+  container-type: inline-size;
+}
+.tc-segment-grid h3,
+.tc-assumption-grid h3 { font-size: clamp(1.25rem, 9cqi, 3rem); }
+.tc-evidence-decisions-intro h3 { font-size: clamp(1.5rem, 13cqi, 3.5rem); }
+.tc-journey-stages h4 { font-size: clamp(1rem, 9cqi, 1.75rem); }
+@media (min-width: 981px) and (max-width: 1100px) {
+  .tc-journey-stages,
+  .tc-evidence-tareeqi .tc-journey-stages {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tc-journey-stages li { border-top: 1px solid var(--evidence-rule); }
+  .tc-journey-stages li::before { top: -0.48rem; }
+}
 @media (max-width: 1100px) {
   .tc-proof-heading,
   .tc-contribution { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
@@ -10999,8 +11023,8 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
   .tc-proof-heading h2,
   .tc-contribution h2,
   .tc-evidence-header > div > h2 {
-    font-size: 2.5rem;
-    overflow-wrap: anywhere;
+    font-size: min(2.5rem, 11vw);
+    overflow-wrap: normal;
   }
   .tc-snapshot h2,
   .ec-snapshot h2 { font-size: clamp(1.75rem, 10vw, 4.2rem); }
