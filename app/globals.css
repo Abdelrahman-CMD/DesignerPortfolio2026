@@ -11277,3 +11277,43 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
 }
 
 .mind-tools { flex-wrap: wrap; gap: 0.5rem 0.85rem; }
+
+/* MIRQA frames follow their content instead of filling a tall viewport. */
+.tc-page-mirqa .tc-card-shell,
+.tc-page-mirqa .tc-card-shell:last-child {
+  min-height: 0;
+}
+
+.tc-page-mirqa .tc-card-shell + .tc-card-shell {
+  margin-top: var(--space-6);
+}
+
+.tc-page-mirqa .tc-card {
+  position: relative;
+  top: auto;
+  height: auto;
+  min-height: 0;
+}
+
+.tc-page-mirqa .tc-card-media {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1;
+}
+
+.tc-page-mirqa .tc-snapshot-grid > div,
+.tc-page-mirqa .tc-snapshot-grid > div + div {
+  min-height: 0;
+  padding-block: 2.5rem 1.75rem;
+}
+
+@media (max-width: 720px) {
+  .tc-page-mirqa .tc-card {
+    grid-template-rows: auto auto;
+  }
+
+  .tc-page-mirqa .tc-card-media {
+    width: 100%;
+    aspect-ratio: 1;
+  }
+}
