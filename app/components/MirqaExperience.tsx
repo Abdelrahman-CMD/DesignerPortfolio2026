@@ -198,8 +198,8 @@ const content = {
     proofLabels: [
       "Onboarding / promise",
       "Onboarding / how to address you",
-      "Onboarding / prayer choice",
-      "Onboarding / location confirmed",
+      "Profile / personal guidance",
+      "Prayer schedule / chosen routine",
       "Onboarding / regular mosque",
       "Choosing a mosque / map",
       "Choosing a mosque / list",
@@ -249,6 +249,12 @@ const cardScreenGroups = [
 export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
   const root = useRef<HTMLElement>(null);
   const copy = content[locale];
+  const screenSource = (src: string) => locale === "en"
+    ? `/projects/mirqa/en/${src.split("/").pop()!.replace(/\.(jpg|webp)$/, ".webp")}`
+    : src;
+  const proofImages = locale === "en"
+    ? ["onboarding-welcome", "onboarding-name", "profile", "prayer-schedule"].map((name) => `/projects/mirqa/en/${name}.webp`)
+    : images.slice(0, 4);
   useLayoutEffect(() => {
     const element = root.current;
     if (!element) return;
@@ -298,7 +304,7 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
           </dl>
         </div>
         <figure className="tc-hero-media">
-          <Image src="/projects/mirqa/mirqa-case-hero.webp" alt={copy.heroAlt} fill priority sizes="(max-width: 760px) 100vw, 58vw" />
+          <Image src={locale === "en" ? "/projects/mirqa/en/hero.webp" : "/projects/mirqa/mirqa-case-hero.webp"} alt={copy.heroAlt} fill priority sizes="(max-width: 760px) 100vw, 58vw" />
           <figcaption>{copy.heroCaption}</figcaption>
         </figure>
       </header>
@@ -335,7 +341,7 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
               >
                 {cardScreenGroups[index].map((src, screenIndex) => (
                   <span className={`tc-mirqa-screen tc-mirqa-screen-${screenIndex + 1}`} key={src} aria-hidden="true">
-                    <Image src={src} alt="" fill sizes="(max-width: 760px) 34vw, 22vw" />
+                    <Image src={screenSource(src)} alt="" fill sizes="(max-width: 760px) 34vw, 22vw" />
                   </span>
                 ))}
               </figure>
@@ -362,9 +368,9 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
           <p>{copy.proofBody}</p>
         </header>
         <div className="tc-proof-grid">
-          {images.slice(0, 4).map((src, index) => (
+          {proofImages.map((src, index) => (
             <figure className="tc-proof-frame" key={src}>
-              <div className="tc-proof-media"><Image src={src} alt={`${copy.proofLabels[index]}. MIRQA`} fill sizes="(max-width: 760px) 82vw, 44vw" /></div>
+              <div className="tc-proof-media"><Image src={src} alt={`${copy.proofLabels[index]}. MIRQA`} fill sizes="(max-width: 760px) 82vw, 44vw" style={locale === "en" ? { objectFit: "contain" } : undefined} /></div>
               <figcaption>{copy.proofLabels[index]}</figcaption>
             </figure>
           ))}

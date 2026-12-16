@@ -698,3 +698,17 @@ test("CV preserves privacy, chronological roles and the revised Dutch PDF downlo
     }
   }
 });
+
+test("MIRQA swaps all English screenshots without changing its layout or Dutch imagery", async () => {
+  const nl = await (await render('/nl/cases/mirqa')).text();
+  const en = await (await render('/en/cases/mirqa')).text();
+  const screens = ['hero', 'onboarding-welcome', 'onboarding-name', 'onboarding-prayer', 'onboarding-location', 'onboarding-mosque', 'mosque-map', 'mosque-list', 'home', 'plan', 'reflection', 'guide', 'profile', 'prayer-schedule'];
+  for (const screen of screens) {
+    assert.ok(en.replace(/%2F/gi, "/").includes(`/projects/mirqa/en/${screen}.webp`), screen);
+    assert.ok((await readFile(new URL(`../public/projects/mirqa/en/${screen}.webp`, import.meta.url))).length > 0);
+  }
+  assert.doesNotMatch(nl, /projects(?:%2F|\/)mirqa(?:%2F|\/)en/);
+  for (const markup of ['tc-mirqa-screen-composition tc-mirqa-screen-composition-', 'class="tc-proof-frame"', 'class="tc-mirqa-screen tc-mirqa-screen-']) {
+    assert.equal(en.split(markup).length, nl.split(markup).length);
+  }
+});
