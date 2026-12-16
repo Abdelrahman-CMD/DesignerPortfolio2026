@@ -198,8 +198,8 @@ const content = {
     proofLabels: [
       "Onboarding / promise",
       "Onboarding / how to address you",
-      "Profile / personal guidance",
-      "Prayer schedule / chosen routine",
+      "Onboarding / prayer choice",
+      "Onboarding / location confirmed",
       "Onboarding / regular mosque",
       "Choosing a mosque / map",
       "Choosing a mosque / list",
@@ -252,9 +252,9 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
   const screenSource = (src: string) => locale === "en"
     ? `/projects/mirqa/en/${src.split("/").pop()!.replace(/\.(jpg|webp)$/, ".webp")}`
     : src;
-  const proofImages = locale === "en"
-    ? ["onboarding-welcome", "onboarding-name", "profile", "prayer-schedule"].map((name) => `/projects/mirqa/en/${name}.webp`)
-    : images.slice(0, 4);
+  const proofImages = images.slice(0, 4).map((src) => locale === "en"
+    ? `/projects/mirqa/en/details/${src.split("/").pop()!.replace(/\.jpg$/, ".webp")}`
+    : src);
   useLayoutEffect(() => {
     const element = root.current;
     if (!element) return;
@@ -370,7 +370,7 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         <div className="tc-proof-grid">
           {proofImages.map((src, index) => (
             <figure className="tc-proof-frame" key={src}>
-              <div className="tc-proof-media"><Image src={src} alt={`${copy.proofLabels[index]}. MIRQA`} fill sizes="(max-width: 760px) 82vw, 44vw" style={locale === "en" ? { objectFit: "contain" } : undefined} /></div>
+              <div className="tc-proof-media"><Image src={src} alt={`${copy.proofLabels[index]}. MIRQA`} fill sizes="(max-width: 760px) 82vw, 44vw" /></div>
               <figcaption>{copy.proofLabels[index]}</figcaption>
             </figure>
           ))}

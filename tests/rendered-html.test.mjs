@@ -702,10 +702,18 @@ test("CV preserves privacy, chronological roles and the revised Dutch PDF downlo
 test("MIRQA swaps all English screenshots without changing its layout or Dutch imagery", async () => {
   const nl = await (await render('/nl/cases/mirqa')).text();
   const en = await (await render('/en/cases/mirqa')).text();
-  const screens = ['hero', 'onboarding-welcome', 'onboarding-name', 'onboarding-prayer', 'onboarding-location', 'onboarding-mosque', 'mosque-map', 'mosque-list', 'home', 'plan', 'reflection', 'guide', 'profile', 'prayer-schedule'];
+  const screens = ['hero', 'onboarding-welcome', 'onboarding-name', 'onboarding-prayer', 'onboarding-location', 'onboarding-mosque', 'mosque-map', 'mosque-list', 'home', 'plan', 'reflection', 'guide'];
   for (const screen of screens) {
     assert.ok(en.replace(/%2F/gi, "/").includes(`/projects/mirqa/en/${screen}.webp`), screen);
     assert.ok((await readFile(new URL(`../public/projects/mirqa/en/${screen}.webp`, import.meta.url))).length > 0);
+  }
+  const proofSources = (html) => [...html.matchAll(/class="tc-proof-media">([\s\S]*?)<\/div>/g)]
+    .map((match) => match[1].replace(/%2F/gi, "/").match(/projects\/mirqa\/(?:en\/details\/)?([a-z-]+)\.(?:jpg|webp)/)?.[1]);
+  assert.deepEqual(proofSources(en), ['onboarding-welcome', 'onboarding-name', 'onboarding-prayer', 'onboarding-location']);
+  assert.deepEqual(proofSources(en), proofSources(nl));
+  for (const name of proofSources(en)) {
+    assert.ok(en.replace(/%2F/gi, "/").includes(`/projects/mirqa/en/details/${name}.webp`));
+    assert.ok((await readFile(new URL(`../public/projects/mirqa/en/details/${name}.webp`, import.meta.url))).length > 0);
   }
   assert.doesNotMatch(nl, /projects(?:%2F|\/)mirqa(?:%2F|\/)en/);
   for (const markup of ['tc-mirqa-screen-composition tc-mirqa-screen-composition-', 'class="tc-proof-frame"', 'class="tc-mirqa-screen tc-mirqa-screen-']) {
