@@ -17,7 +17,7 @@ const content = {
   nl: {
     navCount: "01 / 08",
     kicker: "Concept in ontwikkeling",
-    title: ["MIRQA", "Eén gebed.", "Een haalbaar vertrekpunt."],
+    title: ["MIRQA", "Wanneer moet", "ik vertrekken?"],
     summary:
       "Met MIRQA onderzoek ik hoe een rustige mobiele companion de stap van intentie naar moskeebezoek kan ondersteunen: welk gebed wil je halen, naar welke moskee ga je en wanneer moet je vertrekken?",
     meta: [
@@ -25,8 +25,8 @@ const content = {
       ["Mijn rol", "Productstrategie · UX research · UX/UI"],
       ["Status", "In ontwikkeling · Coming soon"],
     ],
-    heroCaption: "Mobiele productcase / binnenkort beschikbaar",
-    heroAlt: "MIRQA app in een schuine iPhone-mockup met het persoonlijke vertrekplan voor Maghrib",
+    heroCaption: "Thuisscherm / vertrekadvies voor Maghrib",
+    heroAlt: "MIRQA thuisscherm met het vertrekadvies en de opbouw van het reisplan voor Maghrib",
     premiseKicker: "Gedrag ondersteunen zonder geloof te gamificeren",
     premiseTitle:
       "Ik begon niet met meer meldingen. Ik begon met de vraag waarom een goede intentie onderweg toch verloren gaat.",
@@ -34,7 +34,7 @@ const content = {
     cards: [
       {
         eyebrow: "Onboarding / intentie en vertrouwen",
-        title: "Een groot voornemen wordt één haalbare eerste stap.",
+        title: "Kies het gebed waarvoor je wilt vertrekken.",
         body: "Vier schermen bouwen vertrouwen stap voor stap op: eerst de productbelofte, daarna een naam alleen voor de aanspreekvorm, één focusgebed als haalbaar begin en locatie pas wanneer de opbrengst duidelijk is. Ieder scherm vraagt één beslissing en houdt de gebruiker in controle.",
         note: "Eerst begrijpen wat MIRQA toevoegt. Daarna pas iets kiezen of delen.",
         imageAlt: "Vier MIRQA-schermen voor welkom, aanspreekvorm, focusgebed en locatiebevestiging",
@@ -42,7 +42,7 @@ const content = {
       },
       {
         eyebrow: "Moskee kiezen / overzicht en toegankelijkheid",
-        title: "Kaart en lijst leiden naar dezelfde betrouwbare keuze.",
+        title: "Kies een moskee op de kaart of in de lijst.",
         body: "De vaste moskee verbindt de onboarding met het dagelijkse vertrekplan. Daarna biedt de zoeker geografisch overzicht op de kaart en dezelfde resultaten scanbaar in een lijst. Selectie, volgorde, afstand en bronzekerheid blijven gelijk, zodat toegankelijkheid nooit een tweederangs ervaring wordt.",
         note: "De vorm mag veranderen. De kwaliteit van de beslissing niet.",
         imageAlt: "Drie MIRQA-schermen voor een vaste moskee, kaartweergave en gelijkwaardige lijstweergave",
@@ -50,7 +50,7 @@ const content = {
       },
       {
         eyebrow: "Dagelijks gebruik / vertrekken en terugkijken",
-        title: "Eén rustige lijn van plan naar vertrek en reflectie.",
+        title: "Bereken je vertrektijd en kijk na afloop terug.",
         body: "Het homescherm vertaalt gebedstijd, reistijd, voorbereiding en rustmarge naar één vertrekmoment. In Plan kan de gebruiker die logica aanpassen; Terugblik zoekt patronen zonder scores en Gids geeft alleen context die rondom het moskeebezoek direct bruikbaar is.",
         note: "Niet vaker openen, maar op het juiste moment beter ondersteunen.",
         imageAlt: "Vier MIRQA-schermen voor home, vertrekplanning, terugblik en praktische begeleiding",
@@ -58,7 +58,7 @@ const content = {
       },
       {
         eyebrow: "Moskee ontdekken",
-        title: "Kaart en lijst zijn twee vormen van dezelfde waarheid.",
+        title: "Dezelfde moskeeën op de kaart en in de lijst",
         body: "De kaart geeft geografisch overzicht; de lijst maakt dezelfde resultaten scanbaar met adres en afstand. De volgorde en selectie blijven gelijk. MIRQA benoemt onzekerheid in brondata en kiest nooit automatisch een gebedsruimte wanneer de herkomst niet betrouwbaar genoeg is.",
         note: "Toegankelijkheid verandert de vorm, niet de inhoud of de kwaliteit van de keuze.",
         image: "/projects/mirqa/mosque-map.jpg",
@@ -67,15 +67,15 @@ const content = {
       },
       {
         eyebrow: "Het interfacesysteem",
-        title: "Rust is geen stijlkeuze. Het is de gebruikslogica.",
+        title: "Eén hoofdactie per scherm",
         body: "Een redactionele serif vertraagt waar betekenis nodig is; de interface blijft compact en voorspelbaar. Warm ivoor, klei en zachte contrasten ondersteunen focus. Eén primaire actie per scherm bewaakt het tempo van de onboarding en voorkomt beslisruis.",
-        note: "Minder interface maakt de volgende stap voelbaar duidelijker.",
+        note: "In de onboarding staat de volgende actie op een vaste plek.",
         tone: "mirqa-dark",
         styleGuide: true,
       },
       {
         eyebrow: "Wat nog bewezen moet worden",
-        title: "Coming soon betekent: bouwen, meten en durven bijstellen.",
+        title: "Hoe begrijpen gebruikers het vertrekadvies?",
         body: "MIRQA is nog niet gelanceerd. De volgende productfase draait om bruikbaarheid in de echte context: begrijpen mensen de vertreklogica, vertrouwen zij de moskeedata en helpt één gekozen gebed hen daadwerkelijk om vaker op tijd te vertrekken?",
         note: "De schermen maken de hypothese concreet. Gebruik in de praktijk moet de waarde bewijzen.",
         image: "/projects/mirqa/mosque-list.jpg",
@@ -94,7 +94,7 @@ const content = {
     proofKicker: "Productbeslissingen / zichtbaar gemaakt",
     proofTitle: ["Vier kernmomenten.", "Eén rustige flow.", "Een product in beweging."],
     proofBody:
-      "Deze schermen zijn geen losse UI-oefeningen. Samen laten ze zien hoe positionering, consent, gedrag, toegankelijkheid en bronvertrouwen doorwerken in één mobiele productervaring.",
+      "De vier schermen laten zien wat MIRQA eerst uitlegt en welke keuzes iemand maakt voordat het vertrekadvies kan worden berekend.",
     proofLabels: [
       "Onboarding / belofte",
       "Onboarding / aanspreekvorm",
@@ -105,11 +105,11 @@ const content = {
       "Moskee kiezen / lijst",
     ],
     snapshotKicker: "De producthypothese",
-    snapshotTitle: "Intentie. Vertrek. Toetsing.",
+    snapshotTitle: "Van gebedstijd naar vertrektijd.",
     storyLabel: "MIRQA producthypothese in drie keuzes",
     contributionKicker: "Mijn rol / te toetsen waarde",
     contributionTitle:
-      "Van een persoonlijke observatie naar een mobiele producthypothese die klaar is om in de praktijk te toetsen.",
+      "Een vertrekadvies dat in de praktijk getoetst kan worden",
     contributionBody:
       "Ik bepaalde de productrichting, bracht de belangrijkste gedrags- en vertrouwensmomenten in kaart, ontwierp de onboarding en moskeezoeker en bouwde het interfacesysteem rond rust en toegankelijkheid. De volgende stap is een werkende beta toetsen met echte gebruikers en beslissingen aanscherpen op gedrag in plaats van voorkeur alleen.",
     footerKicker: "Volgende case / Conceptproject",
@@ -117,7 +117,7 @@ const content = {
   en: {
     navCount: "01 / 08",
     kicker: "Product concept in development",
-    title: ["MIRQA", "One prayer.", "A realistic time to leave."],
+    title: ["MIRQA", "When should", "I leave?"],
     summary:
       "With MIRQA, I am exploring how a calm mobile companion could support the step from intention to visiting the mosque: which prayer do you want to attend, which mosque will you go to and when should you leave?",
     meta: [
@@ -125,8 +125,8 @@ const content = {
       ["My role", "Product strategy · UX research · UX/UI"],
       ["Status", "In development · Coming soon"],
     ],
-    heroCaption: "Mobile product case study / coming soon",
-    heroAlt: "MIRQA shown in an angled iPhone mockup with a personal Maghrib departure plan",
+    heroCaption: "Home screen / departure advice for Maghrib",
+    heroAlt: "MIRQA home screen with the departure time and journey breakdown for Maghrib",
     premiseKicker: "Supporting behaviour without gamifying faith",
     premiseTitle:
       "I did not start with more notifications. I started with why a good intention can still get lost before someone leaves home.",
@@ -134,7 +134,7 @@ const content = {
     cards: [
       {
         eyebrow: "Onboarding / intention and trust",
-        title: "A meaningful intention becomes one achievable first step.",
+        title: "Choose the prayer you want to attend.",
         body: "Four screens build trust in sequence: the product promise comes first, a name is used only to personalise the conversation, one focus prayer creates an achievable starting point and location is requested only after its value is clear. Each screen asks for one decision and keeps the user in control.",
         note: "Help people understand MIRQA before asking them to choose or share anything.",
         imageAlt: "Four MIRQA screens covering the welcome, preferred name, focus prayer and location confirmation",
@@ -142,7 +142,7 @@ const content = {
       },
       {
         eyebrow: "Choosing a mosque / overview and access",
-        title: "Map and list lead to the same trustworthy choice.",
+        title: "Choose a mosque from the map or the list.",
         body: "The regular mosque connects onboarding to the everyday departure plan. The finder then offers geographic context on a map and the same results in a scannable list. Selection, order, distance and source confidence stay consistent, so the accessible alternative never becomes a lesser experience.",
         note: "The format can change. The quality of the decision should not.",
         imageAlt: "Three MIRQA screens showing a regular mosque, map view and equivalent list view",
@@ -150,7 +150,7 @@ const content = {
       },
       {
         eyebrow: "Everyday use / leaving and reflecting",
-        title: "One calm journey from planning to departure and reflection.",
+        title: "Plan when to leave and reflect afterwards.",
         body: "Home combines prayer time, travel, preparation and a personal buffer into one time to leave. Plan makes that logic adjustable; Reflection reveals patterns without scores, while Guide offers only the context that is useful before, during and after a mosque visit.",
         note: "Not more reasons to open the app. Better support at the moment it matters.",
         imageAlt: "Four MIRQA screens for home, departure planning, reflection and practical guidance",
@@ -158,7 +158,7 @@ const content = {
       },
       {
         eyebrow: "Finding a mosque",
-        title: "Map and list are two views of the same truth.",
+        title: "The same mosques on the map and in the list",
         body: "The map provides geographic context; the list makes the same results scannable through address and distance. Order and selection remain consistent. MIRQA is honest about uncertainty in source data and never treats an unverified prayer space as a confident recommendation.",
         note: "Accessibility changes the format, not the information or the quality of the decision.",
         image: "/projects/mirqa/mosque-map.jpg",
@@ -167,15 +167,15 @@ const content = {
       },
       {
         eyebrow: "The interface system",
-        title: "Calm is not decoration. It is part of the product logic.",
+        title: "One primary action per screen",
         body: "An editorial serif slows the experience where meaning matters; the interface stays compact and predictable. Warm ivory, clay and gentle contrast protect focus. One primary action per screen keeps the onboarding clear and reduces decision noise.",
-        note: "Less interface makes the next step easier to understand.",
+        note: "The next action stays in a consistent place throughout onboarding.",
         tone: "mirqa-dark",
         styleGuide: true,
       },
       {
         eyebrow: "What still needs to be proven",
-        title: "Coming soon means building, measuring and being willing to change course.",
+        title: "How do users understand the departure advice?",
         body: "MIRQA has not launched yet. The next product phase is about real-world usability: do people understand the departure logic, trust the mosque data and find that one chosen prayer genuinely helps them leave on time more often?",
         note: "The screens make the hypothesis tangible. Use in context has to prove the value.",
         image: "/projects/mirqa/mosque-list.jpg",
@@ -194,7 +194,7 @@ const content = {
     proofKicker: "Product decisions / made visible",
     proofTitle: ["Four defining moments.", "One calm flow.", "A product in motion."],
     proofBody:
-      "These are not isolated UI exercises. Together they show how positioning, consent, behaviour, accessibility and trust in the underlying data shape one coherent mobile product experience.",
+      "These four screens show what MIRQA explains and what people choose before it can calculate when to leave.",
     proofLabels: [
       "Onboarding / promise",
       "Onboarding / how to address you",
@@ -205,11 +205,11 @@ const content = {
       "Choosing a mosque / list",
     ],
     snapshotKicker: "The product hypothesis",
-    snapshotTitle: "Intention. Departure. Validation.",
+    snapshotTitle: "From prayer time to departure time.",
     storyLabel: "MIRQA product hypothesis in three choices",
     contributionKicker: "My role / value to validate",
     contributionTitle:
-      "From a personal observation to a mobile product hypothesis that is ready to be tested in context.",
+      "Testing the departure advice in everyday use",
     contributionBody:
       "I set the product direction, mapped the key behaviour and trust moments, designed the onboarding and mosque finder, and built an interface system around calm and accessibility. The next step is to test a working beta with real users and refine decisions around observed behaviour, not preference alone.",
     footerKicker: "Next case / Concept project",
@@ -303,8 +303,11 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
             {copy.meta.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
           </dl>
         </div>
-        <figure className="tc-hero-media">
-          <Image src={locale === "en" ? "/projects/mirqa/en/hero.webp" : "/projects/mirqa/mirqa-case-hero.webp"} alt={copy.heroAlt} fill priority sizes="(max-width: 760px) 100vw, 58vw" />
+        <figure className="tc-hero-media tc-mirqa-departure">
+          <Image src={locale === "en" ? "/projects/mirqa/en/hero.webp" : "/projects/mirqa/mirqa-case-hero.webp"} alt="" fill priority sizes="(max-width: 760px) 94vw, 58vw" />
+          <div className="tc-mirqa-departure-screen">
+            <Image src={screenSource("/projects/mirqa/screens/home.webp")} alt={copy.heroAlt} width={640} height={1392} priority sizes="(max-width: 760px) 80vw, 320px" />
+          </div>
           <figcaption>{copy.heroCaption}</figcaption>
         </figure>
       </header>
@@ -332,7 +335,12 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
                 <h2 className="tc-mask"><span>{card.title}</span></h2>
                 <p className="tc-mask tc-card-body"><span>{card.body}</span></p>
                 <p className="tc-mask tc-card-note"><span>{card.note}</span></p>
-                {index === 0 && <div className="tc-feature-row"><span><CheckCircle2 aria-hidden="true" /> {copy.featureLabels[0]}</span><span><BellOff aria-hidden="true" /> {copy.featureLabels[1]}</span><span><AlarmClock aria-hidden="true" /> {copy.featureLabels[2]}</span></div>}
+                {index === 0 && (
+                  <>
+                    <div className="tc-feature-row"><span><CheckCircle2 aria-hidden="true" /> {copy.featureLabels[0]}</span><span><BellOff aria-hidden="true" /> {copy.featureLabels[1]}</span><span><AlarmClock aria-hidden="true" /> {copy.featureLabels[2]}</span></div>
+                    <a className="tc-mirqa-evidence-link" href="#case-evidence">{locale === "en" ? "View onboarding details" : "Bekijk de onboarding in detail"} <ArrowUpRight aria-hidden="true" size={16} /></a>
+                  </>
+                )}
               </div>
               <figure
                 className={`tc-card-media tc-mirqa-screen-composition tc-mirqa-screen-composition-${index + 1}`}

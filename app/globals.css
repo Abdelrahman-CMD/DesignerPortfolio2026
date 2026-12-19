@@ -11317,3 +11317,348 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
     aspect-ratio: 1;
   }
 }
+
+.tc-page[data-motion-project="tareeqi"] > .tc-hero {
+  padding-bottom: 0;
+}
+
+.tc-page[data-motion-project="tareeqi"] .tc-snapshot-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tc-page[data-motion-project="tareeqi"] .tc-snapshot-grid > article {
+  min-height: 0;
+}
+
+.tc-tareeqi-flow {
+  width: min(100% - 2 * var(--space-3), 70rem);
+  margin: 0 auto;
+  padding-block: clamp(2.5rem, 7vw, 6rem);
+  scroll-margin-top: 6rem;
+}
+
+.tc-tareeqi-flow h2 {
+  margin: 0 0 1.5rem;
+  font: 400 clamp(2.2rem, 5vw, 4.5rem)/1.02 var(--serif);
+}
+
+.tc-tareeqi-flow figure {
+  margin: 0 0 clamp(2rem, 5vw, 4rem);
+}
+
+.tc-tareeqi-flow h3,
+.tc-page[data-motion-project="tareeqi"] .tc-contribution h3 {
+  margin: 1.75rem 0 0.5rem;
+  font: 400 clamp(1.4rem, 2.4vw, 2rem)/1.15 var(--serif);
+}
+
+.tc-tareeqi-flow p {
+  max-width: 62ch;
+  margin: 0 0 1.25rem;
+  line-height: 1.55;
+}
+
+.tc-tareeqi-detail {
+  overflow: hidden;
+  border: 1px solid rgba(45, 42, 38, 0.16);
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.tc-tareeqi-detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: translateY(var(--detail-offset));
+}
+
+/* Show the relevant regions of the existing map export without its promotional copy. */
+.tc-tareeqi-detail-city {
+  --detail-offset: -4.8%;
+  aspect-ratio: 412 / 219;
+}
+
+.tc-tareeqi-detail-map {
+  --detail-offset: -25.6%;
+  aspect-ratio: 412 / 339;
+}
+
+.tc-tareeqi-detail-places {
+  --detail-offset: -49.1%;
+  aspect-ratio: 412 / 164;
+}
+
+@media (max-width: 720px) {
+  .tc-page[data-motion-project="tareeqi"] .tc-snapshot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tc-tareeqi-iterations {
+  padding-top: 0;
+}
+
+.tc-tareeqi-sketch,
+.tc-tareeqi-comparison > figure > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(45, 42, 38, 0.16);
+  border-radius: 0.5rem;
+}
+
+.tc-tareeqi-sketch {
+  max-width: 48rem;
+}
+
+.tc-tareeqi-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.tc-tareeqi-comparison h4 {
+  margin: 0.75rem 0 0.35rem;
+  font-size: 1rem;
+}
+
+.tc-tareeqi-comparison .tc-tareeqi-detail:has(img[src*="map-wireframe"]) img {
+  transform: none;
+}
+
+.tc-tareeqi-step {
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+}
+
+@media (max-width: 720px) {
+  .tc-tareeqi-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tc-tareeqi-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--tc-brown);
+  border-radius: 0.5rem;
+  background: var(--tc-brown);
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tc-tareeqi-demo-stage,
+.tc-tareeqi-feedback {
+  max-width: 48rem;
+}
+
+.tc-tareeqi-demo-stage .tc-tareeqi-detail {
+  margin-bottom: 1rem;
+}
+
+.tc-tareeqi-demo-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tc-tareeqi-demo-nav button {
+  min-height: 2.75rem;
+  padding-inline: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tc-tareeqi-feedback textarea {
+  display: block;
+  width: 100%;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #211d19;
+  font: inherit;
+  resize: vertical;
+}
+
+.tc-tareeqi-feedback p {
+  margin-top: 0.75rem;
+}
+
+.tc-tareeqi-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.tc-tareeqi-hero-actions a:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  text-underline-offset: 0.25em;
+}
+
+.tc-page[data-motion-project="tareeqi"] > .tc-hero > .tc-tareeqi-hero-art {
+  width: min(94%, 68rem);
+  min-height: 0;
+  padding: clamp(0.75rem, 3vw, 2.75rem);
+  border-radius: 0.5rem;
+  background: #e8dccb;
+}
+
+.tc-tareeqi-hero-art figcaption {
+  position: static;
+  margin-top: 0.75rem;
+}
+
+.tc-tareeqi-hero-art .tc-tareeqi-detail-map {
+  --detail-offset: -30.8%;
+  aspect-ratio: 1.8;
+}
+
+.tc-tareeqi-chapter {
+  margin-bottom: clamp(1.25rem, 3vw, 2.5rem);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.tc-tareeqi-chapter > p {
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tc-tareeqi-step {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.75rem);
+  padding: clamp(1rem, 3.5vw, 3rem);
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  border-radius: 0.5rem;
+  background: #efe7da;
+}
+
+.tc-tareeqi-step-places {
+  background: #e8ebe1;
+}
+
+.tc-tareeqi-step-map {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  background: #e1d3c0;
+}
+
+.tc-tareeqi-step h3 {
+  margin-top: 0;
+  font-size: clamp(1.7rem, 3.5vw, 2.9rem);
+}
+
+.tc-tareeqi-step .tc-tareeqi-comparison,
+.tc-tareeqi-step .tc-tareeqi-comparison figure,
+.tc-tareeqi-step .tc-tareeqi-comparison p {
+  margin: 0;
+}
+
+.tc-tareeqi-iterations > figure {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.tc-tareeqi-flow.tc-tareeqi-demo {
+  width: min(94%, 70rem);
+  margin-bottom: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 5vw, 4rem);
+  border-radius: 0.5rem;
+  background: #e8dccb;
+}
+
+@media (max-width: 720px) {
+  .tc-tareeqi-step,
+  .tc-tareeqi-iterations > figure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.tc-page-mirqa > .tc-hero > .tc-mirqa-departure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+  align-items: center;
+  min-height: 0;
+  padding: clamp(1rem, 3vw, 2.75rem);
+  background: #292840;
+  isolation: isolate;
+}
+
+.tc-page-mirqa > .tc-hero > .tc-mirqa-departure > img:first-child {
+  z-index: -1;
+  width: 68% !important;
+  object-fit: cover;
+  object-position: center;
+  mask-image: linear-gradient(to right, #000 65%, transparent);
+}
+
+.tc-mirqa-departure-screen {
+  grid-column: 2;
+  justify-self: center;
+  width: min(100%, 20rem);
+  overflow: hidden;
+  border-radius: clamp(0.75rem, 2vw, 1.6rem);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.25);
+}
+
+.tc-mirqa-departure-screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tc-page-mirqa .tc-mirqa-departure figcaption {
+  position: static;
+  grid-column: 2;
+  justify-self: center;
+  margin-top: 0.75rem;
+  text-align: center;
+}
+
+.tc-mirqa-evidence-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.3rem;
+  font-size: var(--type-label);
+  text-underline-offset: 0.22em;
+}
+
+.tc-page-atotz #chapter-01 .tc-card-media > img:first-child {
+  object-fit: contain;
+}
+
+@media (max-width: 720px) {
+  .tc-page-mirqa > .tc-hero > .tc-mirqa-departure {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tc-page-mirqa > .tc-hero > .tc-mirqa-departure > img:first-child {
+    width: 100% !important;
+    opacity: 0.35;
+    mask-image: none;
+  }
+
+  .tc-mirqa-departure-screen,
+  .tc-page-mirqa .tc-mirqa-departure figcaption {
+    grid-column: 1;
+  }
+}

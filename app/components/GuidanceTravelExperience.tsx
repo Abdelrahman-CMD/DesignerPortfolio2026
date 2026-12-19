@@ -38,44 +38,44 @@ const styleGuide: CaseStyleGuideData = {
 const cards = [
   {
     number: "01", eyebrow: "De onderzoeksrichting",
-    title: "De spirituele reis voelde persoonlijk. Het boeken ervan niet.",
-    body: "Een directionele enquête met 21 deelnemers maakte de prioriteiten concreet: 17 wilden een duidelijk reisprogramma, 15 heldere inclusies en 13 een transparante prijsopbouw. Begeleiding en contact moeten vóór vertrek zichtbaar en begrijpelijk zijn.",
-    note: "De onzekerheid zat niet in de bestemming, maar in alles wat ervoor geregeld moest worden.",
+    title: "Wat reizigers vooraf willen weten",
+    body: "De 21 deelnemers noemden vooral het reisprogramma (17), de inbegrepen onderdelen (15) en de prijsopbouw (13).",
+    note: "Ik gebruikte die antwoorden om te bepalen wat op een pakketpagina voorrang krijgt.",
     image: "/projects/guidance-2026/phones.webp", imageAlt: "Guidance Travel op twee smartphones", tone: "beige",
   },
   {
     number: "02", eyebrow: "De marktkans",
-    title: "Premium begeleiding bestond al. De digitale vertaling liep achter.",
-    body: "Persoonlijke gidsen, duidelijke reisstappen en zorg onderweg zijn echte onderscheidende waarden. Door die waarden vóór de prijs zichtbaar te maken, verandert de website van een pakketlijst in een eerste bewijs van hoe de reis begeleid zal worden.",
-    note: "Niet harder verkopen. Eerder laten voelen hoe zorgvuldig de reis wordt gedragen.",
+    title: "Begeleiding zichtbaar maken bij de pakketkeuze",
+    body: "Ik gaf de gidsen en begeleiding onderweg een plek bij de pakketten, zodat reizigers ook kunnen vergelijken op ondersteuning.",
+    note: "Bij de prijs staat wat de reiziger kan verwachten.",
     image: "/projects/guidance-2026/laptops.webp", imageAlt: "Guidance Travel desktopconcept op twee laptops", tone: "orange",
   },
   {
     number: "03", eyebrow: "De oplossingsrichting",
-    title: "Eerst intentie en ritme. Daarna pas het passende pakket.",
-    body: "Een heldere route verbindt reisdoel, periode, groepsgrootte en gewenste ondersteuning. Pakketten worden vergelijkbaar zonder de reis tot een prijsfilter te reduceren; elke keuze krijgt context, inclusies en een logische vervolgstap.",
-    note: "Form follows function: iedere vorm helpt één beslissing vooruit.",
+    title: "Pakketten vergelijken op wat je nodig hebt",
+    body: "De keuzehulp gebruikt reisdoel, periode, groepsgrootte en begeleiding als uitgangspunt. De pakketten gebruiken dezelfde opbouw voor inclusies en vervolgstappen.",
+    note: "Die vaste opbouw maakt de onderdelen rechtstreeks vergelijkbaar.",
     image: "/projects/guidance-2026/tablets.webp", imageAlt: "Guidance Travel pakketten en gidsen op tablets", tone: "offwhite",
   },
   {
     number: "04", eyebrow: "Vertrouwen vóór conversie",
-    title: "Ieder praktisch detail moet zichzelf kunnen uitleggen.",
-    body: "De gidsen krijgen een gezicht, pakketten tonen inclusies zonder kleine lettertjes en vragen worden beantwoord op het moment dat ze ontstaan. Zo wordt transparantie geen losse FAQ, maar productlogica door de hele ervaring.",
-    note: "Een rustige interface is hier geen stijlkeuze. Het verlaagt beslisdruk.",
+    title: "Gidsen, inclusies en veelgestelde vragen",
+    body: "Ik liet zien wie de reis begeleidt en zette praktische antwoorden bij de onderdelen waarover vragen kunnen ontstaan.",
+    note: "Het pakket is het vertrekpunt voor de uitleg.",
     image: "/projects/guidance-2026/faq-desktop.webp", imageAlt: "Guidance Travel gidsen, galerij en FAQ op desktop", tone: "black",
   },
   {
     number: "05", eyebrow: "Het ontwerpsysteem",
-    title: "Een sobere basis met één duidelijke energiedrager.",
-    body: "Zwart en off-white bouwen het rationele fundament. Cosmic Orange markeert actie, warmte en momentum. De typografie is direct en functioneel, zodat beelden van reis, begeleiding en gemeenschap de emotionele laag kunnen dragen.",
-    note: "De identiteit trekt aandacht op de momenten waarop een keuze nodig is.",
+    title: "Oranje markeert de volgende stap",
+    body: "Ik gebruikte zwart en gebroken wit voor de basis en oranje voor acties. Foto’s laten de reis, begeleiding en groep zien.",
+    note: "De kleur krijgt een vaste functie in de bediening.",
     image: "", imageAlt: "Guidance Travel style guide", tone: "beige", styleGuide: true,
   },
   {
     number: "06", eyebrow: "Wat nog bewezen moet worden",
-    title: "Het concept maakt een betere beslisroute zichtbaar. Gebruikers moeten bewijzen welke zekerheid telt.",
-    body: "Guidance Travel is een zelf geïnitieerde oplossingsrichting. De volgende stap is testen welke informatie twijfel verlaagt, of begeleiders vertrouwen versterken en of de keuzehulp mensen sneller bij een passend pakket brengt zonder de ervaring commercieel te laten voelen.",
-    note: "De interface is de hypothese. Begrip, vertrouwen en passende keuzes zijn de meetpunten.",
+    title: "De pakketkeuze toetsen",
+    body: "Ik wil zien welke informatie reizigers raadplegen voordat ze een pakket kiezen en welke vragen daarna nog openstaan.",
+    note: "Een testtaak kan laten zien waar de keuze vastloopt.",
     image: "/projects/guidance-2026/hero-laptops.webp", imageAlt: "Guidance Travel eindconcept in een laptopmockup", tone: "orange",
   },
 ] as const;
@@ -209,7 +209,7 @@ export function GuidanceTravelExperience({ locale = "nl" }: { locale?: Locale })
 
       <section className="tc-contribution" id="case-outcome">
         <p>{locale === "en" ? "My role / research to route" : "Mijn rol / van onderzoek naar route"}</p>
-        <div><h2>{tx("Van een markt vol pakketten naar een dienst die al vóór vertrek vertrouwen begint op te bouwen.")}</h2><p>{tx("Ik heb de marktfrictie vertaald naar positionering, informatiehiërarchie, keuzehulp en een responsive systeem. Het resultaat claimt geen verzonnen conversiewinst; het maakt precies zichtbaar welke aannames met echte reizigers getoetst moeten worden.")}</p></div>
+        <div><h2>{tx("De reis vergelijken vóór het boeken")}</h2><p>{tx("Ik vertaalde de enquête naar een pakketindeling, keuzehulp en pagina’s voor gidsen en praktische vragen. Daarmee ligt er een ontwerp waarmee ik kan toetsen welke informatie reizigers nodig hebben bij hun keuze.")}</p></div>
       </section>
 
       <footer className="tc-footer">

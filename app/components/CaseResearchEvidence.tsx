@@ -135,7 +135,7 @@ function EvidenceHeader({
   eyebrow: Bilingual;
   title: Bilingual;
   body: Bilingual;
-  status: Bilingual;
+  status?: Bilingual;
 }) {
   return (
     <header className="tc-evidence-header tc-evidence-reveal">
@@ -143,7 +143,7 @@ function EvidenceHeader({
       <div>
         <h2 id={id}>{read(locale, title)}</h2>
         <p>{read(locale, body)}</p>
-        <span className="tc-evidence-status">{read(locale, status)}</span>
+        {status && <span className="tc-evidence-status">{read(locale, status)}</span>}
       </div>
     </header>
   );
@@ -262,13 +262,12 @@ function TareeqiEvidence({ locale }: { locale: Locale }) {
       <EvidenceHeader
         locale={locale}
         id="tareeqi-evidence-title"
-        eyebrow={{ nl: "Onderzoekslaag · kwalitatieve synthese", en: "Research layer · qualitative synthesis" }}
-        title={{ nl: "Terugkerende verhalen werden drie proto-persona’s, geen schijnzekerheid.", en: "Recurring stories became three proto-personas, not false certainty." }}
+        eyebrow={{ nl: "Ontwerpcontext", en: "Design context" }}
+        title={{ nl: "Drie proto-persona’s gaven richting aan het ontwerp.", en: "Three proto-personas guided the design." }}
         body={{
-          nl: "Deze groepen vatten informele ervaringen samen die meerdere pelgrims deelden. Er is geen formele steekproef of gevalideerde segmentatie; daarom gebruik ik ze als richting voor onderzoek en prioritering.",
-          en: "These groups synthesise informal experiences shared by several pilgrims. There is no formal sample or validated segmentation, so I use them to direct research and prioritisation.",
+          nl: "Ik gebruikte informele verhalen van pelgrims om drie situaties te beschrijven en per situatie een ontwerpkeuze te formuleren.",
+          en: "I used informal stories from pilgrims to describe three situations and identify a design choice for each.",
         }}
-        status={{ nl: "Kwalitatieve richting · proto-persona’s · oplossing nog niet getest", en: "Qualitative direction · proto-personas · solution not yet tested" }}
       />
 
       <div className="tc-segment-grid tc-evidence-reveal">
@@ -289,16 +288,14 @@ function TareeqiEvidence({ locale }: { locale: Locale }) {
         locale={locale}
         title={{ nl: "De huidige journey breekt tussen locatie en betekenis.", en: "The current journey breaks between location and meaning." }}
         note={{
-          nl: "Compacte probleemjourney op basis van terugkerende verhalen. De curve laat een ontwerphypothese zien en wordt in interviews verder getoetst.",
-          en: "A compact problem journey based on recurring stories. The curve is a design hypothesis to be tested in interviews.",
+          nl: "Deze journey schetst waar een pelgrim tijdens het zoeken extra context nodig kan hebben.",
+          en: "This journey sketches where a pilgrim may need more context while searching.",
         }}
         stages={tareeqiJourney}
         path="M 20 38 C 118 27, 160 53, 220 69 S 348 104, 430 126 S 590 165, 675 153 S 850 91, 980 112"
       />
 
-      <p className="tc-evidence-handnote tc-evidence-reveal">
-        {locale === "en" ? "The original persona board remains a synthesis tool, not proof that these segments already exist at scale." : "Het oorspronkelijke personabord blijft een synthesetool, geen bewijs dat deze segmenten al op schaal bestaan."}
-      </p>
+
     </section>
   );
 }

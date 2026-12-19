@@ -251,10 +251,10 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   const tareeqiHtml = await tareeqiResponse.text();
   assert.match(tareeqiHtml, /class="tc-snapshot"/);
   assert.match(tareeqiHtml, /class="tc-evidence tc-evidence-tareeqi"/);
-  assert.match(tareeqiHtml, /Terugkerende verhalen werden drie proto-persona’s, geen schijnzekerheid/);
-  assert.match(tareeqiHtml, /geen formele steekproef of gevalideerde segmentatie/);
+  assert.match(tareeqiHtml, /Drie proto-persona’s gaven richting aan het ontwerp/);
+  assert.match(tareeqiHtml, /Ongetoetst concept/);
   assert.equal((tareeqiHtml.match(/class="is-(?:high|mid|low)"/g) ?? []).length, 5);
-  assert.match(tareeqiHtml, /class="tc-deep-dive"/);
+  assert.match(tareeqiHtml, /id="tareeqi-flow-title"/);
 
   assert.equal(aynResponse.status, 200);
   const aynHtml = await aynResponse.text();
@@ -338,7 +338,7 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
      begrensde beeld wordt daar bewaakt. De styleGuide-kaart hoorde bij de
      conceptvorm en bestaat in de klantcase niet. */
   assert.match(klantcaseSource, /hijama-2026\/home-mobile\.webp/);
-  assert.match(tareeqiSource, /styleGuide: true/);
+  assert.match(tareeqiSource, /<CaseStyleGuide data={localizedStyleGuide}/);
   /* In augustus is backdrop-filter overal weggehaald omdat het op grote,
      meescrollende vlakken te duur was: een sticky balk van 1440 bij 64 is
      92.160 px die elk scrollframe opnieuw vervaagd moeten worden.

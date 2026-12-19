@@ -1,23 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { CSSProperties, useLayoutEffect, useRef } from "react";
-import Accessibility from "lucide-react/icons/accessibility";
+import { useLayoutEffect, useRef } from "react";
 import ArrowLeft from "lucide-react/icons/arrow-left";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
-import MapPinned from "lucide-react/icons/map-pinned";
-import Search from "lucide-react/icons/search";
-import ShieldCheck from "lucide-react/icons/shield-check";
-import UsersRound from "lucide-react/icons/users-round";
-import WifiOff from "lucide-react/icons/wifi-off";
 import { LanguageSwitcher, Locale, localeHref, translateText } from "../i18n";
-import { CaseDeepDive } from "./CaseDeepDive";
 import { CaseResearchEvidence } from "./CaseResearchEvidence";
 import { CaseSectionIndex } from "./CaseSectionIndex";
 import { CaseStyleGuide, type CaseStyleGuideData } from "./CaseStyleGuide";
 import { initCaseMotion } from "./caseScrollStory";
-
+import { TareeqiDemo } from "./TareeqiDemo";
 import { CaseNavMotion } from "./CaseNavMotion";
+
 const tareeqiStyleGuide: CaseStyleGuideData = {
   project: "Tareeqi",
   logo: "/projects/tareeqi-2026/logo.webp",
@@ -35,81 +29,33 @@ const tareeqiStyleGuide: CaseStyleGuideData = {
   ],
 };
 
-const cards = [
-  {
-    number: "01",
-    eyebrow: "De kwalitatieve richting",
-    title: "De route is vindbaar. De betekenis ernaast veel minder.",
-    body: "In terugkerende verhalen van meerdere pelgrims kwam hetzelfde patroon naar voren: kaarten vinden locaties, maar rustige plekken, lokale boekwinkels en praktische familiekennis blijven verspreid over mensen, posts en toevallige tips.",
-    note: "Dat is geen gebrek aan plekken. Het is een gebrek aan context.",
-    image: "/projects/tareeqi-2026/phones.webp",
-    imageAlt: "Tareeqi op twee smartphones met de kaart en het verhaal achter het concept",
-    tone: "cream",
-  },
-  {
-    number: "02",
-    eyebrow: "De marktkans",
-    title: "Een discovery-laag tussen de generieke kaart en lokale kennis.",
-    body: "Het gat zit tussen ‘waar is iets?’ en ‘waarom past deze plek bij mij, vandaag?’. Tareeqi ordent lokale aanwijzingen op intentie, gezelschap en tempo. Precies die context kent een gewone kaart niet.",
-    note: "Niet nóg een reisgids. Een contextuele routegenoot.",
-    image: "/projects/tareeqi-2026/laptop-detail.webp",
-    imageAlt: "Tareeqi interactieve kaart in een laptopmockup",
-    tone: "sand",
-  },
-  {
-    number: "03",
-    eyebrow: "De oplossingsrichting",
-    title: "Van zoeken naar gericht ontdekken.",
-    body: "De interactieve kaart combineert lokale favorieten met filters als rustig, kindvriendelijk en verborgen parel. Een gebruiker start niet bij een lange lijst, maar bij de ervaring die op dat moment nodig is.",
-    note: "Minder opties tegelijk. Meer relevantie per keuze.",
-    image: "/projects/tareeqi-2026/tablets.webp",
-    imageAlt: "Tareeqi tabletinterfaces met lokale plekken, filters en categorieën",
-    tone: "sage",
-  },
-  {
-    number: "04",
-    eyebrow: "Vertrouwen vóór verrassing",
-    title: "Vrij ontdekken vraagt om verantwoord ontwerpen.",
-    body: "Offline routes, leesbare informatie, familie- en oudervriendelijke filters en een duidelijke herkomst van tips maken ontdekking bruikbaar in drukte. De community voegt kennis toe; het systeem moet die kennis controleerbaar houden.",
-    note: "Inclusie is hier geen extra filter, maar productlogica.",
-    image: "/projects/tareeqi-2026/map-desktop.webp",
-    imageAlt: "Volledige desktopweergave van de Tareeqi interactieve kaart",
-    tone: "chocolate",
-  },
-  {
-    number: "05",
-    eyebrow: "Het ontwerpsysteem",
-    title: "Culturele warmte, zonder visuele ruis.",
-    body: "Een redactionele serif geeft verhalen gewicht. De interface blijft bewust sober met Inter en Work Sans, ruime kaders en een crème basis. Bruin verankert vertrouwen; groen markeert ontdekking en voortgang.",
-    note: "De plek mag spreken. De interface hoeft niet te roepen.",
-    image: "/projects/tareeqi-2026/story-desktop.webp",
-    imageAlt: "Tareeqi verhaalpagina met editorial typografie en projectcontext",
-    tone: "ink",
-    styleGuide: true,
-  },
-  {
-    number: "06",
-    eyebrow: "Wat nog bewezen moet worden",
-    title: "Een sterk concept is een toetsbare hypothese, geen verzonnen succesverhaal.",
-    body: "Tareeqi is een zelf geïnitieerde oplossingsrichting, geen gelanceerd product. De volgende stap is toetsen of lokale curatie sneller tot passende plekken leidt, offline zekerheid stress verlaagt en communitybijdragen betrouwbaar te beheren zijn.",
-    note: "Het ontwerp maakt de kans zichtbaar. Onderzoek moet de waarde bewijzen.",
-    image: "/projects/tareeqi-2026/hero-laptops.webp",
-    imageAlt: "Twee Tareeqi desktopmockups als samenhangend productconcept",
-    tone: "green",
-  },
-] as const;
+const mapImage = "/projects/tareeqi-2026/map-desktop.webp";
 
-const proofFrames = [
-  { label: "Landing / desktop v1", src: "/projects/tareeqi-2026/landing-desktop-v1.webp" },
-  { label: "Landing / desktop v2", src: "/projects/tareeqi-2026/landing-desktop.webp" },
-  { label: "Discovery map / desktop", src: "/projects/tareeqi-2026/map-desktop.webp" },
-  { label: "Story / desktop", src: "/projects/tareeqi-2026/story-desktop.webp" },
-  { label: "Landing / tablet", src: "/projects/tareeqi-2026/landing-tablet.webp" },
-  { label: "Discovery map / tablet", src: "/projects/tareeqi-2026/map-tablet.webp" },
-  { label: "Story / tablet", src: "/projects/tareeqi-2026/story-tablet.webp" },
-  { label: "Landing / mobile", src: "/projects/tareeqi-2026/landing-mobile.webp" },
-  { label: "Discovery map / mobile", src: "/projects/tareeqi-2026/map-mobile.webp" },
-  { label: "Story / mobile", src: "/projects/tareeqi-2026/story-mobile.webp" },
+const decisions = [
+  {
+    key: "city",
+    title: { nl: "Begin met de stad", en: "Start with the city" },
+    reason: {
+      nl: "Ik plaatste de keuze tussen Mekka en Medina vóór de kaart. Zo kan een pelgrim de zoektocht afbakenen voordat die plekken gaat vergelijken.",
+      en: "I put the choice between Mecca and Medina before the map. This lets pilgrims narrow the search before they start comparing places.",
+    },
+  },
+  {
+    key: "map",
+    title: { nl: "Vind een passende plek", en: "Find a place that fits" },
+    reason: {
+      nl: "Een gezin zoekt misschien een rustige of toegankelijke plek. Ik plaatste de filters naast de kaart, zodat reizigers gerichter kunnen zoeken met de omgeving nog in beeld.",
+      en: "A family may need a quiet or accessible stop. I kept filters next to the map so people can narrow their search with the area still in view.",
+    },
+  },
+  {
+    key: "places",
+    title: { nl: "Vergelijk plekken op wat ze bieden", en: "Compare places by their features" },
+    reason: {
+      nl: "Onder de kaart staan thema’s als kindvriendelijk en rustig, met kaarten die iets zeggen over de plek zelf. Ik gebruikte de kaart voor de ligging en de plekkaarten voor de praktische details.",
+      en: "Below the map, themes such as child-friendly and quiet sit above cards that describe each place. I kept the map for location and put the practical details in the place cards.",
+    },
+  },
 ] as const;
 
 export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
@@ -158,130 +104,122 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <header className="tc-hero" id="case-overview">
         <div className="tc-hero-copy">
-          <p className="tc-hero-kicker">{locale === "en" ? "Qualitative concept" : "Kwalitatief concept"}</p>
+          <p className="tc-hero-kicker">{locale === "en" ? "Product design concept" : "Productdesignconcept"}</p>
           <h1>
             <span className="tc-title-line"><span>Tareeqi</span></span>
-            <span className="tc-title-line tc-title-small"><span>{tx("De route was duidelijk.")}</span></span>
-            <span className="tc-title-line tc-title-small"><span>{tx("Wat ernaast lag, niet.")}</span></span>
+            <span className="tc-title-line tc-title-small"><span>{locale === "en" ? "Find a place" : "Vind een plek"}</span></span>
+            <span className="tc-title-line tc-title-small"><span>{locale === "en" ? "that fits your visit." : "die bij je bezoek past."}</span></span>
           </h1>
-          <p className="tc-hero-summary">{locale === "en" ? "Recurring stories from pilgrims exposed a gap between generic navigation and the local knowledge that gives a journey meaning. Tareeqi turns that qualitative direction into a testable discovery concept." : "Terugkerende verhalen van pelgrims legden een gat bloot tussen generieke navigatie en de lokale kennis die een reis betekenis geeft. Tareeqi vertaalt die kwalitatieve richting naar een toetsbaar discoveryconcept."}</p>
+          <p className="tc-hero-summary">{locale === "en"
+            ? "Where is it? Why is this place right for me today? Tareeqi explores that second question through a discovery map for pilgrims in Mecca and Medina."
+            : "Waar is het? Waarom past deze plek vandaag bij mij? Tareeqi verkent die tweede vraag met een kaart voor pelgrims in Mekka en Medina."}</p>
           <dl className="tc-hero-meta">
             <div><dt>{tx("Vertrekpunt")}</dt><dd>{locale === "en" ? "Recurring stories · proto-personas" : "Terugkerende verhalen · proto-persona’s"}</dd></div>
-            <div><dt>{tx("Mijn rol")}</dt><dd>Research · Strategy · UX/UI</dd></div>
-            <div><dt>{tx("Status")}</dt><dd>{tx("Toetsbare oplossingsrichting")}</dd></div>
+            <div><dt>{tx("Mijn rol")}</dt><dd>Product strategy · UX/UI</dd></div>
+            <div><dt>{tx("Status")}</dt><dd>{locale === "en" ? "Untested concept" : "Ongetoetst concept"}</dd></div>
           </dl>
+          <div className="tc-tareeqi-hero-actions">
+            <a className="tc-tareeqi-action" href="#case-process">{locale === "en" ? "See how it works" : "Bekijk hoe het werkt"}</a>
+            <a href="#case-outcome">{locale === "en" ? "Try the demo" : "Probeer de demo"} <ArrowUpRight aria-hidden="true" size={16} /></a>
+          </div>
         </div>
-        <figure className="tc-hero-media">
-          <Image
-            src="/projects/tareeqi-2026/hero-laptops.webp"
-            alt={tx("Tareeqi websiteconcept op twee laptops")}
-            fill
-            priority
-            sizes="(max-width: 760px) 100vw, 58vw"
-          />
-          <figcaption>Responsive concept / Mecca &amp; Medina</figcaption>
+        <figure className="tc-hero-media tc-tareeqi-hero-art">
+          <div className="tc-tareeqi-detail tc-tareeqi-detail-map">
+            <Image src={mapImage} alt={locale === "en" ? "Tareeqi’s discovery map with categories and a place preview" : "Tareeqi’s ontdekkingskaart met categorieën en een plekpreview"} width={1500} height={5278} priority sizes="(max-width: 760px) 94vw, 75vw" />
+          </div>
+          <figcaption>{locale === "en" ? "Discovery map for Mecca and Medina" : "Ontdekkingskaart voor Mekka en Medina"}</figcaption>
         </figure>
       </header>
 
       <section className="tc-snapshot" id="case-context" aria-labelledby="tc-snapshot-title">
         <header>
-          <p>{locale === "en" ? "What the route was missing" : "Wat de route nog miste"}</p>
-          <h2 id="tc-snapshot-title">{locale === "en" ? "Stories. Local knowledge. Validation." : "Verhalen. Lokale kennis. Toetsing."}</h2>
+          <p>Context</p>
+          <h2 id="tc-snapshot-title">{locale === "en" ? "What pilgrims need to know about a place" : "Wat pelgrims over een plek willen weten"}</h2>
         </header>
         <div className="tc-snapshot-grid">
-          <article><span>{tx("Probleem")}</span><p>{tx(cards[0].note)}</p></article>
-          <article><span>{tx("Oplossing")}</span><p>{tx(cards[2].note)}</p></article>
-          <article><span>{tx("Status / volgende stap")}</span><p>{tx(cards[5].note)}</p></article>
+          <article><span>{tx("Probleem")}</span><p>{locale === "en" ? "Useful details about quiet places, bookshops and family facilities are scattered across tips and posts." : "Informatie over rustige plekken, boekwinkels en voorzieningen voor gezinnen zit verspreid over tips en berichten."}</p></article>
+          <article><span>{locale === "en" ? "Design question" : "Ontwerpvraag"}</span><p>{locale === "en" ? "Can a traveller use the time, company and needs of the moment to narrow down where to go?" : "Kan een reiziger op basis van tijd, gezelschap en behoeften bepalen welke plek nu past?"}</p></article>
         </div>
+      </section>
+
+      <section className="tc-tareeqi-flow" id="case-process" aria-labelledby="tareeqi-flow-title">
+        <header className="tc-tareeqi-chapter">
+          <p>{locale === "en" ? "The product" : "Het product"}</p>
+          <h2 id="tareeqi-flow-title">{locale === "en" ? "How travellers choose a place" : "Hoe reizigers een plek kiezen"}</h2>
+        </header>
+        {decisions.map(({ key, title, reason }) => (
+          <article className={`tc-tareeqi-step tc-tareeqi-step-${key}`} key={key}>
+            <header>
+              <h3>{title[locale]}</h3>
+              <p>{reason[locale]}</p>
+            </header>
+            {key === "map" ? (
+              <div className="tc-tareeqi-comparison">
+                <figure>
+                  <div className="tc-tareeqi-detail">
+                    <Image src="/projects/tareeqi-2026/map-wireframe.jpg" width={2880} height={2370} alt={locale === "en" ? "Map wireframe with a search field and filters beside a placeholder map" : "Kaart-wireframe met een zoekveld en filters naast een kaartplaceholder"} sizes="(max-width: 760px) 94vw, 48vw" />
+                  </div>
+                  <figcaption><h4>Wireframe</h4><p>{locale === "en" ? "Search above the map. Categories on the left." : "Zoeken boven de kaart. Categorieën links."}</p></figcaption>
+                </figure>
+                <figure>
+                  <div className="tc-tareeqi-detail tc-tareeqi-detail-map">
+                    <Image src={mapImage} width={1500} height={5278} alt={locale === "en" ? "Detailed map with category filters, markers and a place preview" : "Uitgewerkte kaart met categoriefilters, markeringen en een plekpreview"} sizes="(max-width: 760px) 94vw, 48vw" />
+                  </div>
+                  <figcaption><h4>{locale === "en" ? "Hi-fi design" : "Uitgewerkt ontwerp"}</h4><p>{locale === "en" ? "The same layout gains street detail, category markers and a place preview." : "Dezelfde indeling krijgt straten, categoriemarkeringen en een plekpreview."}</p></figcaption>
+                </figure>
+              </div>
+            ) : (
+              <div className={`tc-tareeqi-detail tc-tareeqi-detail-${key}`}>
+                <Image src={mapImage} alt={title[locale]} width={1500} height={5278} sizes="(max-width: 760px) 94vw, 75vw" />
+              </div>
+            )}
+          </article>
+        ))}
+        <p>{locale === "en"
+          ? "For the next prototype I would connect the filters to a shorter list, show who recommended each place and when, and make a route available offline."
+          : "In het volgende prototype zou ik de filters koppelen aan een kortere lijst, bij elke plek tonen wie die heeft aanbevolen en wanneer, en een route offline beschikbaar maken."}</p>
       </section>
 
       <CaseResearchEvidence variant="tareeqi" locale={locale} />
 
-      <section className="tc-deck" id="case-process" aria-label={locale === "en" ? "Tareeqi discovery concept in three choices" : "Tareeqi discoveryconcept in drie keuzes"}>
-        {cards.slice(0, 3).map((card, index) => (
-          <article
-            className={`tc-card-shell tc-tone-${card.tone}`}
-            id={`chapter-${card.number}`}
-            key={card.number}
-            style={{ "--tc-index": index + 1 } as CSSProperties}
-          >
-            <div className="tc-card">
-              <span className="tc-card-dim" aria-hidden="true" />
-              <div className="tc-card-copy">
-                <div className="tc-card-index"><span>{card.number}</span><span>03</span></div>
-                <p className="tc-mask tc-card-eyebrow"><span>{tx(card.eyebrow)}</span></p>
-                <h2 className="tc-mask"><span>{tx(card.title)}</span></h2>
-                <p className="tc-mask tc-card-body"><span>{tx(card.body)}</span></p>
-                <p className="tc-mask tc-card-note"><span>{tx(card.note)}</span></p>
-                {index === 2 && (
-                  <div className="tc-feature-row" aria-label={tx("Ontdekkingsfuncties")}>
-                    <span><MapPinned aria-hidden="true" /> {tx("Contextuele kaart")}</span>
-                    <span><Search aria-hidden="true" /> {tx("Intentiefilters")}</span>
-                    <span><UsersRound aria-hidden="true" /> {tx("Lokale curatie")}</span>
-                  </div>
-                )}
-                {index === 3 && (
-                  <div className="tc-feature-row" aria-label={tx("Toegankelijkheidsfuncties")}>
-                    <span><WifiOff aria-hidden="true" /> Offline</span>
-                    <span><Accessibility aria-hidden="true" /> {tx("Familie & ouderen")}</span>
-                    <span><ShieldCheck aria-hidden="true" /> {tx("Herkomst zichtbaar")}</span>
-                  </div>
-                )}
-                {index === 4 && (
-                  <p className="tc-system-caption">{tx("Canela draagt het verhaal. Inter en Work Sans houden de bediening stil en precies.")}</p>
-                )}
-                {index === 5 && (
-                  <ul className="tc-validation-list">
-                    <li>{tx("Past de route echt beter bij het moment?")}</li>
-                    <li>{tx("Verlaagt offline zekerheid de mentale belasting?")}</li>
-                    <li>{tx("Blijft communitykennis betrouwbaar en actueel?")}</li>
-                  </ul>
-                )}
-              </div>
-              <figure className={`tc-card-media${"styleGuide" in card ? " tc-style-card-media" : ""}`}>
-                {"styleGuide" in card ? (
-                  <CaseStyleGuide data={localizedStyleGuide} />
-                ) : (
-                  <Image src={card.image} alt={tx(card.imageAlt)} fill sizes="(max-width: 760px) 92vw, 54vw" />
-                )}
-              </figure>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <CaseDeepDive items={cards.slice(3).map((card) => ({ ...card, eyebrow: tx(card.eyebrow), title: tx(card.title), body: tx(card.body), note: tx(card.note) }))} locale={locale} />
-
-      <section className="tc-proof" id="case-evidence" aria-labelledby="tc-proof-title">
-        <header className="tc-proof-heading">
-          <p>{locale === "en" ? "Route frames / local context" : "Routebeelden / lokale context"}</p>
-          <h2 id="tc-proof-title">{tx("Eén systeem.")}<br />{tx("Drie formaten.")}<br /><em>{tx("Vier kernschermen.")}</em></h2>
-          <p>{locale === "en" ? "Four representative frames show how discovery moves from landing page to map and story. The full exports remain available on request." : "Vier representatieve schermen tonen hoe ontdekking beweegt van landingspagina naar kaart en verhaal. De volledige exports blijven op verzoek beschikbaar."}</p>
+      <section className="tc-tareeqi-flow tc-tareeqi-iterations" id="case-evidence" aria-labelledby="tareeqi-iterations-title">
+        <header className="tc-tareeqi-chapter">
+          <p>{locale === "en" ? "Design process" : "Ontwerpproces"}</p>
+          <h2 id="tareeqi-iterations-title">{locale === "en" ? "From rough sketch to interface" : "Van eerste schets naar interface"}</h2>
         </header>
-        <div className="tc-proof-grid">
-          {proofFrames.slice(0, 4).map((frame, index) => (
-            <figure className="tc-proof-frame" key={frame.label}>
-              <div className="tc-proof-media">
-                <Image
-                  src={frame.src}
-                  alt={locale === "en" ? `Responsive Tareeqi interface ${index + 1}` : `${frame.label} van Tareeqi`}
-                  fill
-                  sizes="(max-width: 760px) 86vw, 29vw"
-                />
-              </div>
-              <figcaption>{tx(frame.label)}</figcaption>
-            </figure>
-          ))}
+
+        <figure>
+          <figcaption>
+            <h3>{locale === "en" ? "Original sketch" : "Originele schets"}</h3>
+            <p>{locale === "en" ? "The first sketch lays out the home page, the city choice, the map and a sitemap on one sheet." : "De eerste schets brengt de homepage, stadskeuze, kaart en sitemap op één blad samen."}</p>
+          </figcaption>
+          <Image className="tc-tareeqi-sketch" src="/projects/tareeqi-2026/original-sketch.jpg" width={1694} height={1244} alt={locale === "en" ? "Original hand-drawn Tareeqi website sketch" : "Originele handgetekende schets van de Tareeqi-website"} sizes="(max-width: 760px) 94vw, 48rem" />
+        </figure>
+
+        <h3>{locale === "en" ? "Two ways to present the features" : "Twee manieren om de functies te presenteren"}</h3>
+        <p>{locale === "en" ? "Both explorations use the same tile arrangement and put the Tareeqi logo at the centre." : "Beide verkenningen gebruiken dezelfde tegelindeling en plaatsen het Tareeqi-logo centraal."}</p>
+        <div className="tc-tareeqi-comparison">
+          <figure>
+            <Image src="/projects/tareeqi-2026/feature-tiles-compact.png" width={822} height={691} alt={locale === "en" ? "Feature tiles with compact labels and descriptions" : "Functietegels met compacte labels en beschrijvingen"} sizes="(max-width: 760px) 94vw, 34rem" />
+            <figcaption><h4>{locale === "en" ? "Compact tiles" : "Compacte tegels"}</h4><p>{locale === "en" ? "Short headings and descriptions carry most of the information. One tile includes a small icon." : "Korte koppen en beschrijvingen dragen de meeste informatie. Eén tegel heeft een klein pictogram."}</p></figcaption>
+          </figure>
+          <figure>
+            <Image src="/projects/tareeqi-2026/feature-tiles-illustrated.png" width={822} height={837} alt={locale === "en" ? "Feature tiles with numbers, illustrations and a row of supporting notes" : "Functietegels met nummers, illustraties en aanvullende toelichting"} sizes="(max-width: 760px) 94vw, 34rem" />
+            <figcaption><h4>{locale === "en" ? "Illustrated tiles" : "Geïllustreerde tegels"}</h4><p>{locale === "en" ? "Numbers and line illustrations sit above the headings. An extra block below the grid lists supporting features." : "Nummers en lijnillustraties staan boven de koppen. Onder het raster staat een extra blok met ondersteunende functies."}</p></figcaption>
+          </figure>
         </div>
+        <p>{locale === "en" ? "The features described in these tiles, including offline access, are concept proposals." : "De functies in deze tegels, waaronder offline toegang, zijn conceptvoorstellen."}</p>
       </section>
 
-      <section className="tc-contribution" id="case-outcome">
-        <p>{locale === "en" ? "My role / concept evidence" : "Mijn rol / conceptbewijs"}</p>
-        <div>
-          <h2>{tx("Niet aantonen dat ik een interface kan maken. Aantonen dat ik een onbenutte vraag kan vinden en vertalen naar een toetsbaar systeem.")}</h2>
-          <p>{tx("De waarde van Tareeqi zit voor mij in de verbinding tussen observatie, positionering en uitvoering. Ik heb de kans afgebakend, de kernfuncties geprioriteerd, het responsive systeem ontworpen en zichtbaar gemaakt welke aannames nog validatie nodig hebben.")}</p>
-        </div>
+      <section className="tc-tareeqi-flow tc-tareeqi-system" aria-labelledby="tareeqi-system-title">
+        <h2 id="tareeqi-system-title">{locale === "en" ? "One type system for reading and choosing" : "Eén typografisch systeem voor lezen en kiezen"}</h2>
+        <p>{locale === "en"
+          ? "I used Canela for editorial headings and Inter and Work Sans for search, filters and place labels. That distinction gives the story pages room for longer reading and keeps the controls easy to pick out on the map."
+          : "Ik gebruikte Canela voor verhalende koppen en Inter en Work Sans voor zoeken, filters en pleklabels. Zo krijgen de verhaalpagina’s ruimte voor langere tekst en blijft de bediening herkenbaar op de kaart."}</p>
+        <CaseStyleGuide data={localizedStyleGuide} />
       </section>
+
+      <TareeqiDemo locale={locale} mapImage={mapImage} />
 
       <footer className="tc-footer">
         <p>{tx("Volgende case / Concept Solution")}</p>

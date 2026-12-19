@@ -39,9 +39,9 @@ const cards = [
   {
     number: "01",
     eyebrow: "De starthypothese",
-    title: "Verhuizen is één beslissing. Aankomen zijn er duizend.",
-    body: "De case start met de hypothese dat nieuwe bewoners dagelijks antwoorden zoeken over visa, verkeer, gezondheidszorg, wonen en lokaal gedrag, terwijl algemene nieuwsfeeds te breed zijn of de context voor een concrete beslissing missen.",
-    note: "De aanname: niet meer nieuws, maar lokale betekenis op het juiste moment.",
+    title: "Lokale informatie voor nieuwe bewoners",
+    body: "De aanname is dat nieuwe bewoners bij praktische vragen over visa, verkeer, zorg en wonen context missen in algemene nieuwsfeeds.",
+    note: "Een concrete vraag vormt daarom het vertrekpunt voor het ontwerp.",
     image: "/projects/bayn-2026/laptop-home.webp",
     imageAlt: "Bayn Signal landingspagina in een laptopmockup",
     tone: "bayn-beige",
@@ -49,9 +49,9 @@ const cards = [
   {
     number: "02",
     eyebrow: "De producthypothese",
-    title: "Nieuws vertelt wat er gebeurt. Een signaal vertelt wat dat voor jou verandert.",
-    body: "Bayn Signal onderzoekt de mogelijke ruimte tussen formele berichtgeving en losse communitytips. Het concept brengt snelheid, bronvermelding en ervaringskennis samen; onderzoek moet nog uitwijzen of dit informatie echt eerder bruikbaar maakt.",
-    note: "Relevantie vóór volume: ieder signaal moet een concrete beslissing of vervolgstap verbeteren.",
+    title: "Wat verandert er voor de lezer?",
+    body: "Ik ontwierp korte updates die berichtgeving combineren met bronvermelding en ervaringen van bewoners.",
+    note: "Bij elk bericht hoort een praktische consequentie of vervolgstap.",
     image: "/projects/bayn-2026/phones.webp",
     imageAlt: "Bayn Signal artikelen en lokale updates op twee smartphones",
     tone: "bayn-green",
@@ -59,9 +59,9 @@ const cards = [
   {
     number: "03",
     eyebrow: "De oplossingsrichting",
-    title: "Eén lokale pulse voor aankomen, regelen, bewegen, wonen en verbinden.",
-    body: "De ervaring ordent artikelen, korte updates en community-inzichten rond levensmomenten in plaats van een eindeloze chronologische feed. Thema, locatie, tijdstip en urgentie maken vóór het openen al duidelijk waarom een bericht relevant is.",
-    note: "De interface helpt eerst scannen, daarna begrijpen en pas dan verdiepen.",
+    title: "Updates indelen op onderwerp en locatie",
+    body: "Ik ordende artikelen en korte updates rond terugkerende situaties, zoals verhuizen en vervoer regelen. Thema, locatie, tijdstip en urgentie staan in het overzicht.",
+    note: "De lezer kan die kenmerken bekijken voordat een bericht wordt geopend.",
     image: "/projects/bayn-2026/tablets.webp",
     imageAlt: "Bayn Signal artikeloverzicht en communitysignalen op twee tablets",
     tone: "bayn-sage",
@@ -69,9 +69,9 @@ const cards = [
   {
     number: "04",
     eyebrow: "Productlogica",
-    title: "Context moet dichter bij de claim staan dan de volgende klik.",
-    body: "Ieder signaal toont bron, publicatiemoment, lokale reikwijdte en praktische impact. Verdiepende artikelen verbinden uitleg met vergelijkingen en ervaringen van bewoners, zodat snelheid niet ten koste gaat van betrouwbaarheid.",
-    note: "Een rustig systeem maakt urgentie herkenbaar zonder van ieder bericht een alarm te maken.",
+    title: "De bron bij het signaal",
+    body: "Bij een signaal plaats ik de bron, datum en lokale reikwijdte samen met de praktische betekenis. Het artikel biedt ruimte voor uitleg en ervaringen van bewoners.",
+    note: "Bron en context krijgen zo een vaste plek bij de informatie.",
     image: "/projects/bayn-2026/article-desktop.webp",
     imageAlt: "Uitgebreide Bayn Signal artikelpagina met vergelijking en communitycontext",
     tone: "bayn-mint",
@@ -79,9 +79,9 @@ const cards = [
   {
     number: "05",
     eyebrow: "Het visuele systeem",
-    title: "Een kalme informatielaag met groen als teken van richting en vertrouwen.",
-    body: "Deep Green verankert de identiteit en geeft acties voldoende contrast. Signal Green markeert actuele informatie; Light Sage en Warm Beige houden lange artikelen luchtig. De typografie blijft helder en compact, zodat inhoud altijd vóór decoratie komt.",
-    note: "De visuele stem voelt lokaal en behulpzaam, niet journalistiek afstandelijk of sociaal-medialuid.",
+    title: "Kleur voor acties en actuele informatie",
+    body: "Ik gebruikte donkergroen voor acties en een lichter groen voor actuele informatie. Saliegroen en beige vormen de achtergrond voor langere artikelen.",
+    note: "Dezelfde kleurrol komt terug op overzicht en artikel.",
     image: "",
     imageAlt: "Bayn Signal style guide",
     tone: "bayn-deep",
@@ -90,9 +90,9 @@ const cards = [
   {
     number: "06",
     eyebrow: "Wat nog bewezen moet worden",
-    title: "Het concept maakt relevantie scanbaar. Echte gebruikers moeten bewijzen welke signalen hun gedrag verbeteren.",
-    body: "Bayn Signal is een zelf geïnitieerde ontwerpvisie, geen gelanceerd klantproduct. De volgende stap is toetsen welke bronnen vertrouwen wekken, of de categorieën snel genoeg worden begrepen en of een persoonlijke pulse mensen eerder tot een passende actie brengt.",
-    note: "De schermen zijn de hypothese. Begrip, vertrouwen en bruikbare actie zijn de meetpunten.",
+    title: "Vinden lezers de juiste vervolgstap?",
+    body: "Ik wil onderzoeken of nieuwe bewoners een relevant bericht vinden, de bron kunnen terugvinden en weten welke actie past bij hun situatie.",
+    note: "Dat kan met een concrete taak rond een lokale wijziging.",
     image: "/projects/bayn-2026/hero-laptops.webp",
     imageAlt: "Bayn Signal eindconcept op twee laptops",
     tone: "bayn-green",
@@ -229,7 +229,7 @@ export function BaynSignalExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <section className="tc-contribution" id="case-outcome">
         <p>{locale === "en" ? "My role / hypothesis boundary" : "Mijn rol / grens van de hypothese"}</p>
-        <div><h2>{tx("Van informatie-overload naar een lokale pulse die betekenis vóór volume plaatst.")}</h2><p>{tx("Ik vertaalde de nichekans naar positionering, contentarchitectuur, signaalhiërarchie en een responsive interfacesysteem. Omdat dit een conceptproject is, presenteer ik geen verzonnen impactcijfers; de case maakt juist zichtbaar welke aannames rond relevantie, vertrouwen en gedrag met echte gebruikers getoetst moeten worden.")}</p></div>
+        <div><h2>{tx("Van lokale update naar praktische vervolgstap")}</h2><p>{tx("Ik ontwierp het overzicht, de opbouw van een update en de artikelpagina. Een volgende test kan laten zien of bewoners de bron en de praktische betekenis van een bericht kunnen terugvinden.")}</p></div>
       </section>
 
       <footer className="tc-footer">

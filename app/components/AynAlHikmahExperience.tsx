@@ -38,9 +38,9 @@ const cards = [
   {
     number: "01",
     eyebrow: "De observatie",
-    title: "De kennisreis eindigt niet bij vertrek. De omgeving die haar draagt vaak wel.",
-    body: "Na een verblijf in Mekka of Medina blijven motivatie en intentie bestaan, maar verdwijnen toegang tot vertrouwde boeken, geleerden en het dagelijkse ritme van samen leren. Bestaande webshops lossen vooral de aankoop op, niet het volhouden.",
-    note: "Het probleem was niet: waar koop ik een boek? Het was: hoe blijf ik thuis gericht leren?",
+    title: "Thuis verder leren na Medina",
+    body: "Het concept vertrekt vanuit een vraag: hoe vind je thuis boeken en begeleiding die aansluiten op wat je tijdens je verblijf leerde?",
+    note: "De boekkeuze is het eerste moment waarop het ontwerp kan helpen.",
     image: "/projects/ayn-2026/laptop-home.webp",
     imageAlt: "Ayn Al-Hikmah landingspagina in een laptopmockup",
     tone: "ayn-beige",
@@ -48,9 +48,9 @@ const cards = [
   {
     number: "02",
     eyebrow: "De marktkans",
-    title: "Commerce kan toegang geven. Begeleiding maakt van toegang een pad.",
-    body: "Ik koppelde de betrouwbaarheid van een gespecialiseerde boekhandel aan de continuïteit van een leeromgeving. Zo wordt iedere titel niet alleen een product, maar een mogelijke stap binnen een groter onderwerp, niveau en ritme.",
-    note: "Niet méér boeken tonen, maar duidelijker maken welk boek wanneer waardevol wordt.",
+    title: "Een boek kiezen op onderwerp en niveau",
+    body: "Ik bracht de boekhandel en leeromgeving bij elkaar. Een titel krijgt context over onderwerp en niveau, zodat iemand kan beoordelen waar die in een leerpad past.",
+    note: "Die context hoort bij de keuze voor een titel.",
     image: "/projects/ayn-2026/phones.webp",
     imageAlt: "Ayn Al-Hikmah concept op twee smartphones",
     tone: "ayn-mango",
@@ -58,9 +58,9 @@ const cards = [
   {
     number: "03",
     eyebrow: "De oplossingsrichting",
-    title: "Eén ecosysteem voor ontdekken, kiezen, begrijpen en doorgaan.",
-    body: "De ervaring verbindt gecureerde boeken, auteurs en niveaus met guided onboarding, taalondersteuning en live sessies. Een persoonlijke route maakt zichtbaar waar iemand begint, wat een haalbare volgende stap is en welke hulp daarbij past.",
-    note: "De winkel is de ingang. Het leerpad is de reden om terug te komen.",
+    title: "Een volgende stap na aankoop",
+    body: "Het ontwerp verbindt boeken en auteurs met een introductie, taalondersteuning en live sessies. Een leerpad laat zien waar iemand kan beginnen en welke hulp daarbij beschikbaar kan zijn.",
+    note: "Het leerpad maakt die ondersteuning onderdeel van het concept.",
     image: "/projects/ayn-2026/tablets.webp",
     imageAlt: "Ayn Al-Hikmah leerpaden op twee tablets",
     tone: "ayn-cream",
@@ -68,9 +68,9 @@ const cards = [
   {
     number: "04",
     eyebrow: "Productlogica",
-    title: "Authenticiteit moet vóór de aankoop zichtbaar en navigeerbaar zijn.",
-    body: "Titels worden niet alleen op categorie ontsloten, maar ook op auteur, taal, niveau, onderwerp en gewenste ondersteuning. Op de detailpagina krijgt context evenveel gewicht als prijs: waarom dit boek ertoe doet, voor wie het geschikt is en wat logisch volgt.",
-    note: "Vertrouwen ontstaat wanneer herkomst, moeilijkheid en vervolgstap zichzelf uitleggen.",
+    title: "Herkomst en niveau op de boekdetailpagina",
+    body: "De catalogus biedt ingangen via auteur, taal, niveau en onderwerp. Op de detailpagina staat bij de prijs voor wie het boek geschikt is en welke titel of ondersteuning erop kan volgen.",
+    note: "Zo kan de lezer die informatie vóór aankoop beoordelen.",
     image: "/projects/ayn-2026/detail-desktop.webp",
     imageAlt: "Uitgebreide boekdetailpagina van Ayn Al-Hikmah",
     tone: "ayn-tan",
@@ -78,9 +78,9 @@ const cards = [
   {
     number: "05",
     eyebrow: "Het visuele systeem",
-    title: "De rust van een bibliotheek, met warmte op ieder beslismoment.",
-    body: "Bordeaux geeft de ervaring autoriteit zonder afstandelijk te worden. Cream en warm beige creëren leesruimte; mango markeert hulp en actie. Tajawal zet richting in de koppen, terwijl Lora langere uitleg bewust vertraagt.",
-    note: "Het systeem voelt inhoudelijk en menselijk, nooit als een generieke marktplaats.",
+    title: "Typografie voor kiezen en lezen",
+    body: "Ik gebruikte Tajawal voor koppen en Lora voor langere uitleg. Crème en beige vormen de basis; mango markeert hulp en acties.",
+    note: "Op de boekdetailpagina staan bediening en leesinhoud naast elkaar.",
     image: "",
     imageAlt: "Ayn Al-Hikmah style guide",
     tone: "ayn-bordeaux",
@@ -89,9 +89,9 @@ const cards = [
   {
     number: "06",
     eyebrow: "Wat nog bewezen moet worden",
-    title: "Het concept maakt de leerlus zichtbaar. Echte studenten moeten bewijzen of die lus standhoudt.",
-    body: "Ayn Al-Hikmah is een zelf geïnitieerde ontwerpvisie, geen gelanceerd klantproduct. De volgende stap is toetsen of mensen betere titels kiezen, de aanbevelingen begrijpen en na aankoop daadwerkelijk terugkeren voor ondersteuning en een volgende stap.",
-    note: "De schermen zijn de hypothese. Begrip, vertrouwen en volhouden zijn de meetpunten.",
+    title: "De boekkeuze en het vervolg toetsen",
+    body: "Ik wil toetsen of lezers een titel op hun niveau kunnen kiezen, begrijpen waarom die wordt aanbevolen en weten waar ze daarna ondersteuning vinden.",
+    note: "Terugkeer na aankoop vraagt om een aparte meting.",
     image: "/projects/ayn-2026/hero-laptops.webp",
     imageAlt: "Ayn Al-Hikmah eindconcept op twee laptops",
     tone: "ayn-mango",
@@ -224,7 +224,7 @@ export function AynAlHikmahExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <section className="tc-contribution" id="case-outcome">
         <p>{locale === "en" ? "My role / concept to validate" : "Mijn rol / concept om te toetsen"}</p>
-        <div><h2>{tx("Van een webshop voor boeken naar een omgeving die kennis helpt landen, groeien en doorgaan.")}</h2><p>{tx("Ik vertaalde de nichekans naar positionering, servicearchitectuur, informatiehiërarchie en een responsive interface. Omdat dit een conceptproject is, presenteer ik geen verzonnen impactcijfers; de case maakt juist helder welke aannames met kenniszoekers getoetst moeten worden.")}</p></div>
+        <div><h2>{tx("Van boekkeuze naar ondersteuning bij het leren")}</h2><p>{tx("Ik werkte de catalogus, boekdetailpagina en het leerpad uit. De volgende ontwerpvraag is of lezers begrijpen welk boek bij hun niveau past en welke ondersteuning erop volgt.")}</p></div>
       </section>
 
       <footer className="tc-footer">
