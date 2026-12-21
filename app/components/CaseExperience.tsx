@@ -65,8 +65,15 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
   const tx = (value: string) => translateText(locale, value);
   const localizedStyleGuide = {
     ...tareeqiStyleGuide,
-    displayUse: tx(tareeqiStyleGuide.displayUse),
-    interfaceUse: tx(tareeqiStyleGuide.interfaceUse),
+    displayUse: locale === "en" ? "Editorial headings and longer stories have a more expressive reading voice." : "Verhalende koppen en langere teksten krijgen een uitgesproken leesritme.",
+    interfaceUse: locale === "en" ? "Compact labels give search, filters and place previews their own rhythm." : "Compacte labels structureren het zoekveld, de filters en de plekpreview.",
+    colors: tareeqiStyleGuide.colors.map((color, index) => ({
+      ...color,
+      name: (locale === "en" ? ["Light cream", "Pale green", "Brown", "Dark ink"] : ["Licht crème", "Lichtgroen", "Bruin", "Donkere inkt"])[index],
+      use: (locale === "en"
+        ? ["Light background for reading", "A cool surface alongside the map", "An accent for editorial emphasis", "Dark text on light surfaces"]
+        : ["Lichte achtergrond voor langere tekst", "Koel vlak naast de kaart", "Accent in de redactionele stijl", "Donkere tekst op lichte vlakken"])[index],
+    })),
   };
 
   useLayoutEffect(() => {
@@ -188,6 +195,7 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
         <p>{locale === "en"
           ? "For the next prototype I would connect the filters to a shorter list, show who recommended each place and when, and make a route available offline."
           : "In het volgende prototype zou ik de filters koppelen aan een kortere lijst, bij elke plek tonen wie die heeft aanbevolen en wanneer, en een route offline beschikbaar maken."}</p>
+        <CaseStyleGuide data={localizedStyleGuide} locale={locale} />
       </section>
 
       <CaseResearchEvidence variant="tareeqi" locale={locale} />
@@ -219,11 +227,6 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
           </figure>
         </div>
         <p>{locale === "en" ? "The features described in these tiles, including offline access, are concept proposals." : "De functies in deze tegels, waaronder offline toegang, zijn conceptvoorstellen."}</p>
-      </section>
-
-      <section className="tc-tareeqi-flow tc-tareeqi-system" aria-labelledby="tareeqi-system-title">
-        <h2 id="tareeqi-system-title">{locale === "en" ? "One type system for reading and choosing" : "Eén typografisch systeem voor lezen en kiezen"}</h2>
-        <CaseStyleGuide data={localizedStyleGuide} />
       </section>
 
       <TareeqiDemo locale={locale} mapImage={mapImage} />

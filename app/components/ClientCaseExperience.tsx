@@ -8,6 +8,7 @@ import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import type { EditorialCase } from "../data/caseContent";
 import { LanguageSwitcher, Locale, localeHref } from "../i18n";
 import { CaseDecisions } from "./CaseDecisions";
+import { projectVisualSystem } from "../data/visualSystems";
 import { CaseSectionIndex } from "./CaseSectionIndex";
 import { initCaseMotion } from "./caseScrollStory";
 
@@ -515,6 +516,7 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
           title: pick(locale, item.title),
           body: pick(locale, item.body),
         }))}
+        system={projectVisualSystem(story.theme, locale)}
         visual={{
           title: pick(locale, visual.title),
           body: pick(locale, visual.body),

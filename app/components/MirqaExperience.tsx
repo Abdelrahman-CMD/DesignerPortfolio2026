@@ -10,6 +10,7 @@ import BellOff from "lucide-react/icons/bell-off";
 import CheckCircle2 from "lucide-react/icons/check-circle-2";
 import { LanguageSwitcher, Locale, localeHref } from "../i18n";
 import { CaseDecisions } from "./CaseDecisions";
+import { projectVisualSystem } from "../data/visualSystems";
 import { CaseSectionIndex } from "./CaseSectionIndex";
 import { initCaseMotion } from "./caseScrollStory";
 
@@ -324,7 +325,7 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         </div>
       </section>
 
-      <CaseDecisions locale={locale} visual={{
+      <CaseDecisions locale={locale} system={projectVisualSystem("mirqa", locale)} visual={{
         title: locale === "en" ? "One time to act on, then the details" : "Eerst de vertrektijd, dan de berekening",
         body: locale === "en"
           ? "I gave the departure time the largest type on Home, against a dark card. On the light panel below, clay marks the reminder button. Plan uses the same accent for the departure time, with smaller, regularly spaced figures for the minutes and prayer times that explain it."

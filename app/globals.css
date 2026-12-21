@@ -11773,3 +11773,105 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
 @media (max-width: 760px) {
   .tc-decision-visual { grid-template-columns: 1fr; }
 }
+
+.tc-style-board-full {
+  height: auto;
+  margin-block: clamp(1.25rem, 3vw, 2.5rem) 0;
+  grid-template-rows: auto auto auto;
+}
+
+.tc-style-board-full .tc-style-board-head {
+  min-height: 3.75rem;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.tc-style-board-full .tc-style-board-head > span {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.tc-style-board-full .tc-style-board-head > b {
+  text-align: end;
+}
+
+.tc-style-board-full .tc-style-board-head img {
+  height: clamp(2.25rem, 5vw, 4rem);
+}
+
+.tc-style-board-full .tc-style-type {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tc-style-board-full .tc-style-type article {
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 1.45fr);
+  gap: clamp(0.75rem, 2vw, 2rem);
+  padding: clamp(0.9rem, 2vw, 2rem);
+}
+
+.tc-style-board-full .tc-style-type strong {
+  font-size: clamp(2.2rem, 4.8vw, 6rem);
+  line-height: 1;
+}
+
+.tc-style-board-full .tc-style-type article:last-child strong,
+.tc-style-board-full.tc-style-board-atotz .tc-style-type strong {
+  font-family: var(--sans);
+  font-weight: 650;
+}
+
+.tc-style-board-full.tc-style-board-mirqa .tc-style-type article:last-child strong {
+  font-family: ui-monospace, monospace;
+  font-size: clamp(1.1rem, 2.8vw, 3.5rem);
+  letter-spacing: -0.07em;
+}
+
+.tc-style-board-full .tc-style-type b,
+.tc-style-board-full .tc-style-type span,
+.tc-style-board-full .tc-style-colors :is(b, p, span) {
+  font-size: clamp(0.85rem, 1.15vw, 1rem);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.tc-style-board-full .tc-style-type span {
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.tc-style-board-full .tc-style-colors {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.tc-style-board-full .tc-style-colors > div {
+  padding: clamp(0.75rem, 1.5vw, 1.5rem);
+  gap: 0.4rem;
+}
+
+.tc-style-board-full .tc-style-colors p {
+  margin: 0;
+}
+
+.tc-style-board-full .tc-style-colors span {
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .tc-style-board-full .tc-style-type {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tc-style-board-full .tc-style-type article {
+    border-right: 0;
+    grid-template-columns: minmax(3.75rem, 0.4fr) minmax(0, 1.6fr);
+  }
+
+  .tc-style-board-full .tc-style-type article + article {
+    border-top: 1px solid rgba(45, 42, 38, 0.18);
+  }
+
+  .tc-style-board-full .tc-style-colors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
