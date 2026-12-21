@@ -1,3 +1,4 @@
+import { isVisibleCase } from "./data/caseVisibility";
 import type { MetadataRoute } from "next";
 import { caseSeo, caseSlugs } from "./data/caseSeo";
 
@@ -30,7 +31,7 @@ type Entry = { path: string; updated: string; priority: number; changeFrequency:
 const entries: Entry[] = [
   { path: "", updated: HOME_UPDATED, priority: 1, changeFrequency: "weekly" },
   { path: "/cv", updated: CV_UPDATED, priority: 0.7, changeFrequency: "monthly" },
-  ...caseSlugs.map((slug): Entry => ({
+  ...caseSlugs.filter(isVisibleCase).map((slug): Entry => ({
     path: `/cases/${slug}`,
     updated: caseSeo[slug].updated,
     priority: 0.7,

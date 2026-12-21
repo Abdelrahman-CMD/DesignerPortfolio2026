@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import { caseCount, casePosition, nextVisibleCase } from "../data/caseVisibility";
 import { CSSProperties, useLayoutEffect, useRef } from "react";
 import ArrowLeft from "lucide-react/icons/arrow-left";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import type { EditorialCase } from "../data/caseContent";
 import { LanguageSwitcher, Locale, localeHref } from "../i18n";
-import { CaseDeepDive } from "./CaseDeepDive";
+import { CaseDecisions } from "./CaseDecisions";
 import { CaseSectionIndex } from "./CaseSectionIndex";
 import { initCaseMotion } from "./caseScrollStory";
 
@@ -42,13 +43,6 @@ type ClientStory = {
   }[];
   metrics: readonly { value: string; label: LocalCopy; source: LocalCopy }[];
   metricContext: LocalCopy;
-  deepDive: readonly {
-    number: string;
-    eyebrow: LocalCopy;
-    title: LocalCopy;
-    body: LocalCopy;
-    note: LocalCopy;
-  }[];
   proof: {
     kicker: LocalCopy;
     title: LocalCopy;
@@ -81,7 +75,7 @@ const clientStories: Record<ClientSlug, ClientStory> = {
       meta: [
         { label: copy("Uitdaging", "Challenge"), value: copy("Offline vertrouwen digitaal voelbaar maken", "Make offline trust tangible online") },
         { label: copy("Mijn rol", "My role"), value: copy("Strategie · UX/UI · Figma · Framer", "Strategy · UX/UI · Figma · Framer") },
-        { label: copy("Bewijs", "Evidence"), value: copy("Search Console · Analytics · publieke audit", "Search Console · Analytics · public audit") },
+        { label: copy("Bewijs", "Evidence"), value: copy("252 organische klikken uit 13K vertoningen · 16 maanden", "252 organic clicks from 13K impressions · 16 months") },
       ],
       image: "/projects/hijama-2026/hero-laptops.webp",
       imageAlt: copy("Hijama ’N Cups homepage en behandelingen op twee laptops", "Hijama ’N Cups homepage and treatments shown on two laptops"),
@@ -96,14 +90,13 @@ const clientStories: Record<ClientSlug, ClientStory> = {
     cards: [
       {
         number: "01",
-        eyebrow: copy("De klantvraag", "The client challenge"),
-        title: copy("Nieuwe bezoekers willen weten wie hen behandelt", "New visitors want to know who will treat them"),
-        body: copy("Nora had al een sterke reputatie en vaste klantenkring. De website moest nieuwe bezoekers welkom heten, haar deskundigheid zichtbaar maken en onzekerheid rond een eerste behandeling verlagen.", "Nora already had a strong reputation and loyal client base. The website had to welcome new visitors, make her expertise visible and reduce uncertainty around a first treatment."),
-        note: copy("Niet harder verkopen. Eerst de drempel verlagen om een vraag te stellen.", "Not a harder sell. First make it easier to ask a question."),
+        eyebrow: copy("De eerste behandelvraag", "The first treatment question"),
+        title: copy("De FAQ is ook een ingang vanuit Google", "The FAQ is also an entry point from Google"),
+        body: copy("Ik gaf vragen over behandelingen een eigen plek. De FAQ was bedoeld voor bezoekers die eerst uitleg zoeken en blijkt na de homepage de best gevonden pagina. Daarna kan de bezoeker een behandeling bekijken of Nora een vraag stellen.", "I gave treatment questions a dedicated page. The FAQ was designed for visitors looking for an explanation and became the most visible page in search after the homepage. Visitors can then review a treatment or ask Nora a question."),
+        note: copy("Search Console laat zien dat bezoekers de FAQ via Google kunnen vinden.", "Search Console shows that people can find the FAQ through Google."),
         tone: "hijama-ivory",
-        image: "/projects/hijama-2026/about-desktop.webp",
-        imageAlt: copy("De Over Nora-pagina van Hijama ’N Cups", "The About Nora page of Hijama ’N Cups"),
-        annotation: copy("vertrouwen begint bij wie er behandelt", "trust starts with who provides the care"),
+        image: "/projects/hijama-2026/faq-questions.jpg",
+        imageAlt: copy("Veelgestelde behandelvragen op de website van Hijama ’N Cups", "Frequently asked treatment questions on the Hijama ’N Cups website"),
       },
       {
         number: "02",
@@ -144,11 +137,6 @@ const clientStories: Record<ClientSlug, ClientStory> = {
       { value: "85%", label: copy("mobiele bezoekers · 44 van 52", "mobile visitors · 44 of 52"), source: copy("Site-analytics", "Site analytics") },
     ],
     metricContext: copy("52 unieke bezoekers genereerden recent 145 paginaweergaven: 2,8 per bezoeker, met Diensten, Over Nora, Wet Cupping en FAQ bij de meest bekeken routes. Zoekcijfers uit Search Console, gemeten van 15 juni 2025 tot 14 oktober 2026: de site wordt gevonden op “hijama amsterdam” en niet op “cupping amsterdam”, waar ook fysiotherapeuten en wellnesscentra op mikken.", "52 unique visitors recently generated 145 pageviews: 2.8 per visitor, with Services, About Nora, Wet Cupping and FAQs among the most-viewed routes. Search figures from Search Console, measured 15 June 2025 to 14 October 2026: the site is found on “hijama amsterdam” and not on “cupping amsterdam”, a term physiotherapists and wellness centres target too."),
-    deepDive: [
-      { number: "05", eyebrow: copy("Publieke audit", "Public audit"), title: copy("13 van 13 pagina’s bereikbaar", "13 of 13 pages reachable"), body: copy("Iedere sitemap-URL gaf een succesvolle respons en bevatte een unieke titel, description, canonical, social metadata en één H1.", "Every sitemap URL returned successfully and included a unique title, description, canonical, social metadata and one H1."), note: copy("De audit bewijst technische levering en crawlbaarheid, maar garandeert geen zoekpositie.", "The audit proves technical delivery and crawlability, but does not guarantee rankings.") },
-      { number: "06", eyebrow: copy("Gedrag", "Behaviour"), title: copy("Bezoekers verdiepen zich verder dan de entree", "Visitors move beyond the entrance"), body: copy("De 145 paginaweergaven bij 52 unieke bezoekers laten zien dat behandelingen en vertrouwenscontent daadwerkelijk worden geopend.", "145 pageviews from 52 unique visitors show that treatment and trust content is actively explored."), note: copy("Gemiddeld 2,8 paginaweergaven per unieke bezoeker in de gemeten 30 dagen.", "An average of 2.8 pageviews per unique visitor during the measured 30 days.") },
-      { number: "07", eyebrow: copy("Grens van het bewijs", "Evidence boundary"), title: copy("WhatsApp is bereikbaar, maar nog niet doorgemeten", "WhatsApp is reachable, but not yet measured"), body: copy("Zonder eventtracking kan ik geen klik-, aanvraag- of boekingsconversie aan het ontwerp toeschrijven.", "Without event tracking, I cannot attribute click, enquiry or booking conversion to the design."), note: copy("Een eerlijke grens maakt de gemeten resultaten geloofwaardiger.", "An honest boundary makes the measured results more credible.") },
-    ],
     proof: {
       kicker: copy("Live ervaring / responsive gebouwd", "Live experience / built responsively"),
       title: copy("Eerst begrijpen. Dan vertrouwen. Dan contact.", "Understand first. Build trust. Then connect."),
@@ -173,7 +161,7 @@ const clientStories: Record<ClientSlug, ClientStory> = {
     theme: "atotz",
     hero: {
       kicker: copy("Live klantproject", "Live client project"),
-      lines: [copy("AtotZ", "AtotZ"), copy("Twee contactvragen.", "Two reasons to get in touch."), copy("Eén ingang.", "One way in.")],
+      lines: [copy("AtotZ", "AtotZ"), copy("Acht sectoren.", "Eight sectors."), copy("Gericht contact.", "Focused enquiries.")],
       summary: copy("Voor de eerste website van AtotZ bracht ik acht sectoren samen in één ontwerp. De contactpagina heeft twee ingangen: personeel zoeken en werk zoeken.", "I designed and built AtotZ’s first website around eight sectors and two reasons to get in touch: hiring staff and looking for work."),
       meta: [
         { label: copy("Uitdaging", "Challenge"), value: copy("Een eerste website voor acht sectoren", "A first website for eight sectors") },
@@ -195,11 +183,11 @@ const clientStories: Record<ClientSlug, ClientStory> = {
       {
         number: "01", eyebrow: copy("De contactkeuze", "The contact choice"),
         title: copy("Personeel zoeken of werk zoeken?", "Hiring staff or looking for work?"),
-        body: copy("De website was eerst vooral bedoeld voor werkgevers. Toen ook kandidaten een plek kregen, zette ik beide vragen bovenaan de contactsectie. Die keuze geeft AtotZ de aanleiding van het bericht mee, binnen één contactpagina.", "The site initially focused on employers. When it also needed to serve candidates, I put both options at the top of the contact section. That kept contact on one page and carried the purpose of each enquiry into the first message."),
-        note: copy("Die eerste keuze geeft richting aan het gesprek.", "That first choice sets up the conversation."),
+        body: copy("De contactpagina begint met ‘Ik zoek personeel’ en ‘Ik zoek werk’. In de formulierroute bepaalt die keuze de onderwerpregel van de mail die AtotZ ontvangt.", "The contact page opens with ‘I need staff’ and ‘I’m looking for work’. For people using the form, that choice sets the subject line in the email AtotZ receives."),
+        note: copy("AtotZ ziet de aanleiding vóór het bericht wordt geopend.", "AtotZ can see what the enquiry is about before opening the message."),
         tone: "atotz-steel", image: "/projects/live/atotz/contact-keuzeformulier.jpg",
         imageAlt: copy("AtotZ contactformulier met keuze tussen Ik zoek personeel en Ik zoek werk", "AtotZ contact form with a choice between I need staff and I am looking for work"),
-        tags: [copy("Werkgevers + kandidaten", "Employers + candidates"), copy("8 sectoren", "8 sectors"), copy("Eén contactroute", "One contact journey")],
+        tags: [copy("Werkgevers + kandidaten", "Employers + candidates"), copy("8 sectoren", "8 sectors"), copy("Formulier + WhatsApp", "Form + WhatsApp")],
       },
       {
         number: "02", eyebrow: copy("De sectorkaarten", "The sector cards"),
@@ -234,10 +222,6 @@ const clientStories: Record<ClientSlug, ClientStory> = {
       { value: "2 weken", label: copy("nazorg vóór overdracht", "aftercare before handover"), source: copy("Samenwerking", "Collaboration") },
     ],
     metricContext: copy("Search Console laat zien hoe vaak de site in Google verscheen. De klant vertelde los daarvan dat er aanvragen binnenkwamen.", "Search Console shows how often the site appeared in Google. Separately, the client reported receiving enquiries."),
-    deepDive: [
-      { number: "05", eyebrow: copy("Privacy", "Privacy"), title: copy("Vertrouwen opbouwen via de dienstverlening", "Building trust through the service"), body: copy("Ik stelde een pagina over de eigenaren voor. Zij wilden om privacyredenen buiten beeld blijven. Daarom gebruikte ik de sectorteksten en de uitleg over hun werkwijze om het bureau voor te stellen.", "I proposed a page about the owners. They preferred to stay out of view for privacy reasons, so I introduced the agency through the sector copy and an explanation of how they work."), note: copy("De werkwijze kreeg daardoor een grotere rol op de site.", "That made the agency’s way of working more prominent on the site.") },
-      { number: "06", eyebrow: copy("Afstemming", "Review"), title: copy("Keuzes onderweg afstemmen", "Reviewing decisions as I worked"), body: copy("Ik legde de keuzes tijdens de bouw aan de eigenaren voor. Er was binnen de projectweek geen gebruikerstest gepland.", "I reviewed the decisions with the owners during the build. The one-week project did not include a usability test."), note: copy("De eerste zoekcijfers kwamen na de lancering uit Search Console.", "The first search figures came from Search Console after launch.") },
-    ],
     proof: {
       kicker: copy("De opgeleverde website", "The delivered website"),
       title: copy("Van homepage naar eerste bericht", "From homepage to first message"),
@@ -265,7 +249,7 @@ const clientStories: Record<ClientSlug, ClientStory> = {
       meta: [
         { label: copy("Uitdaging", "Challenge"), value: copy("Vertrouwen bouwen vóór het eerste appje", "Build trust before the first message") },
         { label: copy("Mijn rol", "My role"), value: copy("Positionering · UX/UI · Webdesign & build", "Positioning · UX/UI · Web design & build") },
-        { label: copy("Resultaat", "Outcome"), value: copy("€2K+ boekingswaarde sinds juli 2026", "€2K+ booking value since July 2026") },
+        { label: copy("Resultaat", "Outcome"), value: copy("€2K+ boekingswaarde sinds juli 2026 · volgens de klant", "€2K+ booking value since July 2026 · client-reported") },
       ],
       image: "/projects/live/oppas/hero-section.jpg",
       imageAlt: copy("Herosectie van de live website van Oppas by Chaima", "Hero section of the live Oppas by Chaima website"),
@@ -283,8 +267,8 @@ const clientStories: Record<ClientSlug, ClientStory> = {
         title: copy("Ouders willen eerst weten wie er komt oppassen", "Parents want to know who will be caring for their children"),
         body: copy("De website moest veel meer doen dan beschikbaarheid tonen. Chaima’s pedagogische achtergrond, ervaring en manier van communiceren moesten al vóór de kennismaking voelbaar worden.", "The website had to do far more than show availability. Chaima’s educational background, experience and way of communicating needed to feel tangible before the introduction."),
         note: copy("Vertrouwen werd de informatiearchitectuur, niet alleen de uitstraling.", "Trust became the information architecture, not just the visual mood."),
-        tone: "oppas-paper", image: "/projects/live/oppas/huiselijk-vertrouwen.jpg",
-        imageAlt: copy("Huiselijke illustratie van Chaima met twee kinderen", "Homelike illustration of Chaima with two children"),
+        tone: "oppas-paper", image: "/projects/live/oppas/kennismaking-funnel.jpg",
+        imageAlt: copy("Kennismaking, taalkeuze en eerste contact bij Oppas by Chaima", "Introduction, language choice and first contact for Oppas by Chaima"),
         annotation: copy("het gevoel van thuis, vóór het eerste gesprek", "the feeling of home, before the first conversation"),
       },
       {
@@ -320,11 +304,6 @@ const clientStories: Record<ClientSlug, ClientStory> = {
       { value: "0", label: copy("kapotte beelden of mobiele overflow", "broken images or mobile overflow"), source: copy("Desktop + mobiel", "Desktop + mobile") },
     ],
     metricContext: copy("Alle drie taalpagina’s gaven een succesvolle respons, met eigen taalcode, canonical en social metadata. Alle zeven gecontroleerde afbeeldingen hebben een ingevulde alt-tekst. Search Console, 15 juli tot 14 oktober 2026: 35 klikken op 255 vertoningen, waarvan vijftien via de Engelse en Franse pagina’s.", "All three language pages returned successfully, with their own language code, canonical and social metadata. All seven checked images have non-empty alt text. Search Console, 15 July to 14 October 2026: 35 clicks from 255 impressions, fifteen of them through the English and French pages."),
-    deepDive: [
-      { number: "05", eyebrow: copy("Publieke audit", "Public audit"), title: copy("Drie talen, technisch als drie echte ingangen", "Three languages built as three real entrances"), body: copy("De Nederlandse, Engelse en Franse pagina’s hebben ieder correcte taalinstellingen, unieke metadata en structured data voor LocalBusiness, Person en ContactPoint.", "The Dutch, English and French pages each have correct language settings, unique metadata and structured data for LocalBusiness, Person and ContactPoint."), note: copy("Lokalisatie zit in de structuur, niet alleen in de vertaalde woorden.", "Localisation lives in the structure, not just the translated words.") },
-      { number: "06", eyebrow: copy("Toegankelijke levering", "Accessible delivery"), title: copy("Beelden, bediening en mobiele layout blijven bruikbaar", "Images, controls and mobile layout remain usable"), body: copy("De audit vond geen ontbrekende alt-teksten, geen onbenoemde bediening, geen kapotte afbeeldingen en geen horizontale overflow.", "The audit found no missing alt text, unnamed controls, broken images or horizontal overflow."), note: copy("Dit zijn sterke toegankelijkheidssignalen, geen volledige WCAG-certificering.", "These are strong accessibility signals, not full WCAG certification.") },
-      { number: "07", eyebrow: copy("Resultaatgrens", "Outcome boundary"), title: copy("De klant meldde meer dan €2.000 aan boekingswaarde", "The client reported over €2,000 in booking value"), body: copy("Het resultaat is door de eigenaar gedeeld en wordt daarom als klantgerapporteerd gepresenteerd. Kosten, marge en afzonderlijke acquisitiebronnen zijn niet beoordeeld.", "The result was shared by the owner and is therefore presented as client-reported. Costs, margin and individual acquisition sources were not assessed."), note: copy("De gerapporteerde boekingswaarde geeft een eerste beeld van de aanvragen.", "The reported booking value offers an initial view of the enquiries.") },
-    ],
     proof: {
       kicker: copy("Live ervaring / warm én concreet", "Live experience / warm and concrete"),
       title: copy("Een huiselijke sfeer met een duidelijke volgende stap.", "A homelike atmosphere with a clear next step."),
@@ -350,9 +329,87 @@ const clientStories: Record<ClientSlug, ClientStory> = {
 
 const pick = (locale: Locale, value: LocalCopy) => value[locale];
 
+const designDecisions = {
+  "atotz-detachering": [
+    {
+      title: copy("Contact via formulier én WhatsApp", "A choice between form and WhatsApp"),
+      body: copy("Tijdens de bouw besprak ik met de eigenaren hoe werkgevers en kandidaten contact zouden opnemen. We hielden het vertrouwde formulier voor wie liever mailt en boden WhatsApp aan voor wie direct wil berichten. Bij een formulierinzending vermeldt de onderwerpregel of iemand personeel zoekt of werk zoekt. Zo ziet AtotZ het type aanvraag al in de inbox.", "While building the site, I discussed with the owners how employers and candidates might reach out. We kept the familiar form for people who prefer email and offered WhatsApp for anyone who wants to start a chat. The form puts ‘hiring staff’ or ‘looking for work’ in the email subject, so AtotZ can identify the enquiry from the inbox."),
+    },
+    {
+      title: copy("De dienstverlening stelt het bureau voor", "Introduce the agency through its services"),
+      body: copy("Ik stelde een pagina over de eigenaren voor. Zij wilden om privacyredenen buiten beeld blijven. Daarom legde ik per sector uit wat AtotZ doet en gaf ik de werkwijze een eigen plek op de site.", "I proposed a page introducing the owners. They preferred to stay out of public view, so I explained what AtotZ does in each sector and gave its working process a dedicated place on the site."),
+    },
+  ],
+  "oppas-by-chaima": [
+    {
+      title: copy("Vijf vragen vóór het kennismaken", "Five questions before the introduction"),
+      body: copy("Chaima wilde vóór een eerste gesprek weten wat een gezin nodig had. De vijf vragen in het WhatsApp-bericht kwamen voort uit haar circa tien jaar ervaring met pedagogisch werk, oppassen en studie. Naam, woonplaats, huisdieren, de leeftijden van de kinderen en het gewenste oppasmoment geven haar een vertrekpunt voor het gesprek.", "Chaima wanted some context about a family before the first conversation. The five questions in the WhatsApp message drew on around ten years of childcare and educational work and study. The parent’s name, location, pets, children’s ages and the requested time give her a starting point for the conversation."),
+    },
+    {
+      title: copy("Een eigen ingang per taal", "A dedicated entry point for each language"),
+      body: copy("Ik gaf Nederlands, Engels en Frans elk een eigen pagina met eigen taalinstellingen en zoekmetadata, zodat ouders rechtstreeks op de juiste taalversie kunnen binnenkomen.", "I gave Dutch, English and French their own pages, language settings and search metadata so parents can land directly on the version in their language."),
+    },
+  ],
+  "hijaman-cups": [
+    {
+      title: copy("Een vraag uit Nora’s praktijk", "A question from Nora’s practice"),
+      body: copy("Nora kreeg in haar praktijk de vraag ‘Kan ik hijama laten doen tijdens mijn menstruatie?’ Ik nam die op in de FAQ. Daarmee konden bezoekers een persoonlijke vraag in hun eigen tijd lezen vóór ze besloten om contact op te nemen voor een intake.", "People asked Nora in her practice, ‘Can I have hijama during my period?’ I included that question in the FAQ so visitors could read about a personal concern in their own time before deciding whether to get in touch for an intake."),
+    },
+    {
+      title: copy("Contact vanuit de behandelpagina", "Contact from the treatment page"),
+      body: copy("Ik plaatste de WhatsApp-route bij de uitleg over behandelingen. Zo kan iemand vanuit de pagina over de betreffende behandeling een persoonlijk gesprek met Nora beginnen.", "I placed the WhatsApp link alongside the treatment information so visitors can start a personal conversation with Nora from the page about that treatment."),
+    },
+  ],
+} satisfies Record<ClientSlug, readonly { title: LocalCopy; body: LocalCopy }[]>;
+
+const visualDecisions = {
+  "atotz-detachering": {
+    title: copy("Eén bureau, een eigen gezicht per sector", "One agency, a different face for each sector"),
+    body: copy(
+      "Ik herhaalde dezelfde donkerblauwe knoppen en lichte tekstvlakken op de sectorkaarten. De portretten geven elke sector een eigen gezicht. Gezichtsuitdrukkingen maken het beeld persoonlijk, terwijl de werkplek of kleding het vak herkenbaar maakt. Poppins geeft de hoofdkop gewicht. Baron Neue Black komt terug in de uitgesproken letters van het woordmerk.",
+      "I repeated the same navy buttons and light text panels across the sector cards. The portraits give each sector a face. Expressions bring a personal tone, while the setting or clothing makes the work recognisable. Poppins gives the main headline weight. Baron Neue Black shapes the distinctive lettering of the wordmark.",
+    ),
+    src: "/projects/live/atotz/sector-cards-detail.jpg",
+    alt: copy("Sectorkaarten met portretten uit verschillende werkomgevingen en terugkerende donkerblauwe knoppen", "Sector cards with portraits from different workplaces and recurring navy buttons"),
+    width: 2200,
+    height: 880,
+  },
+  "oppas-by-chaima": {
+    title: copy("Het thuisritme krijgt een gezicht", "A glimpse of the routine at home"),
+    body: copy(
+      "De illustratie laat Chaima thuis met twee kinderen zien. Ik liet het terracotta uit de illustratie terugkomen in de contactknop, tegen een crèmekleurige achtergrond. Fraunces geeft de kop een persoonlijke toon met cursief op ‘Rustige’. Manrope houdt de praktische laag herkenbaar in tariefregels, navigatie en knoppen.",
+      "The illustration shows Chaima at home with two children. I carried its terracotta into the contact button, against a cream background. Fraunces gives the headline a personal tone, with italics on ‘Rustige’ (‘Calm’). Manrope gives prices, navigation and buttons a consistent practical register.",
+    ),
+    src: "/projects/live/oppas/hero-section.jpg",
+    alt: copy("Homepage met illustratie van Chaima en twee kinderen, een serifkop en een terracotta contactknop", "Homepage with an illustration of Chaima and two children, a serif headline and a terracotta contact button"),
+    width: 2400,
+    height: 1558,
+  },
+  "hijaman-cups": {
+    title: copy("Behandelingen vergelijken in één oogopslag", "Compare treatments at a glance"),
+    body: copy(
+      "Ik groepeerde de behandelingen op een saliegroen vlak. Op de lichte kaarten staan foto, prijs en duur op vaste plekken. De fotografie toont de cups en materialen bij de betreffende behandeling. Chillax geeft de behandelnamen ronde lettervormen, terwijl de donkergroene knoppen de stap naar de detailpagina markeren.",
+      "I grouped the treatments on a sage-green panel. Photo, price and duration occupy consistent positions on the light cards. The photos show the cups and materials used for each treatment. Chillax gives the treatment names rounded letterforms, while dark green buttons mark the route to more detail.",
+    ),
+    src: "/projects/hijama-2026/treatment-cards-detail.jpg",
+    alt: copy("Drie behandelkaarten met fotografie, naam, prijs, duur en groene detailknoppen op een saliegroen vlak", "Three treatment cards with photo, name, price, duration and green detail buttons on a sage-green panel"),
+    width: 1320,
+    height: 740,
+  },
+} satisfies Record<ClientSlug, {
+  title: LocalCopy;
+  body: LocalCopy;
+  src: string;
+  alt: LocalCopy;
+  width: number;
+  height: number;
+}>;
+
 export function ClientCaseExperience({ project, locale = "nl" }: { project: EditorialCase; locale?: Locale }) {
+  const nextCase = nextVisibleCase(project.slug);
   const root = useRef<HTMLElement>(null);
   const story = clientStories[project.slug as ClientSlug];
+  const visual = visualDecisions[project.slug as ClientSlug];
 
   useLayoutEffect(() => {
     const element = root.current;
@@ -365,7 +422,7 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
   const snapshotLabels: Record<ClientStory["theme"], { kicker: LocalCopy; title: LocalCopy; storyLabel: LocalCopy; contribution: LocalCopy }> = {
     hijama: {
       kicker: copy("Wat de praktijk online moest bewijzen", "What the practice had to prove online"),
-      title: copy("Uitleg. Vertrouwen. Contact.", "Clarity. Trust. Contact."),
+      title: copy("Van behandelvraag naar persoonlijk contact", "From treatment question to personal contact"),
       storyLabel: copy("Hijama 'N Cups vertrouwensroute", "Hijama 'N Cups trust journey"),
       contribution: copy("Mijn rol / meetbare grens", "My role / evidence boundary"),
     },
@@ -377,7 +434,7 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
     },
     oppas: {
       kicker: copy("Wat ouders eerst moesten voelen", "What parents needed to feel first"),
-      title: copy("Vertrouwen. Ritme. Beschikbaarheid.", "Trust. Rhythm. Availability."),
+      title: copy("Van kennismaking naar een eerste aanvraag", "From introduction to first enquiry"),
       storyLabel: copy("Oppas by Chaima vertrouwensroute", "Oppas by Chaima trust journey"),
       contribution: copy("Mijn rol / klantgerapporteerd resultaat", "My role / client-reported result"),
     },
@@ -413,7 +470,7 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
           <span className="site-mark-copy">Abdelrahman</span>
         </a>
         <a href={localeHref("/#werk", locale)} aria-label={locale === "en" ? "All case studies" : "Alle cases"}><ArrowLeft aria-hidden="true" /> <span className="tc-nav-terug-tekst">{locale === "en" ? "All case studies" : "Alle cases"}</span></a>
-        <div className="tc-nav-actions"><span>{project.number} / 08</span><LanguageSwitcher locale={locale} path={`/cases/${project.slug}`} /></div>
+        <div className="tc-nav-actions"><span>{casePosition(project.slug)} / {caseCount}</span><LanguageSwitcher locale={locale} path={`/cases/${project.slug}`} /></div>
         <CaseSectionIndex locale={locale} />
       </nav>
 
@@ -452,6 +509,19 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
         </div>
       </section>
 
+      <CaseDecisions
+        locale={locale}
+        items={designDecisions[project.slug as ClientSlug].map((item) => ({
+          title: pick(locale, item.title),
+          body: pick(locale, item.body),
+        }))}
+        visual={{
+          title: pick(locale, visual.title),
+          body: pick(locale, visual.body),
+          screens: [{ src: visual.src, alt: pick(locale, visual.alt), width: visual.width, height: visual.height }],
+        }}
+      />
+
       <section className="tc-deck" id="case-process" aria-label={pick(locale, caseLabels.storyLabel)}>
         {story.cards.map((card, index) => (
           <article className={`tc-card-shell tc-tone-${card.tone}`} id={`chapter-${card.number}`} key={card.number} style={{ "--tc-index": index + 1 } as CSSProperties}>
@@ -478,7 +548,7 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
                   </div>
                 ) : card.image && card.imageAlt ? (
                   <>
-                    <Image src={card.image} alt={pick(locale, card.imageAlt)} fill sizes="(max-width: 760px) 92vw, 54vw" />
+                    <Image src={card.image} alt={pick(locale, card.imageAlt)} fill style={card.image.endsWith("/faq-questions.jpg") ? { objectFit: "contain" } : undefined} sizes="(max-width: 760px) 92vw, 54vw" />
                     {card.annotation ? <span className="cc-media-note">{pick(locale, card.annotation)}</span> : null}
                   </>
                 ) : null}
@@ -487,17 +557,6 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
           </article>
         ))}
       </section>
-
-      <CaseDeepDive
-        locale={locale}
-        items={story.deepDive.map((item) => ({
-          number: item.number,
-          eyebrow: pick(locale, item.eyebrow),
-          title: pick(locale, item.title),
-          body: pick(locale, item.body),
-          note: pick(locale, item.note),
-        }))}
-      />
 
       <section className="tc-proof" id="case-evidence" aria-labelledby={`${project.slug}-proof-title`}>
         <header className="tc-proof-heading">
@@ -527,7 +586,7 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
 
       <footer className="tc-footer">
         <p>{locale === "en" ? "Next case study" : "Volgende case"}</p>
-        <a href={localeHref(`/cases/${project.next.slug}`, locale)}><span>{project.next.name}</span><ArrowUpRight aria-hidden="true" /></a>
+        <a href={localeHref(`/cases/${nextCase.slug}`, locale)}><span>{nextCase.name}</span><ArrowUpRight aria-hidden="true" /></a>
         <div><span>Abdelrahman / Product &amp; UX/UI designer</span><span>© 2026</span></div>
       </footer>
     </main>

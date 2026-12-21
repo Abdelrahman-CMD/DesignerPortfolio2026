@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HomeExperience } from "../components/HomeExperience";
-import { caseSeo, caseSlugs } from "../data/caseSeo";
+import { caseSeo } from "../data/caseSeo";
+import { visibleCases } from "../data/caseVisibility";
 import { Locale, LocalizedSurface } from "../i18n";
 
 const resolveLocale = (value: string): Locale => value === "en" ? "en" : "nl";
@@ -92,9 +93,9 @@ const profileSchema = (locale: Locale) => ({
       "@type": "ItemList",
       "@id": `${ORIGIN}/${locale}#werk`,
       name: locale === "en" ? "Selected work" : "Geselecteerd werk",
-      numberOfItems: caseSlugs.length,
+      numberOfItems: visibleCases.length,
       itemListOrder: "https://schema.org/ItemListOrderAscending",
-      itemListElement: caseSlugs.map((slug, index) => ({
+      itemListElement: visibleCases.map(({ slug }, index) => ({
         "@type": "ListItem",
         position: index + 1,
         url: `${ORIGIN}/${locale}/cases/${slug}`,

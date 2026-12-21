@@ -18,6 +18,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { LanguageSwitcher, Locale, localeHref, translateText } from "../i18n";
 import { MobileNav } from "./MobileNav";
 
+import { caseCount, casePosition, visibleCases } from "../data/caseVisibility";
+
 const projects = [
   {
     number: "01",
@@ -152,40 +154,21 @@ const projects = [
   },
 ] as const;
 
-const projectCount = String(projects.length).padStart(2, "0");
-const featuredProjects = projects.slice(0, 3);
-const projectIndexDetails: Record<string, {
-  previewImage: string;
-  previewPosition: string;
-  note: { nl: string; en: string };
-}> = {
-  "hijaman-cups": {
-    previewImage: "/projects/hijama-2026/faq-desktop.webp",
-    previewPosition: "center 22%",
-    note: { nl: "eerst de vragen, dan contact", en: "questions first, contact next" },
-  },
-  bayn: {
-    previewImage: "/projects/bayn-2026/article-desktop.webp",
-    previewPosition: "center 4%",
-    note: { nl: "lokale kennis, geen ruis", en: "local knowledge, less noise" },
-  },
-  atotz: {
-    previewImage: "/projects/live/atotz/bewijs-2-sectorroutes.jpg",
-    previewPosition: "center",
-    note: { nl: "één week, acht sectoren", en: "one week, eight sectors" },
-  },
-  guidance: {
-    previewImage: "/projects/guidance-2026/plans-desktop.webp",
-    previewPosition: "center 12%",
-    note: { nl: "kiezen begint bij overzicht", en: "clarity before choosing" },
-  },
-  ayn: {
-    previewImage: "/projects/ayn-2026/detail-desktop.webp",
-    previewPosition: "center 8%",
-    note: { nl: "meer dan een boek kiezen", en: "more than choosing a book" },
-  },
+const orderedProjects = visibleCases.flatMap((entry) => {
+  const project = projects.find((item) => item.href === `/cases/${entry.slug}`);
+  return project ? [{ ...project, placement: entry.placement, number: casePosition(entry.slug) }] : [];
+});
+const featuredProjects = orderedProjects.filter((project) => project.placement === "featured");
+const projectIndexNotes: Record<string, { nl: string; en: string }> = {
+  tareeqi: { nl: "Een plek kiezen op intentie", en: "Choose a place by intent" },
+  mirqa: { nl: "Van gebedstijd naar vertrekmoment", en: "From prayer time to departure time" },
 };
-const moreProjects = projects.slice(3).map((project) => ({ ...project, ...projectIndexDetails[project.slug] }));
+const moreProjects = orderedProjects.filter((project) => project.placement === "accordion").map((project) => ({
+  ...project,
+  previewImage: project.image,
+  previewPosition: project.imagePosition,
+  note: projectIndexNotes[project.slug] ?? { nl: project.title, en: translateText("en", project.title) },
+}));
 const heroCtaRingCopy = {
   nl: {
     idle: "SCROLL OR PRESS · SCROLL OR PRESS · ",
@@ -1380,7 +1363,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
         const media = entry.querySelector<HTMLElement>(".project-parallax-media");
         const mosaicCanvas = entry.querySelector<HTMLCanvasElement>(".project-mosaic");
         const mosaicFull = entry.querySelector<HTMLElement>(".project-visual-full");
-        const project = projects[projectIndex];
+        const project = featuredProjects[projectIndex];
         /* De richting wisselt per rij en niet per kolom. Per kolom betekende:
            links opent vanaf links, rechts vanaf rechts - twee spiegelbeeldige
            bewegingen op vrijwel dezelfde hoogte, en dat leest als een gordijn
@@ -2338,7 +2321,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
                   onPointerUp={(event) => event.currentTarget.classList.remove("is-touch-pressed")}
                   onPointerCancel={(event) => event.currentTarget.classList.remove("is-touch-pressed")}
                   onPointerLeave={(event) => event.currentTarget.classList.remove("is-touch-pressed")}
-                  aria-label={locale === "en" ? "View work: explore the eight projects" : "Bekijk werk: ontdek de acht projecten"}
+                  aria-label={locale === "en" ? "View work: explore the portfolio" : "Bekijk werk: ontdek de projecten"}
                 >
                   <span className="hero-cta-shape" aria-hidden="true">
                     <span className="editorial-text-ring hero-cta-ring-idle">
@@ -2487,14 +2470,14 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
           <div className="showcase-heading-copy">
             <h2 id="work-title"><span className="showcase-title-line"><span>Geselecteerd werk</span></span></h2>
             <p>
-              Vijf zelf geïnitieerde concepten tonen hoe ik kansen in een niche ontdek
-              en vertaal naar een heldere digitale richting. Drie live klantprojecten
-              laten zien hoe strategie, content en ontwerp in de praktijk samenkomen.
+              {locale === "en"
+                ? "Three client projects, from content and interface design to launch. Two independent concepts explore a product idea."
+                : "Drie klantprojecten, van inhoud en interfaceontwerp tot lancering. Twee zelfstandige concepten werken een productidee uit."}
             </p>
           </div>
           <div className="showcase-index" aria-label="Verdeling van de cases">
-            <span><strong>05</strong> Conceptprojecten</span>
-            <span><strong>03</strong> Klantprojecten</span>
+            <span><strong>{String(moreProjects.length).padStart(2, "0")}</strong> {locale === "en" ? "Concept projects" : "Conceptprojecten"}</span>
+            <span><strong>{String(featuredProjects.length).padStart(2, "0")}</strong> {locale === "en" ? "Client projects" : "Klantprojecten"}</span>
           </div>
         </header>
 
@@ -2539,7 +2522,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
                 </div>
                 <div className="project-card-copy">
                   <div className="project-meta label">
-                    <span>{project.number} / {projectCount}</span>
+                    <span>{project.number} / {caseCount}</span>
                     <span>{project.category}</span>
                     <span>{project.status}</span>
                   </div>
@@ -2564,10 +2547,11 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
       </section>
 
       <section className="more-work" aria-labelledby="more-work-title" data-nav-theme="light" data-nav-key="werk">
-        <header className="more-work-heading">
+        <details className="more-work-disclosure">
+        <summary className="more-work-heading">
           <p className="section-kicker"><span>+</span> {locale === "en" ? "Further explorations" : "Andere perspectieven"}</p>
           <h2 id="more-work-title">{locale === "en" ? "More projects" : "Meer projecten"}</h2>
-        </header>
+        </summary>
         <div className="more-work-layout">
           <div className="more-work-list"
             onMouseLeave={(event) => { if (!event.currentTarget.matches(":focus-within")) setPreviewProject(null); }}
@@ -2598,6 +2582,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
             ))}
           </div>
         </div>
+        </details>
       </section>
 
       <section className="manifesto" id="houding" data-nav-theme="light" aria-labelledby="manifesto-label">

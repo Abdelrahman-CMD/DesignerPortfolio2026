@@ -11662,3 +11662,114 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
     grid-column: 1;
   }
 }
+
+.tc-decisions {
+  padding: clamp(2.5rem, 6vw, 6rem) 4vw;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.tc-decisions > h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  overflow-wrap: anywhere;
+}
+.tc-decisions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  margin-top: clamp(1.5rem, 3vw, 3rem);
+}
+.tc-decisions-grid-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tc-decisions-grid > article {
+  padding-top: var(--space-3);
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+.tc-decisions-grid h3 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.25vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.tc-decisions-grid p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .tc-decisions-grid { grid-template-columns: 1fr; }
+}
+
+.more-work-disclosure > summary {
+  position: relative;
+  padding-inline-end: 2rem;
+  cursor: pointer;
+  list-style: none;
+}
+.more-work-disclosure > summary::-webkit-details-marker { display: none; }
+.more-work-disclosure > summary::after {
+  position: absolute;
+  inset-inline-end: 0;
+  top: 50%;
+  content: "";
+  width: 0.65rem;
+  height: 0.65rem;
+  border-inline-end: 1px solid;
+  border-block-end: 1px solid;
+  transform: translateY(-70%) rotate(45deg);
+}
+.more-work-disclosure[open] > summary::after { transform: translateY(-25%) rotate(225deg); }
+
+.tc-decision-visual,
+.tc-tareeqi-visual-note {
+  margin-top: clamp(1.75rem, 3.5vw, 3.5rem);
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+}
+
+.tc-decision-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1rem, 4vw, 4rem);
+}
+
+.tc-decision-visual h3,
+.tc-tareeqi-visual-note h4 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.25vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.tc-decision-visual p,
+.tc-tareeqi-visual-note p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+.tc-decision-screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.4rem;
+}
+
+.tc-decision-screens[data-paired] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-self: start;
+  width: min(100%, 28rem);
+  gap: var(--space-2);
+}
+
+@media (max-width: 760px) {
+  .tc-decision-visual { grid-template-columns: 1fr; }
+}

@@ -1,3 +1,4 @@
+import { isVisibleCase } from "../../../data/caseVisibility";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { CaseExperience } from "../../../components/CaseExperience";
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   // Een onbekende slug krijgt geen metadata: de pagina zelf geeft een 404, en
   // een titel verzinnen voor een pagina die niet bestaat levert alleen maar
   // een nette soft 404 op.
-  if (!isCaseSlug(slug)) return {};
+  if (!isCaseSlug(slug) || !isVisibleCase(slug)) return {};
   const seo = caseSeo[slug];
   return {
     title: { absolute: seo.title[locale] },
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 export function generateStaticParams() {
-  return ["nl", "en"].flatMap((locale) => caseSlugs.map((slug) => ({ locale, slug })));
+  return ["nl", "en"].flatMap((locale) => caseSlugs.filter(isVisibleCase).map((slug) => ({ locale, slug })));
 }
 
 const ORIGIN = "https://abdelrahman.nl";
@@ -111,11 +112,11 @@ export default async function LocalizedCasePage({ params }: { params: Promise<{ 
   // Een slug die mensen logisch zouden spellen gaat met een 301 naar de echte,
   // zodat een verkeerd overgetypte link niet doodloopt.
   const alias = caseSlugAliases[slug];
-  if (alias) permanentRedirect(`/${locale}/cases/${alias}`);
+  if (alias && isVisibleCase(alias)) permanentRedirect(`/${locale}/cases/${alias}`);
 
   // En verder: bestaat de case niet, dan een echte 404. Hiervoor gaf elke
   // verzonnen slug een pagina met status 200, die Google als soft 404 telt.
-  if (!isCaseSlug(slug)) notFound();
+  if (!isCaseSlug(slug) || !isVisibleCase(slug)) notFound();
 
   const schema = caseSchema(slug, locale);
   let content;

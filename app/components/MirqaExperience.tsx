@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { caseCount, casePosition, nextVisibleCase } from "../data/caseVisibility";
 import { CSSProperties, useLayoutEffect, useRef } from "react";
 import AlarmClock from "lucide-react/icons/alarm-clock";
 import ArrowLeft from "lucide-react/icons/arrow-left";
@@ -8,14 +9,13 @@ import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import BellOff from "lucide-react/icons/bell-off";
 import CheckCircle2 from "lucide-react/icons/check-circle-2";
 import { LanguageSwitcher, Locale, localeHref } from "../i18n";
-import { CaseDeepDive } from "./CaseDeepDive";
+import { CaseDecisions } from "./CaseDecisions";
 import { CaseSectionIndex } from "./CaseSectionIndex";
 import { initCaseMotion } from "./caseScrollStory";
 
 import { CaseNavMotion } from "./CaseNavMotion";
 const content = {
   nl: {
-    navCount: "01 / 08",
     kicker: "Concept in ontwikkeling",
     title: ["MIRQA", "Wanneer moet", "ik vertrekken?"],
     summary:
@@ -115,7 +115,6 @@ const content = {
     footerKicker: "Volgende case / Conceptproject",
   },
   en: {
-    navCount: "01 / 08",
     kicker: "Product concept in development",
     title: ["MIRQA", "When should", "I leave?"],
     summary:
@@ -247,6 +246,7 @@ const cardScreenGroups = [
 ] as const;
 
 export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
+  const nextCase = nextVisibleCase("mirqa");
   const root = useRef<HTMLElement>(null);
   const copy = content[locale];
   const screenSource = (src: string) => locale === "en"
@@ -286,7 +286,7 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
           <span className="site-mark-copy">Abdelrahman</span>
         </a>
         <a href={localeHref("/#werk", locale)} aria-label={locale === "en" ? "All case studies" : "Alle cases"}><ArrowLeft aria-hidden="true" /> <span className="tc-nav-terug-tekst">{locale === "en" ? "All case studies" : "Alle cases"}</span></a>
-        <div className="tc-nav-actions"><span>{copy.navCount}</span><LanguageSwitcher locale={locale} path="/cases/mirqa" /></div>
+        <div className="tc-nav-actions"><span>{casePosition("mirqa")} / {caseCount}</span><LanguageSwitcher locale={locale} path="/cases/mirqa" /></div>
         <CaseSectionIndex locale={locale} />
       </nav>
 
@@ -324,8 +324,27 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         </div>
       </section>
 
+      <CaseDecisions locale={locale} visual={{
+        title: locale === "en" ? "One time to act on, then the details" : "Eerst de vertrektijd, dan de berekening",
+        body: locale === "en"
+          ? "I gave the departure time the largest type on Home, against a dark card. On the light panel below, clay marks the reminder button. Plan uses the same accent for the departure time, with smaller, regularly spaced figures for the minutes and prayer times that explain it."
+          : "Op Home kreeg de vertrektijd de grootste cijfers, op een donker vlak. Op het lichte vlak eronder markeert kleirood de herinneringsknop. In Plan krijgt de vertrektijd hetzelfde accent, met kleinere, gelijkmatig gespatieerde cijfers voor de minuten en gebedstijden die de planning verklaren.",
+        screens: [
+          { src: screenSource("/projects/mirqa/screens/home.webp"), alt: locale === "en" ? "Home with the departure time and reminder button" : "Home met de vertrektijd en herinneringsknop", width: 640, height: 1392 },
+          { src: screenSource("/projects/mirqa/screens/plan.webp"), alt: locale === "en" ? "Plan with departure time, preparation, travel and buffer" : "Plan met vertrektijd, voorbereiding, reistijd en marge", width: 640, height: 1392 },
+        ],
+      }} items={[
+        {
+          title: locale === "en" ? "Put departure time on the home screen" : "De vertrektijd op het homescherm",
+          body: locale === "en"
+            ? "I wanted to plan my day around leaving for the mosque. I kept recalculating when to leave, and work or a change of plans could make me lose track of time. That is why I put one departure time on the home screen and made it possible to set a reminder for that moment."
+            : "Ik wilde mijn dag kunnen indelen rond het vertrek naar de moskee. Ik rekende steeds opnieuw uit hoe laat ik weg moest, en door werk of veranderende plannen raakte ik dat moment uit het oog. Daarom zette ik één vertrektijd op het homescherm, met een herinnering die je voor dat moment kunt instellen.",
+        },
+        ...copy.cards.slice(3, 4).map(({ title, body }) => ({ title, body })),
+      ]} />
+
       <section className="tc-deck" id="case-process" aria-label={copy.storyLabel}>
-        {copy.cards.slice(0, 3).map((card, index) => (
+        {[copy.cards[0], copy.cards[1], copy.cards[2]].map((card, index) => (
           <article className={`tc-card-shell tc-tone-${card.tone}`} id={`chapter-${index + 1}`} key={card.eyebrow} style={{ "--tc-index": index + 1 } as CSSProperties}>
             <div className="tc-card">
               <span className="tc-card-dim" aria-hidden="true" />
@@ -358,17 +377,6 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         ))}
       </section>
 
-      <CaseDeepDive
-        locale={locale}
-        items={copy.cards.slice(3).map((card, index) => ({
-          number: `0${index + 4}`,
-          eyebrow: card.eyebrow,
-          title: card.title,
-          body: card.body,
-          note: card.note,
-        }))}
-      />
-
       <section className="tc-proof" id="case-evidence" aria-labelledby="mirqa-proof-title">
         <header className="tc-proof-heading">
           <p>{copy.proofKicker}</p>
@@ -392,7 +400,7 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <footer className="tc-footer">
         <p>{copy.footerKicker}</p>
-        <a href={localeHref("/cases/oppas-by-chaima", locale)}><span>Oppas by Chaima</span><ArrowUpRight aria-hidden="true" /></a>
+        <a href={localeHref(`/cases/${nextCase.slug}`, locale)}><span>{nextCase.name}</span><ArrowUpRight aria-hidden="true" /></a>
         <div><span>Abdelrahman / Product &amp; UX/UI designer</span><span>© 2026</span></div>
       </footer>
     </main>

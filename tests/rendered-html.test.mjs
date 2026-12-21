@@ -63,9 +63,7 @@ test("server-renders the complete portfolio homepage", async () => {
   assert.match(html, /mailto:dhr_abdelrahman@outlook\.com/);
   assert.match(html, /https:\/\/wa\.me\/31621572124/);
   assert.doesNotMatch(html, /instagram/i);
-  // 15 bestaande kanalen plus de twee cv-knoppen: boven in de navigatie en
-  // onderaan in de postkaart, als herhaling.
-  assert.equal((html.match(/class="link-icon"/g) ?? []).length, 17);
+  assert.equal((html.match(/class="link-icon"/g) ?? []).length, 14);
   assert.equal((html.match(/href="\/nl\/cv"/g) ?? []).length, 2);
   assert.match(html, /class="mind-title-handwrite"/);
   assert.match(html, /class="story-route-runner" data-label="Studio"/);
@@ -76,29 +74,26 @@ test("server-renders the complete portfolio homepage", async () => {
   assert.match(html, /class="method-horizontal"/);
   assert.doesNotMatch(html, /class="method-grid"/);
   assert.equal((html.match(/class="project-entry /g) ?? []).length, 3);
-  assert.equal((html.match(/class="more-work-row(?: is-active)?"/g) ?? []).length, 5);
+  assert.equal((html.match(/class="more-work-row(?: is-active)?"/g) ?? []).length, 2);
   assert.match(html, /class="project-grid"/);
   assert.deepEqual(
     [...html.matchAll(/class="(?:project-card-link|more-work-link)" href="([^"]+)"/g)].map((match) => match[1]),
     [
-      "/nl/cases/mirqa",
-      "/nl/cases/oppas-by-chaima",
-      "/nl/cases/tareeqi",
-      "/nl/cases/hijaman-cups",
-      "/nl/cases/bayn-signal",
       "/nl/cases/atotz-detachering",
-      "/nl/cases/guidance-travel",
-      "/nl/cases/ayn-al-hikmah",
+      "/nl/cases/oppas-by-chaima",
+      "/nl/cases/hijaman-cups",
+      "/nl/cases/tareeqi",
+      "/nl/cases/mirqa",
     ],
   );
   assert.deepEqual(
     [...html.matchAll(/class="project-external-link" href="([^"]+)"/g)].map((match) => match[1]),
-    ["https://oppasbychaima.nl/"],
+    ["https://atotzdetachering.nl/", "https://oppasbychaima.nl/", "https://hijamancups.com/"],
   );
   assert.equal((html.match(/class="project-parallax-media"/g) ?? []).length, 3);
   assert.match(html, /Meer projecten/);
-  assert.match(html, /05<\/strong> Conceptprojecten/);
-  assert.match(html, /03<\/strong> Klantprojecten/);
+  assert.match(html, /02<\/strong> (?:<!-- -->)?Conceptprojecten/);
+  assert.match(html, /03<\/strong> (?:<!-- -->)?Klantprojecten/);
   assert.match(html, /class="case-cursor"/);
   assert.match(html, /Geselecteerd werk/);
   assert.doesNotMatch(html, /Selected work|project-open|Digital designer|Strategy \/ UX \/ Direction/);
@@ -148,7 +143,7 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
     readFile(new URL("../app/components/MirqaExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/data/caseContent.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
-    render("/cases/guidance-travel"),
+    render("/cases/atotz-detachering"),
     render("/cases/tareeqi"),
     render("/cases/ayn-al-hikmah"),
     render("/cases/bayn-signal"),
@@ -159,16 +154,10 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
 
   assert.equal(caseResponse.status, 200);
   const caseHtml = await caseResponse.text();
-  assert.match(caseHtml, /Guidance Travel/);
-  assert.match(caseHtml, /guidance-2026%2Fhero-laptops\.webp/);
+  assert.match(caseHtml, /AtotZ/);
   assert.match(caseHtml, /class="tc-snapshot"/);
-  assert.match(caseHtml, /class="tc-evidence tc-evidence-guidance"/);
-  assert.match(caseHtml, /21 deelnemers maakten de ontbrekende zekerheid concreet/);
-  assert.match(caseHtml, /Probleemsignaal onderbouwd · oplossing nog niet getest/);
-  assert.equal((caseHtml.match(/n = 21/g) ?? []).length, 4);
-  assert.match(caseHtml, /De huidige reis verliest zekerheid tussen intentie en vertrek/);
-  assert.match(caseHtml, /class="tc-deep-dive"/);
-  assert.equal((caseHtml.match(/class="tc-card-shell /g) ?? []).length, 3);
+  assert.match(caseHtml, /id="case-decisions"/);
+  assert.equal((caseHtml.match(/class="tc-card-shell /g) ?? []).length, 4);
   /* Wat er van de inhoudsopgave over is: een pil linksonder en het scherm dat
      hij opent. De rail naast de case lag op de content; de regel in de
      navigatiebalk viel over de broodkruimel boven de titel. Beide weg. */
@@ -256,28 +245,19 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   assert.equal((tareeqiHtml.match(/class="is-(?:high|mid|low)"/g) ?? []).length, 5);
   assert.match(tareeqiHtml, /id="tareeqi-flow-title"/);
 
-  assert.equal(aynResponse.status, 200);
-  const aynHtml = await aynResponse.text();
-  assert.match(aynHtml, /Ayn Al-Hikmah/);
-  assert.match(aynHtml, /ayn-2026%2Fhero-laptops\.webp/);
-  assert.match(aynHtml, /class="tc-deep-dive"/);
-
-  assert.equal(baynResponse.status, 200);
-  const baynHtml = await baynResponse.text();
-  assert.match(baynHtml, /Bayn Signal/);
-  assert.match(baynHtml, /bayn-2026%2Fhero-laptops\.webp/);
-  assert.match(baynHtml, /class="tc-evidence tc-evidence-bayn"/);
-  assert.match(baynHtml, /De doelgroep is een hypothese/);
-  assert.match(baynHtml, /Nog geen primair onderzoek · aannames zichtbaar · journey bewust uitgesteld/);
-  assert.match(baynHtml, /Benodigd bewijs/);
-  assert.doesNotMatch(baynHtml, /Waarom hier nog geen journey staat/);
-  assert.match(baynHtml, /class="tc-deep-dive"/);
+  assert.equal(aynResponse.status, 404);
+  assert.equal(baynResponse.status, 404);
+  for (const locale of ["nl", "en"]) {
+    for (const slug of ["guidance-travel", "ayn-al-hikmah", "bayn-signal"]) {
+      assert.equal((await render(`/${locale}/cases/${slug}`)).status, 404);
+    }
+  }
 
   assert.equal(hijamaResponse.status, 200);
   const hijamaHtml = await hijamaResponse.text();
   assert.match(hijamaHtml, /Hijama ’N Cups/);
   assert.match(hijamaHtml, /hijama-2026%2Fhero-laptops\.webp/);
-  assert.match(hijamaHtml, /class="tc-deep-dive"/);
+  assert.match(hijamaHtml, /id="case-decisions"/);
   assert.match(hijamaHtml, /https:\/\/hijamancups\.com\//);
 
   assert.equal(mirqaResponse.status, 200);
@@ -287,7 +267,7 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   assert.equal((mirqaHtml.match(/tc-mirqa-screen-composition tc-mirqa-screen-composition-/g) ?? []).length, 3);
   assert.match(mirqaHtml, /projects%2Fmirqa%2Fscreens%2Fhome\.webp/);
   assert.match(mirqaHtml, /projects%2Fmirqa%2Fscreens%2Fmosque-list\.webp/);
-  assert.match(mirqaHtml, /class="tc-deep-dive"/);
+  assert.match(mirqaHtml, /id="case-decisions"/);
   assert.match(mirqaSource, /mosque-map\.jpg/);
   assert.match(mirqaSource, /Product &amp; UX\/UI designer/);
 
@@ -409,7 +389,7 @@ test("renders the three live client cases as measured scroll stories", async () 
   for (const html of [hijamaHtml, atotzHtml, oppasHtml]) {
     assert.match(html, /class="tc-page tc-page-client/);
     assert.match(html, /class="tc-snapshot"/);
-    assert.match(html, /class="tc-deep-dive"/);
+    assert.match(html, /id="case-decisions"/);
     assert.equal((html.match(/class="tc-card-shell /g) ?? []).length, 4);
   }
 
@@ -560,13 +540,11 @@ test("keeps the work connected to the person in structured data", async () => {
   assert.equal(person.jobTitle, "Product & UX/UI designer");
   assert.doesNotMatch(JSON.stringify(person), /Senior/);
 
-  // De acht cases horen als één lijst aan hem vast te hangen, niet als acht
-  // losse pagina's die toevallig op hetzelfde domein staan.
   const list = graph.find((node) => node["@type"] === "ItemList");
-  assert.equal(list.numberOfItems, 8);
-  assert.equal(list.itemListElement.length, 8);
+  assert.equal(list.numberOfItems, 5);
+  assert.equal(list.itemListElement.length, 5);
   assert.equal(list.itemListElement[0].position, 1);
-  assert.match(list.itemListElement[0].url, /\/nl\/cases\//);
+  assert.match(list.itemListElement[0].url, /\/nl\/cases\/atotz-detachering$/);
 });
 
 test("keeps NL and EN readable in the language switcher", async () => {

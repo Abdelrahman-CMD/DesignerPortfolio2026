@@ -1,3 +1,4 @@
+import { isVisibleCase } from "../../data/caseVisibility";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { CaseExperience } from "../../components/CaseExperience";
@@ -19,7 +20,7 @@ export async function generateMetadata({
   const { slug } = await params;
   // Deze route is de Nederlandse ingang zonder taalvoorvoegsel; hij deelt zijn
   // teksten met /nl/cases/<slug> uit caseSeo.
-  if (!isCaseSlug(slug)) return {};
+  if (!isCaseSlug(slug) || !isVisibleCase(slug)) return {};
   const seo = caseSeo[slug];
   return {
     title: { absolute: seo.title.nl },
@@ -50,7 +51,7 @@ export async function generateMetadata({
 }
 
 export function generateStaticParams() {
-  return caseSlugs.map((slug) => ({ slug }));
+  return caseSlugs.filter(isVisibleCase).map((slug) => ({ slug }));
 }
 
 export default async function CasePage({
@@ -61,8 +62,8 @@ export default async function CasePage({
   const { slug } = await params;
 
   const alias = caseSlugAliases[slug];
-  if (alias) permanentRedirect(`/cases/${alias}`);
-  if (!isCaseSlug(slug)) notFound();
+  if (alias && isVisibleCase(alias)) permanentRedirect(`/cases/${alias}`);
+  if (!isCaseSlug(slug) || !isVisibleCase(slug)) notFound();
 
   if (slug === "mirqa") {
     return <LocalizedSurface locale="nl" respectPreference><MirqaExperience locale="nl" /></LocalizedSurface>;

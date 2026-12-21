@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { caseCount, casePosition, nextVisibleCase } from "../data/caseVisibility";
 import { useLayoutEffect, useRef } from "react";
 import ArrowLeft from "lucide-react/icons/arrow-left";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
@@ -44,8 +45,8 @@ const decisions = [
     key: "map",
     title: { nl: "Vind een passende plek", en: "Find a place that fits" },
     reason: {
-      nl: "Een gezin zoekt misschien een rustige of toegankelijke plek. Ik plaatste de filters naast de kaart, zodat reizigers gerichter kunnen zoeken met de omgeving nog in beeld.",
-      en: "A family may need a quiet or accessible stop. I kept filters next to the map so people can narrow their search with the area still in view.",
+      nl: "Mensen in mijn omgeving die op bedevaart waren geweest, vertelden dat ze soms een rustige plek zochten om bij te komen van de drukte. Via lokale tips kwamen ze ook op plekken buiten de bekende stops. Ik zette filters naast de kaart, zodat reizigers kunnen zoeken op wat op dat moment past en tegelijk de omgeving in beeld houden",
+      en: "People I know who had made the pilgrimage told me they sometimes wanted a quiet place to recover from the crowds. Local tips helped them find places beyond the popular stops. I put filters alongside the map so travellers can look for a place that fits the moment while keeping the area in view.",
     },
   },
   {
@@ -59,6 +60,7 @@ const decisions = [
 ] as const;
 
 export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
+  const nextCase = nextVisibleCase("tareeqi");
   const root = useRef<HTMLElement>(null);
   const tx = (value: string) => translateText(locale, value);
   const localizedStyleGuide = {
@@ -98,7 +100,7 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
           <span className="site-mark-copy">Abdelrahman</span>
         </a>
         <a href={localeHref("/#werk", locale)} aria-label={tx("Alle cases")}><ArrowLeft aria-hidden="true" /> <span className="tc-nav-terug-tekst">{tx("Alle cases")}</span></a>
-        <div className="tc-nav-actions"><span>03 / 08</span><LanguageSwitcher locale={locale} path="/cases/tareeqi" /></div>
+        <div className="tc-nav-actions"><span>{casePosition("tareeqi")} / {caseCount}</span><LanguageSwitcher locale={locale} path="/cases/tareeqi" /></div>
         <CaseSectionIndex locale={locale} />
       </nav>
 
@@ -144,7 +146,7 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <section className="tc-tareeqi-flow" id="case-process" aria-labelledby="tareeqi-flow-title">
         <header className="tc-tareeqi-chapter">
-          <p>{locale === "en" ? "The product" : "Het product"}</p>
+          <p>{locale === "en" ? "Design decisions" : "Ontwerpbeslissingen"}</p>
           <h2 id="tareeqi-flow-title">{locale === "en" ? "How travellers choose a place" : "Hoe reizigers een plek kiezen"}</h2>
         </header>
         {decisions.map(({ key, title, reason }) => (
@@ -154,6 +156,7 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
               <p>{reason[locale]}</p>
             </header>
             {key === "map" ? (
+              <>
               <div className="tc-tareeqi-comparison">
                 <figure>
                   <div className="tc-tareeqi-detail">
@@ -168,6 +171,13 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
                   <figcaption><h4>{locale === "en" ? "Hi-fi design" : "Uitgewerkt ontwerp"}</h4><p>{locale === "en" ? "The same layout gains street detail, category markers and a place preview." : "Dezelfde indeling krijgt straten, categoriemarkeringen en een plekpreview."}</p></figcaption>
                 </figure>
               </div>
+              <div className="tc-tareeqi-visual-note" id="case-visual-decision">
+                <h4>{locale === "en" ? "A fixed frame around the map" : "Een vast kader rond de kaart"}</h4>
+                <p>{locale === "en"
+                  ? "I kept search and categories on light, quiet surfaces around the detailed map. The map shows where a place is. The preview gives it a name and a short description in a fixed position. The type system follows that split: Canela Text for editorial headings, with Inter and Work Sans for compact controls and labels."
+                  : "Ik hield zoeken en categorieën op lichte, rustige vlakken rond de gedetailleerde kaart. De kaart toont waar een plek ligt. De preview geeft die plek op een vaste positie een naam en korte beschrijving. De typografie volgt die verdeling: Canela Text voor verhalende koppen, Inter en Work Sans voor compacte bediening en labels."}</p>
+              </div>
+              </>
             ) : (
               <div className={`tc-tareeqi-detail tc-tareeqi-detail-${key}`}>
                 <Image src={mapImage} alt={title[locale]} width={1500} height={5278} sizes="(max-width: 760px) 94vw, 75vw" />
@@ -213,9 +223,6 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <section className="tc-tareeqi-flow tc-tareeqi-system" aria-labelledby="tareeqi-system-title">
         <h2 id="tareeqi-system-title">{locale === "en" ? "One type system for reading and choosing" : "Eén typografisch systeem voor lezen en kiezen"}</h2>
-        <p>{locale === "en"
-          ? "I used Canela for editorial headings and Inter and Work Sans for search, filters and place labels. That distinction gives the story pages room for longer reading and keeps the controls easy to pick out on the map."
-          : "Ik gebruikte Canela voor verhalende koppen en Inter en Work Sans voor zoeken, filters en pleklabels. Zo krijgen de verhaalpagina’s ruimte voor langere tekst en blijft de bediening herkenbaar op de kaart."}</p>
         <CaseStyleGuide data={localizedStyleGuide} />
       </section>
 
@@ -223,7 +230,7 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <footer className="tc-footer">
         <p>{tx("Volgende case / Concept Solution")}</p>
-        <a href={localeHref("/cases/hijaman-cups", locale)}><span>Hijama&apos;N Cups</span><ArrowUpRight aria-hidden="true" /></a>
+        <a href={localeHref(`/cases/${nextCase.slug}`, locale)}><span>{nextCase.name}</span><ArrowUpRight aria-hidden="true" /></a>
         <div><span>Abdelrahman / Product &amp; UX/UI designer</span><span>© 2026</span></div>
       </footer>
     </main>
