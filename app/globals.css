@@ -12033,12 +12033,80 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
 
 .localized-surface .tc-story-page.tc-page-client > .tc-hero > .tc-hero-media {
   width: 100%;
+  min-width: 0;
+  height: auto;
   min-height: 0;
-  aspect-ratio: 4 / 3;
   margin: 0;
+  inset: auto;
 }
 
-.tc-story-page .tc-hero-media > img { object-fit: contain; transform: none; }
+.tc-story-page.tc-page-client .tc-hero-media::after { content: none; }
+
+.cc-hero-image {
+  padding: clamp(.65rem, 1.6vw, 1.5rem);
+}
+
+.tc-story-page.tc-page-client .cc-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  transform: none;
+}
+
+.tc-story-page.tc-page-client .tc-hero-media figcaption {
+  position: static;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  padding: .8rem clamp(.65rem, 1.6vw, 1.5rem);
+  background: var(--tc-ink);
+  color: var(--tc-paper);
+}
+
+.cc-hero-art {
+  position: relative;
+  container-type: inline-size;
+}
+
+.cc-hero-annotation {
+  position: absolute;
+  z-index: 1;
+  top: 20%;
+  left: 49%;
+  max-width: 32%;
+  padding: .5em .65em;
+  background: color-mix(in srgb, var(--tc-paper) 94%, white);
+  color: var(--tc-ink);
+  box-shadow: .2rem .35rem .85rem #161c1926;
+  font: 400 clamp(.73rem, 3.15cqw, 1.45rem)/1.05 var(--hand);
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.tc-page-oppas .cc-hero-annotation {
+  top: 73%;
+  left: 7%;
+  max-width: 39%;
+}
+
+.cc-hero-arrow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--tc-ink);
+  pointer-events: none;
+}
+
+.cc-hero-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
 
 .tc-story-chapters {
   --hijama-rule: color-mix(in srgb, var(--tc-ink) 24%, transparent);
@@ -12166,8 +12234,11 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
   line-height: 1.5;
 }
 
+@media (max-width: 900px) {
+  .localized-surface .tc-story-page.tc-page-client > .tc-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 760px) {
-  .localized-surface .tc-story-page.tc-page-client > .tc-hero,
   .tc-story-delivery,
   .tc-story-chapter-heading {
     grid-template-columns: minmax(0, 1fr);

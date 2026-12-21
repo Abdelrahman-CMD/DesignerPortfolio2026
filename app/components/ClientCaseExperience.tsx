@@ -41,6 +41,8 @@ type ClientStory = {
     summary: LocalCopy;
     meta: readonly { label: LocalCopy; value: LocalCopy }[];
     image: string;
+    imageWidth: number;
+    imageHeight: number;
     imageAlt: LocalCopy;
     caption: LocalCopy;
     annotation: LocalCopy;
@@ -101,6 +103,8 @@ const clientStories: Record<ClientSlug, ClientStory | { theme: "hijama"; hero: C
         { label: copy("Mijn rol", "My role"), value: copy("Strategie · UX/UI · ontwerp en bouw", "Strategy · UX/UI · design and build") },
       ],
       image: "/projects/hijama-2026/hero-laptops.webp",
+      imageWidth: 2400,
+      imageHeight: 1600,
       imageAlt: copy("Hijama ’N Cups homepage en behandelingen op twee laptops", "Hijama ’N Cups homepage and treatments shown on two laptops"),
       caption: copy("Homepage en behandelingen", "Homepage and treatments"),
       annotation: copy("", ""),
@@ -117,9 +121,11 @@ const clientStories: Record<ClientSlug, ClientStory | { theme: "hijama"; hero: C
         { label: copy("Mijn rol", "My role"), value: copy("Strategie · copy · UX/UI · Framer · overdracht", "Strategy · copy · UX/UI · Framer · handover") },
       ],
       image: "/projects/live/atotz/contact-keuzeformulier.jpg",
+      imageWidth: 1642,
+      imageHeight: 1304,
       imageAlt: copy("AtotZ contactkeuze voor werkgevers en kandidaten", "AtotZ contact choice for employers and candidates"),
       caption: copy("Werkgever of kandidaat", "Employer or candidate"),
-      annotation: copy("twee intenties, één ingang ↘", "two intents, one entry point ↘"),
+      annotation: copy("twee intenties, één ingang", "two intents, one entry point"),
     },
     workflow: {
       body: copy("Een zwevende WhatsApp-knop was een optie. Ik plaatste de links bij de sectorkaarten, zodat het vakgebied alvast in het bericht staat. Die aanpak paste binnen het budget zonder extra abonnement.", "A floating WhatsApp button was an option. I put the links on the sector cards so the message could carry the field of work. That approach fit the budget without another subscription."),
@@ -148,9 +154,11 @@ const clientStories: Record<ClientSlug, ClientStory | { theme: "hijama"; hero: C
         { label: copy("Mijn rol", "My role"), value: copy("Positionering · UX/UI · Webdesign & build", "Positioning · UX/UI · Web design & build") },
       ],
       image: "/projects/live/oppas/hero-section.jpg",
+      imageWidth: 2400,
+      imageHeight: 1558,
       imageAlt: copy("Herosectie van de live website van Oppas by Chaima", "Hero section of the live Oppas by Chaima website"),
       caption: copy("Herosectie · live sinds juli 2026", "Hero section · live since July 2026"),
-      annotation: copy("zacht van toon, concreet in de route ↘", "soft in tone, concrete in its journey ↘"),
+      annotation: copy("zacht van toon, concreet in de route", "soft in tone, concrete in its journey"),
     },
     workflow: {
       body: copy("De pagina maakt het thuisritme concreet met situaties rond eten, spelen en slapen. Voor contact kunnen ouders het tarief en de stappen van kennismaking tot oppasmoment bekijken.", "The page makes home life concrete through examples from meals, play and bedtime. Before making contact, parents can see the rate and the steps from an introduction to a booking."),
@@ -328,8 +336,19 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
           </dl>
         </div>
         <figure className="tc-hero-media">
-          <Image src={story.hero.image} alt={pick(locale, story.hero.imageAlt)} fill priority sizes="(max-width: 760px) 100vw, 58vw" />
-          {!isHijama && <span className="cc-hero-note">{pick(locale, story.hero.annotation)}</span>}
+          <div className="cc-hero-image">
+            <div className="cc-hero-art">
+              <Image src={story.hero.image} alt={pick(locale, story.hero.imageAlt)}
+                width={story.hero.imageWidth} height={story.hero.imageHeight}
+                priority sizes="(max-width: 900px) 88vw, 44vw" />
+              {!isHijama && <>
+                <span className="cc-hero-annotation">{pick(locale, story.hero.annotation)}</span>
+                <svg className="cc-hero-arrow" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <path d={story.theme === "atotz" ? "M 51,34 L 43,39 M 46,39 L 43,39 L 44,36" : "M 19,73 L 17,63 M 15.5,66 L 17,63 L 19.5,65"} />
+                </svg>
+              </>}
+            </div>
+          </div>
           <figcaption>{pick(locale, story.hero.caption)}</figcaption>
         </figure>
       </header>
