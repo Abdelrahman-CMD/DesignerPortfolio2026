@@ -197,7 +197,7 @@ const personalStory = [
     body: "Ik ben Abdelrahman. Sociaal genoeg om snel aan tafel te komen, scherp genoeg om niet overal ja op te zeggen. Een goede klik geeft ruimte voor eerlijke vragen. Precies daar wordt het werk sterker van.",
     image: "/about/web/portrait-studio.webp",
     alt: "Abdelrahman in zijn ontwerpstudio",
-    position: "72% 45%",
+    position: "100% 45%",
     note: "Nieuwsgierigheid boven zekerheid",
     caption: "Thuisstudio / waar vragen vorm krijgen",
     dotX: "55%",
