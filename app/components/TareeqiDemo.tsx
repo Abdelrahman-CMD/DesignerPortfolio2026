@@ -31,7 +31,7 @@ const places: Place[] = [
 
 const labels = {
   nl: {
-    chooseCity: "Kies de stad die je wilt ontdekken", cityIntro: "Ontdek plekken in Mekka en Medina.", discover: "Ontdek de kaart. Kijk verder.",
+    chooseCity: "Kies de stad die je wilt ontdekken", cityIntro: "Selecteer Mekka of Medina om de kaart te openen.", discover: "Ontdek de kaart. Kijk verder.",
     discoverIntro: "Verken plekken buiten de bekende bezienswaardigheden. Zoek op naam of kies wat je op dit moment nodig hebt.", details: "Bekijk de plek", close: "Sluit voorbeeld",
     explore: "Verken de plekken", mecca: "Mekka", medina: "Medina", search: "Zoek op naam of trefwoord",
     filters: "Filter op wat je zoekt", quiet: "Rustige plekken", family: "Met kinderen", heritage: "Erfgoed",
@@ -46,7 +46,7 @@ const labels = {
     send: "Open bericht in je mailapp", subject: "Feedback op de Tareeqi-demo",
   },
   en: {
-    chooseCity: "Start your journey by selecting a city", cityIntro: "Discover places in Makkah and Medina.", discover: "Discover the map. Travel deeper.",
+    chooseCity: "Start your journey by selecting a city", cityIntro: "Choose Makkah or Medina to open the map.", discover: "Discover the map. Travel deeper.",
     discoverIntro: "Go beyond the familiar landmarks. Search by name or narrow the map by what you need right now.", details: "View place details", close: "Close preview",
     explore: "Explore the places", mecca: "Makkah", medina: "Medina", search: "Search by name or keyword",
     filters: "Filter by what you need", quiet: "Quiet places", family: "With children", heritage: "Heritage",

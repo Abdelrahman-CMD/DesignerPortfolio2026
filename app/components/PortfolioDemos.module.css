@@ -235,9 +235,10 @@
   font-size: clamp(1.15rem, 2.45cqw, 2.15rem);
   margin-bottom: .35rem;
 }
-.cities p {
-  margin: 0 0 1.15rem;
-  font-family: var(--serif, Georgia), serif;
+.demo .cities p {
+  margin: 0 auto 1.15rem;
+  font-family: var(--sans, sans-serif);
+  text-align: center;
 }
 .cityGrid { gap: .55rem; }
 .cityGrid button { aspect-ratio: 1.16; }
