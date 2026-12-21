@@ -38,7 +38,6 @@ export function HijamaCaseChapters({ locale, decisions, liveUrl }: {
   const metrics = [
     { value: "252", detail: en ? "organic clicks from 13K impressions" : "organische klikken uit 13K vertoningen" },
     { value: en ? "8.4" : "8,4", detail: en ? "average position for the hijama and menstruation query" : "gemiddelde positie voor de zoekvraag over hijama en menstruatie" },
-    { value: "2m56", detail: en ? "average visit duration" : "gemiddelde bezoektijd" },
     { value: "85%", detail: en ? "mobile visitors (44 of 52)" : "mobiele bezoekers (44 van 52)" },
   ];
 
@@ -64,17 +63,17 @@ export function HijamaCaseChapters({ locale, decisions, liveUrl }: {
         <div className="tc-story-delivery">
           <div>
             <p>{en
-              ? "On the treatment pages, preparation, what to expect and aftercare sit together. The FAQ gives recurring questions their own address, so it can also serve as an entry point from search."
-              : "Op de behandelpagina’s staan voorbereiding, verloop en nazorg bij elkaar. De FAQ geeft terugkerende vragen een eigen pagina, die ook rechtstreeks via Google te vinden is."}</p>
-            {liveUrl && <a className="tc-live-link" href={liveUrl} target="_blank" rel="noreferrer">
-              {en ? "View the live website" : "Bekijk de live website"} <ArrowUpRight aria-hidden="true" />
+              ? "The Wet Cupping page pairs treatment information with a WhatsApp booking button."
+              : "Op de Wet Cupping-pagina staat de WhatsApp-afspraakknop naast de uitleg over de behandeling."}</p>
+            {liveUrl && <a className="tc-live-link" href={new URL("/wetcupping", liveUrl).href} target="_blank" rel="noreferrer">
+              {en ? "View the treatment page" : "Bekijk de behandelpagina"} <ArrowUpRight aria-hidden="true" />
             </a>}
           </div>
           <figure>
-            <CaseImageLink src="/projects/hijama-2026/faq-questions.jpg" label={en ? "Open the full FAQ screenshot" : "Bekijk de volledige FAQ-screenshot"}>
-              <Image src="/projects/hijama-2026/faq-questions.jpg" alt="" width={1440} height={1340} sizes="(max-width: 720px) 90vw, 46vw" />
+            <CaseImageLink src="/projects/hijama-2026/wet-cupping-treatment.jpg" label={en ? "Enlarge the treatment page screenshot" : "Vergroot de opname van de behandelpagina"}>
+              <Image src="/projects/hijama-2026/wet-cupping-treatment.jpg" alt="" width={1136} height={1416} sizes="(max-width: 720px) 90vw, 46vw" />
             </CaseImageLink>
-            <figcaption className="tc-story-hand-note">{en ? "A page of its own for recurring questions" : "Een eigen pagina voor terugkerende vragen"}</figcaption>
+            <figcaption className="tc-story-hand-note">{en ? "From treatment information to booking" : "Van behandelinfo naar afspraak"}</figcaption>
           </figure>
         </div>
       </section>

@@ -19,7 +19,7 @@ const mirqaChapters = [
   { id: "case-decisions", nl: "Ontwerpkeuzes", en: "Design decisions", title: { nl: "Eén tijd om op te handelen", en: "One time to act on" } },
   { id: "case-process", nl: "Onboarding", en: "Onboarding", title: { nl: "Begin met het gebed dat je wilt halen", en: "Start with the prayer you want to make" } },
   { id: "case-evidence", nl: "Dagelijks gebruik", en: "Daily use", title: { nl: "Van moskeekeuze naar begeleiding", en: "From choosing a mosque to guidance" } },
-  { id: "case-outcome", nl: "Wat ik wil toetsen", en: "What I want to test", title: { nl: "Werkt het vertrekadvies in de praktijk?", en: "Does the departure advice work in practice?" } },
+  { id: "case-outcome", nl: "Volgende stap", en: "Next step", title: { nl: "Op weg naar TestFlight", en: "Preparing for TestFlight" } },
 ] as const satisfies readonly CaseChapter[];
 
 const mirqaNotes = [
@@ -36,8 +36,8 @@ const content = {
       "Met MIRQA onderzoek ik hoe een rustige mobiele companion de stap van intentie naar moskeebezoek kan ondersteunen: welk gebed wil je halen, naar welke moskee ga je en wanneer moet je vertrekken?",
     meta: [
       ["Vertrekpunt", "Zelf geïnitieerde productkans"],
-      ["Mijn rol", "Productstrategie · UX research · UX/UI"],
-      ["Status", "In ontwikkeling · Coming soon"],
+      ["Mijn rol", "Productstrategie · productverkenning · UX/UI"],
+      ["Status", "In ontwikkeling"],
     ],
     heroCaption: "Thuisscherm / vertrekadvies voor Maghrib",
     heroAlt: "MIRQA thuisscherm met het vertrekadvies en de opbouw van het reisplan voor Maghrib",
@@ -90,7 +90,7 @@ const content = {
       {
         eyebrow: "Wat nog bewezen moet worden",
         title: "Hoe begrijpen gebruikers het vertrekadvies?",
-        body: "MIRQA is nog niet gelanceerd. De volgende productfase draait om bruikbaarheid in de echte context: begrijpen mensen de vertreklogica, vertrouwen zij de moskeedata en helpt één gekozen gebed hen daadwerkelijk om vaker op tijd te vertrekken?",
+        body: "MIRQA begon met een vraag uit mijn eigen dag: hoe laat moet ik weg om een gebed in de moskee te halen? Die vraag leidde tot een app die gebedstijd, voorbereiding en reistijd samenbrengt in één vertrekmoment. MIRQA werkt toe naar TestFlight, zodat mensen die hun vertrek naar de moskee willen plannen de app binnenkort in hun eigen routine kunnen uitproberen. Dan wil ik zien of het vertrekadvies duidelijk is en hen helpt op tijd de deur uit te gaan.",
         note: "De schermen maken de hypothese concreet. Gebruik in de praktijk moet de waarde bewijzen.",
         image: "/projects/mirqa/mosque-list.jpg",
         imageAlt: "MIRQA lijstweergave als toegankelijk alternatief voor de kaart",
@@ -135,8 +135,8 @@ const content = {
       "With MIRQA, I am exploring how a calm mobile companion could support the step from intention to visiting the mosque: which prayer do you want to attend, which mosque will you go to and when should you leave?",
     meta: [
       ["Starting point", "Self-initiated product opportunity"],
-      ["My role", "Product strategy · UX research · UX/UI"],
-      ["Status", "In development · Coming soon"],
+      ["My role", "Product strategy · concept exploration · UX/UI"],
+      ["Status", "In development"],
     ],
     heroCaption: "Home screen / departure advice for Maghrib",
     heroAlt: "MIRQA home screen with the departure time and journey breakdown for Maghrib",
@@ -189,7 +189,7 @@ const content = {
       {
         eyebrow: "What still needs to be proven",
         title: "How do users understand the departure advice?",
-        body: "MIRQA has not launched yet. The next product phase is about real-world usability: do people understand the departure logic, trust the mosque data and find that one chosen prayer genuinely helps them leave on time more often?",
+        body: "MIRQA began with a question from my own day: when do I need to leave to make it to prayer at the mosque? That question led to an app that combines prayer time, preparation and travel into one departure time. MIRQA is moving towards TestFlight so people planning a mosque visit can soon try it as part of their own routine. I want to see whether the departure advice is clear and helps them head out on time.",
         note: "The screens make the hypothesis tangible. Use in context has to prove the value.",
         image: "/projects/mirqa/mosque-list.jpg",
         imageAlt: "MIRQA list view as an accessible alternative to the map",
@@ -315,7 +315,14 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         <ChapterNotes notes={mirqaNotes} locale={locale} />
       </section>
 
-      <CaseDecisions locale={locale} heading={<ChapterHeading chapter={mirqaChapters[1]} number={2} locale={locale} titleId="case-decisions-title" />} system={projectVisualSystem("mirqa", locale)} visual={{
+      <CaseDecisions locale={locale} heading={<ChapterHeading chapter={mirqaChapters[1]} number={2} locale={locale} titleId="case-decisions-title" />} system={projectVisualSystem("mirqa", locale)} visualNote={
+        <aside className="tc-story-process-note" aria-labelledby="mirqa-time-example">
+        <h3 id="mirqa-time-example">{locale === "en" ? "Two times in the departure plan" : "Twee tijden in het vertrekplan"}</h3>
+        <p>{locale === "en"
+          ? "The planned arrival at 20:24 leaves four minutes before the congregational prayer at 20:28. The displayed departure advice of 20:03 matches the call to prayer at 20:23 minus seven minutes of preparation, nine of travel and four of breathing room. The screen highlights ‘at adhān’. I would make the reference time explicit and clarify whether 20:03 means start getting ready or head out."
+          : "De geplande aankomst om 20:24 geeft vier minuten marge vóór het gezamenlijke gebed om 20:28. Het vertrekadvies van 20:03 komt overeen met de oproep om 20:23 min zeven minuten voorbereiding, negen minuten reistijd en vier minuten rustmarge. Op het scherm is ‘bij de adhān’ geselecteerd. Ik zou expliciet maken vanaf welke tijd de app rekent en of 20:03 betekent dat je begint met voorbereiden of de deur uitgaat."}</p>
+      </aside>
+      } visual={{
         title: locale === "en" ? "One time to act on, then the details" : "Eerst de vertrektijd, dan de berekening",
         body: locale === "en"
           ? "I gave the departure time the largest type on Home, against a dark card. On the light panel below, clay marks the reminder button. Plan uses the same accent for the departure time, with smaller, regularly spaced figures for the minutes and prayer times that explain it."
@@ -331,7 +338,12 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
             ? "I combined prayer time, travel, preparation and a buffer into a single departure time. The reminder uses that time, and Plan lets people adjust the assumptions behind it."
             : "Ik bracht gebedstijd, reistijd, voorbereiding en rustmarge samen in één vertrektijd. De herinnering volgt dat moment. In Plan zijn de onderdelen van de berekening aan te passen.",
         },
-        ...copy.cards.slice(3, 4).map(({ title, body }) => ({ title, body })),
+        {
+          title: locale === "en" ? "Show uncertainty about a prayer space" : "Onzekerheid over een gebedsruimte zichtbaar maken",
+          body: locale === "en"
+            ? "MIRQA flags uncertainty in its source data. If a location’s source is unclear, the app leaves the choice with the user."
+            : "MIRQA maakt onzekerheid in de brondata zichtbaar. Bij een onduidelijke herkomst laat de app de keuze voor die locatie aan de gebruiker.",
+        },
       ]} />
 
       <section className="tc-story-chapter" id="case-process" aria-labelledby="case-process-heading">
@@ -352,7 +364,9 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <section className="tc-story-chapter" id="case-evidence" aria-labelledby="case-evidence-heading">
         <ChapterHeading chapter={mirqaChapters[3]} number={4} locale={locale} />
-        <p className="tc-story-chapter-lead">{copy.cards[3].body}</p>
+        <p className="tc-story-chapter-lead">{locale === "en"
+          ? "The map and list show the same mosque selection. On the map, location comes first. The list shows the names, addresses and distances in one view."
+          : "De kaart en lijst tonen dezelfde moskeeselectie. Op de kaart staat de ligging centraal. De lijst geeft namen, adressen en afstanden in één overzicht."}</p>
         <div className="tc-mirqa-mosque-grid">
           {mosqueScreens.map((name, index) => {
             const src = screenSource(`/projects/mirqa/screens/${name}.webp`);

@@ -1,5 +1,6 @@
 "use client";
 
+import { contactMailto } from "../data/contact";
 import Image from "next/image";
 import { CSSProperties, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
@@ -180,7 +181,7 @@ export function EditorialCaseExperience({ project, locale = "nl" }: { project: E
       <CaseNavMotion />
       <nav className="ec-nav" aria-label={tx("Case navigatie")}>
         <a href={localeHref("/#werk", locale)} className="case-back"><span aria-hidden="true">←</span> {tx("Alle cases")}</a>
-        <div className="ec-nav-actions"><a href="mailto:dhr_abdelrahman@outlook.com">{tx("Start een gesprek")}</a><LanguageSwitcher locale={locale} path={`/cases/${project.slug}`} tone={project.prototype === "atotz" ? "dark" : "light"} /></div>
+        <div className="ec-nav-actions"><a href={contactMailto}>{tx("Start een gesprek")}</a><LanguageSwitcher locale={locale} path={`/cases/${project.slug}`} tone={project.prototype === "atotz" ? "dark" : "light"} /></div>
       </nav>
 
       <header className="ec-hero">

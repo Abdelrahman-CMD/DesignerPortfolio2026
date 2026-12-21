@@ -1,3 +1,4 @@
+import { contactEmail, contactMailto } from "./contact";
 // Gedeelde, gecontroleerde inhoud voor de Nederlandse en Engelse cv-pagina.
 
 export type CvTekst = { nl: string; en: string };
@@ -35,8 +36,8 @@ export const cvContact = {
         "nl": "E-mail",
         "en": "Email"
       },
-      "waarde": "dhr_abdelrahman@outlook.com",
-      "href": "mailto:dhr_abdelrahman@outlook.com"
+      "waarde": contactEmail,
+      "href": contactMailto
     },
     {
       "label": {

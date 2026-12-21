@@ -1,3 +1,4 @@
+import { contactMailto } from "../data/contact";
 import type { Metadata } from "next";
 import { HomeExperience } from "../components/HomeExperience";
 import { caseSeo } from "../data/caseSeo";
@@ -74,7 +75,7 @@ const personSchema = (locale: Locale) => ({
   knowsAbout: locale === "en"
     ? ["Product design", "UX design", "Information architecture", "Interface design", "Web design", "Prototyping", "Framer"]
     : ["Productontwerp", "UX-ontwerp", "Informatiearchitectuur", "Interfaceontwerp", "Webdesign", "Prototyping", "Framer"],
-  email: "mailto:dhr_abdelrahman@outlook.com",
+  email: contactMailto,
   sameAs: ["https://www.linkedin.com/in/abdelrahman-ahmed-30896964/"],
 });
 

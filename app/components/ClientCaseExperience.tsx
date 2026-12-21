@@ -1,5 +1,6 @@
 "use client";
 
+import { AtotzInboxExample } from "./AtotzInboxExample";
 import Image from "next/image";
 import { CaseImageLink } from "./CaseImageLink";
 import { caseCount, casePosition, nextVisibleCase } from "../data/caseVisibility";
@@ -57,7 +58,7 @@ const clientChapters: Record<ClientStory["theme"], readonly CaseChapter[]> = {
   atotz: [
     { id: "case-context", nl: "De opdracht", en: "The brief", title: copy("Acht sectoren, één bureau", "Eight sectors, one agency") },
     { id: "case-decisions", nl: "Ontwerpkeuzes", en: "Design decisions", title: copy("Een eigen route voor elke contactvraag", "A route for each kind of enquiry") },
-    { id: "case-process", nl: "Contactflow", en: "Contact flow", title: copy("Van sectorkaart naar eerste bericht", "From sector card to first message") },
+    { id: "case-process", nl: "Contactflow", en: "Contact flow", title: copy("Van contactkeuze naar eerste bericht", "From contact choice to first message") },
     { id: "case-evidence", nl: "Oplevering", en: "Delivery", title: copy("Een site die AtotZ zelf kon beheren", "A site AtotZ could manage itself") },
     { id: "case-outcome", nl: "Resultaat", en: "Results", title: copy("Zichtbaarheid in Google en de eerste aanvragen", "Google visibility and the first enquiries") },
   ],
@@ -114,7 +115,6 @@ const clientStories: Record<ClientSlug, ClientStory | { theme: "hijama"; hero: C
       meta: [
         { label: copy("Uitdaging", "Challenge"), value: copy("Een eerste website voor acht sectoren", "A first website for eight sectors") },
         { label: copy("Mijn rol", "My role"), value: copy("Strategie · copy · UX/UI · Framer · overdracht", "Strategy · copy · UX/UI · Framer · handover") },
-          { label: copy("Doorlooptijd", "Timeline"), value: copy("Oktober 2025 · één week · vast budget", "October 2025 · one week · fixed budget") },
       ],
       image: "/projects/live/atotz/contact-keuzeformulier.jpg",
       imageAlt: copy("AtotZ contactkeuze voor werkgevers en kandidaten", "AtotZ contact choice for employers and candidates"),
@@ -158,14 +158,14 @@ const clientStories: Record<ClientSlug, ClientStory | { theme: "hijama"; hero: C
       frame: { src: "/projects/live/oppas/thuis-ritme-oppas-moment.jpg", width: 2400, height: 762, label: copy("Een oppasmoment in het ritme van thuis", "Childcare within the family’s routine") },
     },
     delivery: {
-      body: copy("De opgeleverde route brengt de oudervragen en de beschikbaarheidsvraag bij elkaar. Chaima keek de Nederlandse, Engelse en Franse teksten zelf na.", "The delivered route brings parents’ questions and the availability enquiry together. Chaima reviewed the Dutch, English and French copy herself."),
-      frame: { src: "/projects/live/oppas/faq-whatsapp.jpg", width: 2400, height: 1339, label: copy("Veelgestelde vragen en WhatsApp-contact", "Frequently asked questions and WhatsApp contact") },
+      body: copy("De beschikbaarheidsvraag opent een bericht met lege invulvelden. Zo ziet Chaima bij het eerste appje welke praktische informatie de ouder kan meegeven.", "The availability enquiry opens a message with blank fields. Parents can see which practical details to include when they first contact Chaima."),
+      frame: { src: "/projects/live/oppas/whatsapp-oppasverzoek.png", width: 850, height: 1850, label: copy("Voorbeeld van het oppasverzoek met lege velden", "Sample childcare enquiry with blank fields") },
     },
     metrics: [
       { value: "€2K+", label: copy("boekingswaarde sinds juli 2026", "booking value since July 2026"), source: copy("Door eigenaar gerapporteerd", "Owner-reported") },
-      { value: "43%", label: copy("van het zoekverkeer via de Engelse en Franse pagina’s", "of search traffic via the English and French pages"), source: copy("Search Console", "Search Console") },
+      { value: "15 / 35", label: copy("zoekklikken via de Engelse en Franse pagina’s", "search clicks via the English and French pages"), source: copy("Search Console", "Search Console") },
     ],
-    metricContext: copy("Van 15 juli tot 14 oktober 2026 registreerde Search Console 35 klikken op 255 vertoningen. Vijftien klikken kwamen via de Engelse en Franse pagina’s.", "From 15 July to 14 October 2026, Search Console recorded 35 clicks from 255 impressions. Fifteen clicks came through the English and French pages."),
+    metricContext: copy("Van 15 juli tot 14 oktober 2026 registreerde Search Console 35 klikken op 255 vertoningen.", "From 15 July to 14 October 2026, Search Console recorded 35 clicks from 255 impressions."),
     evidenceNote: copy("Chaima rapporteerde de boekingswaarde. De publieke audit controleerde onder meer de taalinstellingen, beeldbeschrijvingen en mobiele weergave.", "Chaima reported the booking value. The public audit checked language settings, image descriptions and the mobile layout."),
   },
 };
@@ -176,7 +176,7 @@ const designDecisions = {
   "atotz-detachering": [
     {
       title: copy("Contact via formulier én WhatsApp", "A choice between form and WhatsApp"),
-      body: copy("Tijdens de bouw besprak ik met de eigenaren hoe werkgevers en kandidaten contact zouden opnemen. We hielden het vertrouwde formulier voor wie liever mailt en boden WhatsApp aan voor wie direct wil berichten. Bij een formulierinzending vermeldt de onderwerpregel of iemand personeel zoekt of werk zoekt. Zo ziet AtotZ het type aanvraag al in de inbox.", "While building the site, I discussed with the owners how employers and candidates might reach out. We kept the familiar form for people who prefer email and offered WhatsApp for anyone who wants to start a chat. The form puts ‘hiring staff’ or ‘looking for work’ in the email subject, so AtotZ can identify the enquiry from the inbox."),
+      body: copy("Tijdens de bouw besprak ik met de eigenaren hoe werkgevers en kandidaten contact zouden opnemen. We hielden het vertrouwde formulier voor wie liever mailt en boden WhatsApp aan voor wie direct wil berichten. De bezoeker kiest in het formulier ‘Ik zoek personeel’ of ‘Ik zoek werk’. Die keuze gaat mee in de onderwerpregel. Daardoor is de aanleiding al zichtbaar in de inbox.", "While building the site, I discussed with the owners how employers and candidates might reach out. We kept the familiar form for people who prefer email and offered WhatsApp for anyone who wants to start a chat. The form asks visitors to choose ‘I need staff’ or ‘I’m looking for work’. The choice carries through to the email subject, so AtotZ can identify the enquiry from the inbox."),
     },
     {
       title: copy("De dienstverlening stelt het bureau voor", "Introduce the agency through its services"),
@@ -185,8 +185,8 @@ const designDecisions = {
   ],
   "oppas-by-chaima": [
     {
-      title: copy("Vijf vragen vóór het kennismaken", "Five questions before the introduction"),
-      body: copy("Chaima wilde vóór een eerste gesprek weten wat een gezin nodig had. De vijf vragen in het WhatsApp-bericht kwamen voort uit haar circa tien jaar ervaring met pedagogisch werk, oppassen en studie. Naam, woonplaats, huisdieren, de leeftijden van de kinderen en het gewenste oppasmoment geven haar een vertrekpunt voor het gesprek.", "Chaima wanted some context about a family before the first conversation. The five questions in the WhatsApp message drew on around ten years of childcare and educational work and study. The parent’s name, location, pets, children’s ages and the requested time give her a starting point for the conversation."),
+      title: copy("De eerste aanvraag krijgt vaste velden", "Give the first enquiry a clear structure"),
+      body: copy("Chaima wilde vóór het gesprek weten wanneer en waar een gezin oppas nodig had en voor welke kinderen. Het WhatsApp-voorbeeld vraagt daarom om datum, tijd, plaats en het aantal kinderen met hun leeftijden.", "Before the first conversation, Chaima wanted to know when and where a family needed care and for which children. The WhatsApp example asks for the date, time, location, and the number and ages of the children."),
     },
     {
       title: copy("Een eigen ingang per taal", "A dedicated entry point for each language"),
@@ -355,9 +355,10 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
               </div>
               <ClientChapterImage {...story.workflow.frame} locale={locale} />
             </div>
+            {story.theme === "atotz" && <AtotzInboxExample locale={locale} />}
           </section>
 
-          <section className="tc-story-chapter" id="case-evidence" aria-labelledby="case-evidence-heading">
+          <section className={`tc-story-chapter${story.theme === "oppas" ? " tc-oppas-intake" : ""}`} id="case-evidence" aria-labelledby="case-evidence-heading">
             <ChapterHeading chapter={chapters[3]} number={4} locale={locale} />
             <div className="tc-story-delivery">
               <div>

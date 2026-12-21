@@ -64,9 +64,17 @@ const standaardSecties = [
   { id: "case-outcome", nl: "Bijdrage", en: "Contribution" },
 ] as const;
 
+function chapterTarget(id: string) {
+  const section = document.getElementById(id);
+  return section?.querySelector<HTMLElement>(".tc-story-chapter-heading") ?? section;
+}
+
+function headingOffset(target: HTMLElement) {
+  return Number.parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+}
+
 export function CaseSectionIndex({ locale, sections }: { locale: Locale; sections?: readonly CaseSection[] }) {
   const secties = sections ?? standaardSecties;
-  const leeslijn = sections ? 0.26 : 0.5;
   const en = locale === "en";
   const [open, setOpen] = useState(false);
   const gehydrateerd = useSyncExternalStore(abonneerNiets, opDeClient, opDeServer);
@@ -108,30 +116,17 @@ export function CaseSectionIndex({ locale, sections }: { locale: Locale; section
 
     const meet = () => {
       frame = 0;
-      const grenzen = secties.map((sectie) => {
-        const el = document.getElementById(sectie.id);
-        const kop = sections ? el?.querySelector("header") ?? el : el;
-        return kop ? kop.getBoundingClientRect().top + window.scrollY : null;
-      });
-      if (grenzen[0] === null) return;
-
-      /* Gerekend in scrollposities en niet in documentposities. Een hoofdstuk
-         begint als zijn kop de leeslijn passeert. Die drempel wordt
-         afgekapt op de laatste scrollpositie
-         die er bestaat.
-
-         Zonder dat afkappen haalde het laatste segment de 100% nooit: onderaan
-         de pagina ligt het midden van het scherm per definitie een half scherm
-         vóór het einde, dus het bleef op 0,51 steken terwijl je echt helemaal
-         beneden was. Dat is precies zo verwarrend als het klinkt. */
       const laatste = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const aanzet = grenzen.map((top) =>
-        top === null ? null : Math.min(laatste, Math.max(0, top - window.innerHeight * leeslijn)),
-      );
+      const aanzet = secties.map(({ id }) => {
+        const heading = chapterTarget(id);
+        if (!heading) return null;
+        const top = heading.getBoundingClientRect().top + window.scrollY;
+        return Math.min(laatste, Math.max(0, top - headingOffset(heading)));
+      });
       let hier = 0;
 
       aanzet.forEach((start, index) => {
-        if (start !== null && window.scrollY >= start) hier = index;
+        if (start !== null && window.scrollY >= start - 2) hier = index;
       });
 
       /* De rand van de pil toont de voortgang door de hele case, niet door het
@@ -166,12 +161,15 @@ export function CaseSectionIndex({ locale, sections }: { locale: Locale; section
     meet();
     window.addEventListener("scroll", bijScroll, { passive: true });
     window.addEventListener("resize", bijScroll);
+    const layout = new ResizeObserver(bijScroll);
+    layout.observe(document.body);
     return () => {
       window.removeEventListener("scroll", bijScroll);
       window.removeEventListener("resize", bijScroll);
+      layout.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [secties, sections, leeslijn]);
+  }, [secties]);
 
   /* De kleuren van de case staan op <main class="tc-page tc-page-...">, maar de
      pil hangt in een portaal aan document.body en valt daar dus buiten. Ze
@@ -296,7 +294,7 @@ export function CaseSectionIndex({ locale, sections }: { locale: Locale; section
     const hier = paneel.current?.querySelector<HTMLElement>('a[aria-current="location"]');
     (hier ?? paneel.current?.querySelector<HTMLElement>("a"))?.focus();
     const terug = knop.current;
-    return () => terug?.focus();
+    return () => terug?.focus({ preventScroll: true });
   }, [open]);
 
   // Een klik buiten het blad sluit het paneel.
@@ -332,20 +330,18 @@ export function CaseSectionIndex({ locale, sections }: { locale: Locale; section
       const naar = doel.current;
       doel.current = null;
       if (!naar) return;
-      const sectie = document.getElementById(naar);
-      if (!sectie) return;
-      const stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (sections) {
-        sectie.scrollIntoView({ block: "start", behavior: stil ? "instant" : "smooth" });
-        return;
-      }
-
-      window.scrollTo({
-        top: sectie.getBoundingClientRect().top + window.scrollY,
-        behavior: stil ? "auto" : "smooth",
+      const heading = chapterTarget(naar);
+      if (!heading) return;
+      window.requestAnimationFrame(() => {
+        const hash = `#${naar}`;
+        if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+        heading.setAttribute("tabindex", "-1");
+        heading.focus({ preventScroll: true });
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        heading.scrollIntoView({ block: "start", behavior: reduced ? "instant" : "smooth" });
       });
     };
-  }, [open, sections]);
+  }, [open]);
 
   const ga = (id: string) => (event: { preventDefault: () => void }) => {
     event.preventDefault();

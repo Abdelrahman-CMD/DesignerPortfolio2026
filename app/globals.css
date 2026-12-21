@@ -12303,3 +12303,102 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
   margin-top: 0;
   max-width: 35rem;
 }
+
+.tc-oppas-intake .tc-story-delivery figure {
+  width: min(100%, 28rem);
+}
+
+.tc-oppas-intake .tc-case-image-link {
+  aspect-ratio: 1;
+}
+
+.tc-oppas-intake .tc-case-image-link img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.tc-story-process-note {
+  max-width: 62ch;
+  margin-block: clamp(2rem, 5vw, 4rem);
+  padding-block-start: 1rem;
+  border-block-start: 1px solid var(--hijama-rule);
+}
+
+.tc-story-process-note h3 {
+  margin: 0 0 0.6rem;
+  font: 400 clamp(1.3rem, 2.4vw, 2rem)/1.15 var(--serif);
+}
+
+.tc-story-process-note p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.tc-tareeqi-tile-pair {
+  max-width: 55rem;
+}
+
+.tc-page, .editorial-case {
+  --chapter-reading-offset: clamp(5rem, 9vw, 6.5rem);
+}
+
+.tc-story-chapter-heading,
+.tc-page [id^="case-"]:not(.tc-story-chapter):not(.tc-decisions),
+.editorial-case [id^="case-"] {
+  scroll-margin-top: var(--chapter-reading-offset);
+}
+
+.tc-story-chapters > :is(.tc-story-chapter, .tc-decisions) {
+  scroll-margin-top: max(0px, calc(var(--chapter-reading-offset) - clamp(2rem, 4vw, 4rem) - 1px));
+}
+
+#hijama-homepage-process {
+  scroll-margin-top: var(--chapter-reading-offset);
+}
+
+.about-story .story-photo {
+  width: min(94%, 34rem);
+  height: auto;
+  justify-self: center;
+}
+
+.about-story .story-photo-stage {
+  aspect-ratio: 4 / 5;
+  height: auto;
+}
+
+.about-story .story-stop-copy {
+  display: grid;
+  align-content: center;
+  aspect-ratio: 1;
+  width: min(100%, 32rem);
+  justify-self: center;
+}
+
+.about-story .story-stop-copy h3 {
+  font-size: clamp(2.15rem, 3.9vw, 4.65rem);
+  line-height: 1.02;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+.about-story .story-tape {
+  top: -.55rem;
+  left: -.75rem;
+  width: clamp(4.5rem, 9vw, 7rem);
+  transform: rotate(-23deg);
+}
+
+.about-story .story-stop:nth-of-type(even) .story-tape {
+  left: auto;
+  right: -.75rem;
+  transform: rotate(23deg);
+}
+
+@media (max-width: 720px) {
+  .about-story .story-photo { width: min(86%, 27rem); }
+  .about-story .story-stop-copy { width: min(92%, 29rem); }
+  .about-story .story-stop { gap: clamp(1.75rem, 7vw, 3rem); }
+  .about-story .story-stop-copy h3 { font-size: clamp(1.9rem, 7vw, 3.1rem); }
+}

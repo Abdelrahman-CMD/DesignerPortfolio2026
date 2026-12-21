@@ -18,7 +18,7 @@ const tareeqiChapters = [
   { id: "case-context", nl: "De vraag", en: "The question", title: { nl: "Wat pelgrims over een plek willen weten", en: "What pilgrims need to know about a place" } },
   { id: "case-process", nl: "Ontwerpkeuzes", en: "Design decisions", title: { nl: "Hoe reizigers een plek kiezen", en: "How travellers choose a place" } },
   { id: "case-evidence", nl: "Verkenningen", en: "Explorations", title: { nl: "Van eerste schets naar interface", en: "From rough sketch to interface" } },
-  { id: "case-outcome", nl: "Klikdemo", en: "Interactive demo", title: { nl: "Vind een rustige plek in Medina", en: "Find a quiet spot in Medina" } },
+  { id: "case-outcome", nl: "Klikdemo", en: "Interactive demo", title: { nl: "Verken Mekka en Medina", en: "Explore Makkah and Medina" } },
 ] as const satisfies readonly CaseChapter[];
 
 const tareeqiNotes = [
@@ -60,7 +60,7 @@ const decisions = [
     key: "map",
     title: { nl: "Vind een passende plek", en: "Find a place that fits" },
     reason: {
-      nl: "Mensen in mijn omgeving die op bedevaart waren geweest, vertelden dat ze soms een rustige plek zochten om bij te komen van de drukte. Via lokale tips kwamen ze ook op plekken buiten de bekende stops. Ik zette filters naast de kaart, zodat reizigers kunnen zoeken op wat op dat moment past en tegelijk de omgeving in beeld houden",
+      nl: "Mensen in mijn omgeving die op bedevaart waren geweest, vertelden dat ze soms een rustige plek zochten om bij te komen van de drukte. Via lokale tips kwamen ze ook op plekken buiten de bekende stops. Ik zette filters naast de kaart, zodat reizigers kunnen zoeken op wat op dat moment past en tegelijk de omgeving in beeld houden.",
       en: "People I know who had made the pilgrimage told me they sometimes wanted a quiet place to recover from the crowds. Local tips helped them find places beyond the popular stops. I put filters alongside the map so travellers can look for a place that fits the moment while keeping the area in view.",
     },
   },
@@ -200,9 +200,6 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
             )}
           </article>
         ))}
-        <p>{locale === "en"
-          ? "For the next prototype I would connect the filters to a shorter list, show who recommended each place and when, and make a route available offline."
-          : "In het volgende prototype zou ik de filters koppelen aan een kortere lijst, bij elke plek tonen wie die heeft aanbevolen en wanneer, en een route offline beschikbaar maken."}</p>
         <CaseStyleGuide data={localizedStyleGuide} locale={locale} />
       </section>
 
@@ -218,8 +215,7 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
         </figure>
 
         <h3>{locale === "en" ? "Two ways to present the features" : "Twee manieren om de functies te presenteren"}</h3>
-        <p>{locale === "en" ? "Both explorations use the same tile arrangement and put the Tareeqi logo at the centre." : "Beide verkenningen gebruiken dezelfde tegelindeling en plaatsen het Tareeqi-logo centraal."}</p>
-        <div className="tc-tareeqi-comparison">
+        <div className="tc-tareeqi-comparison tc-tareeqi-tile-pair">
           <figure>
             <Image src="/projects/tareeqi-2026/feature-tiles-compact.png" width={822} height={691} alt={locale === "en" ? "Feature tiles with compact labels and descriptions" : "Functietegels met compacte labels en beschrijvingen"} sizes="(max-width: 760px) 94vw, 34rem" />
             <figcaption><h4>{locale === "en" ? "Compact tiles" : "Compacte tegels"}</h4><p>{locale === "en" ? "Short headings and descriptions carry most of the information. One tile includes a small icon." : "Korte koppen en beschrijvingen dragen de meeste informatie. Eén tegel heeft een klein pictogram."}</p></figcaption>
@@ -235,7 +231,13 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
 
       <section className="tc-story-chapter tc-tareeqi-flow" id="case-outcome" aria-labelledby="case-outcome-heading">
         <ChapterHeading chapter={tareeqiChapters[3]} number={4} locale={locale} />
-        <TareeqiDemo locale={locale} mapImage={mapImage} />
+        <TareeqiDemo locale={locale} />
+        <div className="tc-story-process-note">
+          <h3>{locale === "en" ? "Next step · TestFlight" : "Volgende stap · TestFlight"}</h3>
+          <p>{locale === "en"
+            ? "Tareeqi is moving towards TestFlight, where pilgrims will soon be able to try it. The project began with a question about how travellers choose a place. The sketches, map and demo show how that question became a product concept for finding a place that fits what you need at that moment."
+            : "Tareeqi werkt toe naar TestFlight, waar pelgrims het binnenkort kunnen uitproberen. Het begon met een vraag over hoe reizigers een plek kiezen. De schetsen, de kaart en de demo laten zien hoe die vraag uitgroeide tot een productconcept waarmee je een plek kunt vinden die past bij wat je op dat moment nodig hebt."}</p>
+        </div>
       </section>
       </div>
 

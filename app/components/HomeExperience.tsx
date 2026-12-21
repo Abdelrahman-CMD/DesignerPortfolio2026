@@ -1,5 +1,6 @@
 "use client";
 
+import { contactMailto } from "../data/contact";
 import Image from "next/image";
 import { CSSProperties, useEffect, useLayoutEffect, useRef, useState } from "react";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
@@ -196,7 +197,7 @@ const personalStory = [
     body: "Ik ben Abdelrahman. Sociaal genoeg om snel aan tafel te komen, scherp genoeg om niet overal ja op te zeggen. Een goede klik geeft ruimte voor eerlijke vragen. Precies daar wordt het werk sterker van.",
     image: "/about/web/portrait-studio.webp",
     alt: "Abdelrahman in zijn ontwerpstudio",
-    position: "center 35%",
+    position: "72% 45%",
     note: "Nieuwsgierigheid boven zekerheid",
     caption: "Thuisstudio / waar vragen vorm krijgen",
     dotX: "55%",
@@ -210,7 +211,7 @@ const personalStory = [
     body: "We leggen aannames, gedrag en doelen naast elkaar. Ik zoek het moment waarop losse informatie één duidelijke richting krijgt. Vanaf daar maak ik de oplossing tastbaar in flows, prototypes en interfaces die logisch reageren op echte keuzes.",
     image: "/about/web/designing.webp",
     alt: "Abdelrahman werkt aan een digitaal ontwerp achter zijn bureau",
-    position: "center",
+    position: "88% 50%",
     note: "Strategie vóór schermen",
     caption: "In ontwikkeling / bouwen, testen, opnieuw kijken",
     dotX: "39%",
@@ -224,7 +225,7 @@ const personalStory = [
     body: "Ik lees, observeer en experimenteer met strategie, psychologie, techniek, cultuur en AI. Niet om iedere trend te volgen, maar om per vraag een rijker antwoord te kunnen geven.",
     image: "/about/web/learning.webp",
     alt: "Abdelrahman leest The Heart of Design",
-    position: "center",
+    position: "89% 55%",
     note: "Blijf een leerling",
     caption: "Veldnotities / kennis houdt mijn blik beweeglijk",
     dotX: "63%",
@@ -238,7 +239,7 @@ const personalStory = [
     body: "Zodra het kan, ga ik weg. Andere steden, andere gewoontes, en gesprekken waarin je niet kunt terugvallen op wat je gewend bent. Het laadt op, en het verzet mijn maatstaf: ik kom terug met scherpere vragen over wat ik vanzelfsprekend was gaan vinden.",
     image: "/about/web/travel.webp",
     alt: "Abdelrahman kijkt uit over de haven van Dubai bij zonsondergang",
-    position: "center 45%",
+    position: "53% 63%",
     note: "Afstand scherpt de blik",
     caption: "Dubai / afstand die het werk ten goede komt",
     dotX: "41%",
@@ -252,7 +253,7 @@ const personalStory = [
     body: "Een kind accepteert geen ingewikkelde uitleg voor iets dat simpel moet zijn. Vaderschap houdt mijn werk menselijk: aandacht is schaars, context verandert continu en verantwoordelijkheid laat zich niet wegstylen.",
     image: "/about/web/fatherhood.webp",
     alt: "Abdelrahman als vader bij de kinderwagen",
-    position: "center 35%",
+    position: "69% 52%",
     note: "Ontwerp begint thuis",
     caption: "Dagelijks leven / de belangrijkste rol buiten het scherm",
     dotX: "58%",
@@ -294,6 +295,7 @@ function createStoryMosaic(
 ): StoryMosaicController {
   const stage = canvas.parentElement;
   let gl: WebGLRenderingContext | null = null;
+  let pixelContext: CanvasRenderingContext2D | null = null;
   let program: WebGLProgram | null = null;
   let texture: WebGLTexture | null = null;
   let image: HTMLImageElement | null = null;
@@ -331,7 +333,7 @@ function createStoryMosaic(
   };
 
   const initialize = () => {
-    if (gl || !supported || disposed) return;
+    if (gl || pixelContext || !supported || disposed) return;
     gl = canvas.getContext("webgl", {
       alpha: true,
       antialias: false,
@@ -341,8 +343,16 @@ function createStoryMosaic(
     });
 
     if (!gl) {
-      supported = false;
-      canvas.classList.add("is-unsupported");
+      pixelContext = canvas.getContext("2d");
+      if (!pixelContext) {
+        supported = false;
+        canvas.classList.add("is-unsupported");
+        return;
+      }
+      image = new window.Image();
+      image.decoding = "async";
+      image.onload = draw;
+      image.src = source;
       return;
     }
 
@@ -444,7 +454,25 @@ function createStoryMosaic(
   };
 
   const draw = () => {
-    if (!gl || !program || !texture || !image || disposed) return;
+    if (!image?.naturalWidth || disposed) return;
+    if (pixelContext) {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      if (width < 2 || height < 2) return;
+      const tile = 1 + 29 * (1 - revealProgress);
+      canvas.width = Math.max(1, Math.round(width / tile));
+      canvas.height = Math.max(1, Math.round(height / tile));
+      const scale = Math.max(width / image.naturalWidth, height / image.naturalHeight);
+      const cropWidth = width / scale;
+      const cropHeight = height / scale;
+      const position = parsePosition();
+      pixelContext.drawImage(image, (image.naturalWidth - cropWidth) * position.x,
+        (image.naturalHeight - cropHeight) * position.y, cropWidth, cropHeight,
+        0, 0, canvas.width, canvas.height);
+      canvas.style.imageRendering = "pixelated";
+      return;
+    }
+    if (!gl || !program || !texture) return;
     const rect = canvas.getBoundingClientRect();
     if (rect.width < 2 || rect.height < 2) return;
     const pixelRatio = 1;
@@ -1781,24 +1809,35 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
           resizeFrame = window.requestAnimationFrame(calculateRoute);
         };
 
-        scheduleRouteCalculation();
-        window.addEventListener("resize", scheduleRouteCalculation);
-        ScrollTrigger.addEventListener("refreshInit", scheduleRouteCalculation);
+        let scrollFrame = 0;
+        const updateRoute = () => {
+          scrollFrame = 0;
+          const bounds = route.getBoundingClientRect();
+          routeProgress = clamp01((window.innerHeight * 0.74 - bounds.top)
+            / (bounds.height + window.innerHeight * 0.10));
+          drawRoute(routeProgress);
+        };
+        const scheduleRouteUpdate = () => {
+          if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateRoute);
+        };
 
-        ScrollTrigger.create({
-          trigger: route,
-          start: "top 74%",
-          end: "bottom 64%",
-          scrub: 1.05,
-          onUpdate: (self) => {
-            routeProgress = self.progress;
-            drawRoute(routeProgress);
-          },
+        scheduleRouteCalculation();
+        scheduleRouteUpdate();
+        window.addEventListener("scroll", scheduleRouteUpdate, { passive: true });
+        window.addEventListener("resize", scheduleRouteCalculation);
+        const routeObserver = new ResizeObserver(() => {
+          scheduleRouteCalculation();
+          scheduleRouteUpdate();
         });
+        routeObserver.observe(route);
+        ScrollTrigger.addEventListener("refreshInit", scheduleRouteCalculation);
 
         cleanupStoryRoute = () => {
           window.cancelAnimationFrame(resizeFrame);
+          window.cancelAnimationFrame(scrollFrame);
+          window.removeEventListener("scroll", scheduleRouteUpdate);
           window.removeEventListener("resize", scheduleRouteCalculation);
+          routeObserver.disconnect();
           ScrollTrigger.removeEventListener("refreshInit", scheduleRouteCalculation);
         };
       }
@@ -2658,18 +2697,14 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
                     style={{ objectPosition: story.position }}
                   />
                   <canvas className="story-photo-mosaic" width="1" height="1" aria-hidden="true" />
-                  <span className="story-tape" aria-hidden="true" />
                 </div>
                 <figcaption><span>{translateText(locale, story.caption)}</span><span>© Abdelrahman</span></figcaption>
               </figure>
               <aside className="story-margin-note" aria-hidden="true">{translateText(locale, story.note)}</aside>
               <div className="story-stop-copy">
+                <span className="story-tape" aria-hidden="true" />
                 <p className="label">{translateText(locale, story.kicker)}</p>
-                <h3>
-                  {(locale === "en" ? story.englishTitle : story.title).split(" ").map((word, wordIndex) => (
-                    <span className="story-heading-word" key={`${word}-${wordIndex}`}>{word}{" "}</span>
-                  ))}
-                </h3>
+                <h3>{locale === "en" ? story.englishTitle : story.title}</h3>
                 <p>{translateText(locale, story.body)}</p>
               </div>
             </article>
@@ -2782,7 +2817,7 @@ export function HomeExperience({ locale = "nl" }: { locale?: Locale }) {
           <p className="postcard-side-type" aria-hidden="true">BRENG DE VRAAG · TOETS DE KLIK</p>
 
           <div className="postcard-links" aria-label="Contactkanalen">
-            <a href="mailto:dhr_abdelrahman@outlook.com"><span className="link-icon" aria-hidden="true"><Mail /></span><span>E-mail</span></a>
+            <a href={contactMailto}><span className="link-icon" aria-hidden="true"><Mail /></span><span>E-mail</span></a>
             <a href="https://wa.me/31621572124" target="_blank" rel="noreferrer"><span className="link-icon" aria-hidden="true"><MessageCircle /></span><span>WhatsApp</span></a>
             <a href="https://www.linkedin.com/in/abdelrahman-ahmed-30896964/" target="_blank" rel="noreferrer"><span className="link-icon" aria-hidden="true"><Linkedin /></span><span>LinkedIn</span></a>
             <a href={localeHref("/cv", locale)}><span className="link-icon" aria-hidden="true"><FileText /></span><span>CV</span></a>

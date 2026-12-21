@@ -60,7 +60,7 @@ test("server-renders the complete portfolio homepage", async () => {
   assert.doesNotMatch(html, /floating-contact-links|Open contactmogelijkheden/);
   assert.doesNotMatch(html, /class="manifesto-quarter-roll"/);
   assert.doesNotMatch(html, /manifesto-coin|manifesto-coin-edge|manifesto-coin-shadow/);
-  assert.match(html, /mailto:dhr_abdelrahman@outlook\.com/);
+  assert.match(html, /mailto:studio@abdelrahman\.nl/);
   assert.match(html, /https:\/\/wa\.me\/31621572124/);
   assert.doesNotMatch(html, /instagram/i);
   assert.equal((html.match(/class="link-icon"/g) ?? []).length, 14);
@@ -273,7 +273,7 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   assert.equal(oppasResponse.status, 200);
   const oppasHtml = await oppasResponse.text();
   assert.match(oppasHtml, /Oppas by Chaima/);
-  assert.match(oppasHtml, /faq-whatsapp\.jpg/);
+  assert.match(oppasHtml, /whatsapp-oppasverzoek\.png/);
 
   assert.match(homeSource, /className="story-photo-mosaic"/);
   assert.match(homeSource, /className="story-route"/);
@@ -411,9 +411,9 @@ test("renders the three live client cases as measured scroll stories", async () 
   assert.match(hijamaHtml, /252/);
   assert.match(hijamaHtml, /15 juni 2025 tot 14 oktober 2026/);
   assert.doesNotMatch(hijamaHtml, /9[,.]3K/);
-  assert.match(hijamaHtml, /2m56/);
+  assert.match(hijamaHtml, /wet-cupping-treatment\.jpg/);
   assert.match(hijamaHtml, /<dd>8,4<\/dd>/);
-  assert.match(oppasHtml, /<dd>43%<\/dd>/);
+  assert.match(oppasHtml, /<dd>15 \/ 35<\/dd>/);
   assert.match(atotzHtml, /2[,.]24K/);
   assert.match(atotzHtml, /18[,.]6/);
   assert.match(atotzHtml, /De aanvragen komen binnen/);

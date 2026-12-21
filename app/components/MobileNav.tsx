@@ -1,5 +1,6 @@
 "use client";
 
+import { contactMailto } from "../data/contact";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Linkedin from "lucide-react/icons/linkedin";
@@ -44,7 +45,7 @@ const items = [
 
 const kanalen = [
   { naam: "WhatsApp", href: "https://wa.me/31621572124", icoon: "whatsapp" },
-  { naam: "Outlook", href: "mailto:dhr_abdelrahman@outlook.com", icoon: "mail" },
+  { naam: "E-mail", href: contactMailto, icoon: "mail" },
   { naam: "LinkedIn", href: "https://www.linkedin.com/in/abdelrahman-ahmed-30896964/", icoon: "linkedin" },
 ] as const;
 

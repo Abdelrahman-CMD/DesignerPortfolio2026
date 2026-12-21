@@ -3,11 +3,12 @@ import { CaseStyleGuide, type CaseStyleGuideData } from "./CaseStyleGuide";
 import { CaseDecisionVisual, type DecisionVisual } from "./CaseDecisionVisual";
 import type { Locale } from "../i18n";
 
-export function CaseDecisions({ locale, items, visual, system, heading }: {
+export function CaseDecisions({ locale, items, visual, system, heading, visualNote }: {
   locale: Locale;
   visual: DecisionVisual;
   system: CaseStyleGuideData;
   heading?: ReactNode;
+  visualNote?: ReactNode;
   items: readonly { title: string; body: string }[];
 }) {
   return (
@@ -22,6 +23,7 @@ export function CaseDecisions({ locale, items, visual, system, heading }: {
         ))}
       </div>
       <CaseDecisionVisual {...visual} />
+      {visualNote}
       <CaseStyleGuide data={system} locale={locale} />
     </section>
   );
