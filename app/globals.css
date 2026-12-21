@@ -11892,3 +11892,98 @@ html[data-js="on"] .project-visual-full { opacity: 0; }
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.tc-hijama-process {
+  padding: clamp(2.5rem, 6vw, 6rem) 4vw;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.tc-hijama-process h2 {
+  max-width: 19ch;
+  margin: 0;
+  font: 400 clamp(2rem, 5vw, 4.5rem)/1 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.tc-hijama-process p {
+  margin: var(--space-2) 0 0;
+  max-width: 68ch;
+  font-size: var(--type-body);
+  line-height: 1.6;
+}
+
+.tc-hijama-process-sketches,
+.tc-hijama-process-comparison {
+  display: grid;
+  gap: clamp(0.75rem, 2.5vw, 2.25rem);
+  margin-top: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.tc-hijama-process-sketches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tc-hijama-process-comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+.tc-hijama-process figure { margin: 0; min-width: 0; }
+.tc-hijama-process h3 {
+  margin: var(--space-2) 0 0;
+  font: 400 clamp(1.2rem, 2.4vw, 2rem)/1.15 var(--serif);
+  overflow-wrap: anywhere;
+}
+
+.tc-hijama-process-image {
+  display: grid;
+  place-items: start center;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 0.4rem;
+  background: #fff;
+}
+
+.tc-hijama-process-image:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.tc-hijama-process-image img { display: block; width: 100%; }
+.tc-hijama-process-sketches img {
+  height: clamp(13rem, 31vw, 25rem);
+  object-fit: contain;
+}
+
+.tc-hijama-process-comparison img {
+  height: clamp(13rem, 36vw, 37rem);
+  object-fit: cover;
+  object-position: center top;
+}
+
+.tc-hijama-process .tc-hijama-process-note { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+
+@media (max-width: 600px) {
+  .tc-hijama-process-sketches {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .tc-hijama-process-sketches figure {
+    display: grid;
+    grid-template-columns: minmax(5rem, 0.6fr) minmax(0, 1.4fr);
+    gap: 0.85rem;
+    align-items: start;
+  }
+
+  .tc-hijama-process-sketches img { height: 15rem; }
+}
+
+.tc-hijama-process-image { position: relative; }
+.tc-hijama-process-image::after {
+  content: "↗";
+  position: absolute;
+  inset: auto 0.4rem 0.4rem auto;
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  color: #24231f;
+  background: #fff;
+  border: 1px solid #d6d3cb;
+}

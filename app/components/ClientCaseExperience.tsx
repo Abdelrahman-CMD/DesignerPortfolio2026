@@ -7,6 +7,7 @@ import ArrowLeft from "lucide-react/icons/arrow-left";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import type { EditorialCase } from "../data/caseContent";
 import { LanguageSwitcher, Locale, localeHref } from "../i18n";
+import { HijamaHomepageProcess } from "./HijamaHomepageProcess";
 import { CaseDecisions } from "./CaseDecisions";
 import { projectVisualSystem } from "../data/visualSystems";
 import { CaseSectionIndex } from "./CaseSectionIndex";
@@ -523,6 +524,8 @@ export function ClientCaseExperience({ project, locale = "nl" }: { project: Edit
           screens: [{ src: visual.src, alt: pick(locale, visual.alt), width: visual.width, height: visual.height }],
         }}
       />
+
+      {story.theme === "hijama" && <HijamaHomepageProcess locale={locale} />}
 
       <section className="tc-deck" id="case-process" aria-label={pick(locale, caseLabels.storyLabel)}>
         {story.cards.map((card, index) => (
