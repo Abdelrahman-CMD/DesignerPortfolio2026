@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CaseImageLink } from "./CaseImageLink";
 import { caseCount, casePosition, nextVisibleCase } from "../data/caseVisibility";
 import { useLayoutEffect, useRef } from "react";
 import ArrowLeft from "lucide-react/icons/arrow-left";
@@ -340,9 +341,9 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         <div className="tc-mirqa-onboarding-grid">
           {proofImages.map((src, index) => (
             <figure key={src}>
-              <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer" aria-label={copy.proofLabels[index]}>
+              <CaseImageLink src={src} label={copy.proofLabels[index]}>
                 <Image src={src} alt="" width={1226} height={976} sizes="(max-width: 760px) 90vw, 42vw" />
-              </a>
+              </CaseImageLink>
               <figcaption>{copy.proofLabels[index]}</figcaption>
             </figure>
           ))}
@@ -358,9 +359,9 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
             const label = (locale === "en" ? ["Usual mosque", "Map", "List"] : ["Vaste moskee", "Kaart", "Lijst"])[index];
             return (
               <figure key={name}>
-                <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer" aria-label={label}>
+                <CaseImageLink src={src} label={label}>
                   <Image src={src} alt="" width={640} height={1392} sizes="(max-width: 760px) 27vw, 230px" />
-                </a>
+                </CaseImageLink>
                 <figcaption>{label}</figcaption>
               </figure>
             );
@@ -379,9 +380,9 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
               const label = (locale === "en" ? ["Reflection", "Guide"] : ["Terugblik", "Gids"])[index];
               return (
                 <figure key={name}>
-                  <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer" aria-label={label}>
+                  <CaseImageLink src={src} label={label}>
                     <Image src={src} alt="" width={640} height={1392} sizes="(max-width: 760px) 40vw, 220px" />
-                  </a>
+                  </CaseImageLink>
                   <figcaption>{label}</figcaption>
                 </figure>
               );

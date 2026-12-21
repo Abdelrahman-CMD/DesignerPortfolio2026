@@ -709,10 +709,12 @@ export function LocalizedSurface({ children, locale, respectPreference = false }
     const localiseAnchor = (anchor: HTMLAnchorElement) => {
       if (anchor.hasAttribute("data-language-option")) return;
       const href = anchor.getAttribute("href");
-      if (href?.startsWith("/") && !href.startsWith("//") && !anchor.hasAttribute("download")) {
-        const localised = localeHref(href, locale);
-        if (localised !== href) anchor.setAttribute("href", localised);
-      }
+      if (!href || anchor.hasAttribute("download")) return;
+      const pathname = href.split(/[?#]/, 1)[0].replace(/^\/(nl|en)(?=\/|$)/, "") || "/";
+      // Only portfolio pages have translated routes. Public files are served at their original URLs.
+      if (!/^\/(?:cv\/?|playground\/?|cases\/[^/]+\/?)?$/.test(pathname)) return;
+      const localised = localeHref(href, locale);
+      if (localised !== href) anchor.setAttribute("href", localised);
     };
 
     const translateTextNode = (node: Node) => {

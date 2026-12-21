@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CaseImageLink } from "./CaseImageLink";
 import type { Locale } from "../i18n";
 
 const base = "/projects/hijama-2026";
@@ -61,9 +62,9 @@ export function HijamaHomepageProcess({ locale }: { locale: Locale }) {
       <div className="tc-hijama-process-sketches">
         {sketches.map(({ src, width, height, title, description }) => (
           <figure key={src}>
-            <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer" aria-label={`${openLabel}: ${title[locale]}`}>
+            <CaseImageLink src={src} label={`${openLabel}: ${title[locale]}`}>
               <Image src={src} width={width} height={height} alt="" sizes="(max-width: 720px) 25vw, 320px" />
-            </a>
+            </CaseImageLink>
             <figcaption>
               <h3>{title[locale]}</h3>
               <p>{description[locale]}</p>
@@ -76,9 +77,9 @@ export function HijamaHomepageProcess({ locale }: { locale: Locale }) {
       <div className="tc-hijama-process-comparison">
         {comparison.map(({ src, width, height, title, description }) => (
           <figure key={src}>
-            <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer" aria-label={`${openLabel}: ${title[locale]}`}>
+            <CaseImageLink src={src} label={`${openLabel}: ${title[locale]}`}>
               <Image src={src} width={width} height={height} alt="" sizes="(max-width: 720px) 44vw, 42vw" />
-            </a>
+            </CaseImageLink>
             <figcaption>
               <h3>{title[locale]}</h3>
               <p>{description[locale]}</p>

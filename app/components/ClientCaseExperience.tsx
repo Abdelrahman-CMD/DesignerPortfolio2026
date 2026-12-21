@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CaseImageLink } from "./CaseImageLink";
 import { caseCount, casePosition, nextVisibleCase } from "../data/caseVisibility";
 import { CSSProperties, useLayoutEffect, useRef } from "react";
 import ArrowLeft from "lucide-react/icons/arrow-left";
@@ -23,10 +24,9 @@ type ChapterImage = { src: string; width: number; height: number; label: LocalCo
 function ClientChapterImage({ src, label, width, height, locale }: ChapterImage & { locale: Locale }) {
   return (
     <figure>
-      <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer"
-        aria-label={`${locale === "en" ? "Open full image" : "Bekijk volledig beeld"}: ${label[locale]}`}>
+      <CaseImageLink src={src} label={`${locale === "en" ? "Open full image" : "Bekijk volledig beeld"}: ${label[locale]}`}>
         <Image src={src} width={width} height={height} alt="" sizes="(max-width: 760px) 90vw, 54vw" />
-      </a>
+      </CaseImageLink>
       <figcaption>{label[locale]}</figcaption>
     </figure>
   );

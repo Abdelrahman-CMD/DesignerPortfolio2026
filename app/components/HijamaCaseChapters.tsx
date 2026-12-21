@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CaseImageLink } from "./CaseImageLink";
 import type { ReactNode } from "react";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import type { Locale } from "../i18n";
@@ -70,10 +71,9 @@ export function HijamaCaseChapters({ locale, decisions, liveUrl }: {
             </a>}
           </div>
           <figure>
-            <a className="tc-hijama-process-image" href="/projects/hijama-2026/faq-questions.jpg" target="_blank" rel="noreferrer"
-              aria-label={en ? "Open the full FAQ screenshot" : "Bekijk de volledige FAQ-screenshot"}>
+            <CaseImageLink src="/projects/hijama-2026/faq-questions.jpg" label={en ? "Open the full FAQ screenshot" : "Bekijk de volledige FAQ-screenshot"}>
               <Image src="/projects/hijama-2026/faq-questions.jpg" alt="" width={1440} height={1340} sizes="(max-width: 720px) 90vw, 46vw" />
-            </a>
+            </CaseImageLink>
             <figcaption className="tc-story-hand-note">{en ? "A page of its own for recurring questions" : "Een eigen pagina voor terugkerende vragen"}</figcaption>
           </figure>
         </div>
