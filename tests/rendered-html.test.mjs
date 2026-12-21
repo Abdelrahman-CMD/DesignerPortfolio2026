@@ -132,14 +132,13 @@ test("server-renders case specific social metadata", async () => {
 });
 
 test("uses bounded raster assets on the homepage and case pages", async () => {
-  const [homeSource, editorialSource, tareeqiSource, guidanceSource, aynSource, baynSource, klantcaseSource, mirqaSource, caseData, css, caseResponse, tareeqiResponse, aynResponse, baynResponse, hijamaResponse, mirqaResponse, oppasResponse] = await Promise.all([
+  const [homeSource, editorialSource, tareeqiSource, guidanceSource, aynSource, baynSource, mirqaSource, caseData, css, caseResponse, tareeqiResponse, aynResponse, baynResponse, hijamaResponse, mirqaResponse, oppasResponse] = await Promise.all([
     readFile(new URL("../app/components/HomeExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/EditorialCaseExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/CaseExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/GuidanceTravelExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/AynAlHikmahExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/BaynSignalExperience.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/components/ClientCaseExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/MirqaExperience.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/data/caseContent.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
@@ -155,9 +154,9 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   assert.equal(caseResponse.status, 200);
   const caseHtml = await caseResponse.text();
   assert.match(caseHtml, /AtotZ/);
-  assert.match(caseHtml, /class="tc-snapshot"/);
+  assert.match(caseHtml, /class="tc-story-chapters"/);
   assert.match(caseHtml, /id="case-decisions"/);
-  assert.equal((caseHtml.match(/class="tc-card-shell /g) ?? []).length, 4);
+  assert.equal((caseHtml.match(/class="tc-story-chapter-heading"/g) ?? []).length, 5);
   /* Wat er van de inhoudsopgave over is: een pil linksonder en het scherm dat
      hij opent. De rail naast de case lag op de content; de regel in de
      navigatiebalk viel over de broodkruimel boven de titel. Beide weg. */
@@ -172,7 +171,7 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
 
   /* De vijf ankers blijven in de html staan. Zonder javascript is die lijst
      het enige dat werkt, en de rail die hier eerst stond leverde ze ook. */
-  for (const sectionId of ["case-overview", "case-context", "case-process", "case-evidence", "case-outcome"]) {
+  for (const sectionId of ["case-context", "case-decisions", "case-process", "case-evidence", "case-outcome"]) {
     assert.match(caseHtml, new RegExp(`href="#${sectionId}"`));
     assert.match(caseHtml, new RegExp(`id="${sectionId}"`));
   }
@@ -238,7 +237,7 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
 
   assert.equal(tareeqiResponse.status, 200);
   const tareeqiHtml = await tareeqiResponse.text();
-  assert.match(tareeqiHtml, /class="tc-snapshot"/);
+  assert.match(tareeqiHtml, /class="tc-story-chapters"/);
   assert.match(tareeqiHtml, /class="tc-evidence tc-evidence-tareeqi"/);
   assert.match(tareeqiHtml, /Drie proto-persona’s gaven richting aan het ontwerp/);
   assert.match(tareeqiHtml, /Ongetoetst concept/);
@@ -264,17 +263,17 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   const mirqaHtml = await mirqaResponse.text();
   assert.match(mirqaHtml, /MIRQA/);
   assert.match(mirqaHtml, /projects%2Fmirqa%2Fmirqa-case-hero\.webp/);
-  assert.equal((mirqaHtml.match(/tc-mirqa-screen-composition tc-mirqa-screen-composition-/g) ?? []).length, 3);
+  assert.equal((mirqaHtml.match(/class="tc-story-chapter-heading"/g) ?? []).length, 5);
   assert.match(mirqaHtml, /projects%2Fmirqa%2Fscreens%2Fhome\.webp/);
   assert.match(mirqaHtml, /projects%2Fmirqa%2Fscreens%2Fmosque-list\.webp/);
   assert.match(mirqaHtml, /id="case-decisions"/);
-  assert.match(mirqaSource, /mosque-map\.jpg/);
+  assert.match(mirqaSource, /"mosque-map"/);
   assert.match(mirqaSource, /Product &amp; UX\/UI designer/);
 
   assert.equal(oppasResponse.status, 200);
   const oppasHtml = await oppasResponse.text();
   assert.match(oppasHtml, /Oppas by Chaima/);
-  assert.match(oppasHtml, /oppas-site-desktop\.png/);
+  assert.match(oppasHtml, /faq-whatsapp\.jpg/);
 
   assert.match(homeSource, /className="story-photo-mosaic"/);
   assert.match(homeSource, /className="story-route"/);
@@ -313,11 +312,8 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   assert.match(aynSource, /styleGuide: true/);
   assert.match(baynSource, /bayn-2026\/landing-mobile\.webp/);
   assert.match(baynSource, /styleGuide: true/);
-  /* De Hijama-case liep ooit via een eigen component; die is weg en de case
-     rendert nu via ClientCaseExperience, samen met AtotZ en Oppas. Het
-     begrensde beeld wordt daar bewaakt. De styleGuide-kaart hoorde bij de
-     conceptvorm en bestaat in de klantcase niet. */
-  assert.match(klantcaseSource, /hijama-2026\/home-mobile\.webp/);
+  assert.match(hijamaHtml, /hijama-2026%2Fprocess%2Fhome-wireframe\.jpg/);
+  assert.match(hijamaHtml, /hijama-2026%2Fhome-tablet\.webp/);
   assert.match(tareeqiSource, /<CaseStyleGuide data={localizedStyleGuide}/);
   /* In augustus is backdrop-filter overal weggehaald omdat het op grote,
      meescrollende vlakken te duur was: een sticky balk van 1440 bij 64 is
@@ -386,42 +382,47 @@ test("renders the three live client cases as measured scroll stories", async () 
     englishOppasResponse.text(),
   ]);
 
-  for (const html of [hijamaHtml, atotzHtml, oppasHtml]) {
+  const englishHijamaHtml = await (await render("/en/cases/hijaman-cups")).text();
+  const clientPages = [
+    [hijamaHtml, "In deze case"], [atotzHtml, "In deze case"], [oppasHtml, "In deze case"],
+    [englishHijamaHtml, "In this case study"], [englishAtotzHtml, "In this case study"], [englishOppasHtml, "In this case study"],
+  ];
+  for (const [html, contentsTitle] of clientPages) {
     assert.match(html, /class="tc-page tc-page-client/);
-    assert.match(html, /class="tc-snapshot"/);
-    assert.match(html, /id="case-decisions"/);
-    assert.equal((html.match(/class="tc-card-shell /g) ?? []).length, 4);
-  }
-
-  for (const html of [hijamaHtml, oppasHtml]) {
-    assert.match(html, /class="cc-metric-board"/);
+    assert.equal((html.match(/class="tc-story-post-it"/g) ?? []).length, 3);
+    assert.match(html, /class="tc-story-contents"/);
+    assert.match(html, new RegExp(contentsTitle));
+    assert.deepEqual(
+      [...html.matchAll(/<section (?:class="[^"]+" )?id="(case-(?:context|decisions|process|evidence|outcome))"/g)].map((match) => match[1]),
+      ["case-context", "case-decisions", "case-process", "case-evidence", "case-outcome"],
+    );
+    assert.equal((html.match(/class="tc-story-chapter-heading"/g) ?? []).length, 5);
+    assert.doesNotMatch(html, /class="tc-card-shell |class="cc-metric-board"/);
   }
 
   assert.doesNotMatch(atotzHtml, /class="cc-metric-board"/);
   assert.match(atotzHtml, /contact-keuzeformulier\.jpg/);
-  assert.match(atotzHtml, /bewijs-2-sectorroutes\.jpg/);
+  assert.match(atotzHtml, /sector-cards-detail\.jpg/);
 
   /* De Search Console-cijfers zijn in oktober 2026 opnieuw afgelezen: 16 maanden
      leverden inmiddels 13K vertoningen en 252 klikken op, waar de case eerst
      9,3K en 182 noemde. De meetperiode staat er nu bij. */
   assert.match(hijamaHtml, /13K/);
   assert.match(hijamaHtml, /252/);
-  assert.match(hijamaHtml, /gemeten tot oktober 2026/);
+  assert.match(hijamaHtml, /15 juni 2025 tot 14 oktober 2026/);
   assert.doesNotMatch(hijamaHtml, /9[,.]3K/);
   assert.match(hijamaHtml, /2m56/);
-  /* De twee ketens die uit die cijfers volgen staan in kaart 04, in de
-     zichtbare stroom en niet achter de verdieping. */
-  assert.match(hijamaHtml, /positie 8,4/);
-  assert.match(oppasHtml, /43% van het zoekverkeer/);
+  assert.match(hijamaHtml, /<dd>8,4<\/dd>/);
+  assert.match(oppasHtml, /<dd>43%<\/dd>/);
   assert.match(atotzHtml, /2[,.]24K/);
   assert.match(atotzHtml, /18[,.]6/);
   assert.match(atotzHtml, /De aanvragen komen binnen/);
   assert.match(englishAtotzHtml, /The enquiries are coming in/);
-  assert.match(englishAtotzHtml, /average position 18\.6/);
+  assert.match(englishAtotzHtml, /average search position/);
   assert.match(oppasHtml, /€2K\+/);
   assert.match(oppasHtml, /Door eigenaar gerapporteerd/);
   assert.match(englishOppasHtml, /Owner-reported/);
-  assert.match(englishOppasHtml, /More than €2,000 in bookings/);
+  assert.match(englishOppasHtml, /Chaima reported the booking value/);
 });
 
 test("server-renders the atmospheric playground route", async () => {
@@ -680,13 +681,16 @@ test("CV preserves privacy, chronological roles and the revised Dutch PDF downlo
 test("MIRQA swaps all English screenshots without changing its layout or Dutch imagery", async () => {
   const nl = await (await render('/nl/cases/mirqa')).text();
   const en = await (await render('/en/cases/mirqa')).text();
-  const screens = ['hero', 'onboarding-welcome', 'onboarding-name', 'onboarding-prayer', 'onboarding-location', 'onboarding-mosque', 'mosque-map', 'mosque-list', 'home', 'plan', 'reflection', 'guide'];
+  const screens = ['hero', 'onboarding-mosque', 'mosque-map', 'mosque-list', 'home', 'plan', 'reflection', 'guide'];
   for (const screen of screens) {
     assert.ok(en.replace(/%2F/gi, "/").includes(`/projects/mirqa/en/${screen}.webp`), screen);
     assert.ok((await readFile(new URL(`../public/projects/mirqa/en/${screen}.webp`, import.meta.url))).length > 0);
   }
-  const proofSources = (html) => [...html.matchAll(/class="tc-proof-media">([\s\S]*?)<\/div>/g)]
-    .map((match) => match[1].replace(/%2F/gi, "/").match(/projects\/mirqa\/(?:en\/details\/)?([a-z-]+)\.(?:jpg|webp)/)?.[1]);
+  const proofSources = (html) => {
+    const onboarding = html.split('class="tc-mirqa-onboarding-grid"')[1].split('</section>')[0];
+    return [...onboarding.matchAll(/href="\/projects\/mirqa\/(?:en\/details\/)?([a-z-]+)\.(?:jpg|webp)"/g)]
+      .map((match) => match[1]);
+  };
   assert.deepEqual(proofSources(en), ['onboarding-welcome', 'onboarding-name', 'onboarding-prayer', 'onboarding-location']);
   assert.deepEqual(proofSources(en), proofSources(nl));
   for (const name of proofSources(en)) {

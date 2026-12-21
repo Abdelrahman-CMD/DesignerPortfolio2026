@@ -2,19 +2,31 @@
 
 import Image from "next/image";
 import { caseCount, casePosition, nextVisibleCase } from "../data/caseVisibility";
-import { CSSProperties, useLayoutEffect, useRef } from "react";
-import AlarmClock from "lucide-react/icons/alarm-clock";
+import { useLayoutEffect, useRef } from "react";
 import ArrowLeft from "lucide-react/icons/arrow-left";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
-import BellOff from "lucide-react/icons/bell-off";
-import CheckCircle2 from "lucide-react/icons/check-circle-2";
 import { LanguageSwitcher, Locale, localeHref } from "../i18n";
 import { CaseDecisions } from "./CaseDecisions";
 import { projectVisualSystem } from "../data/visualSystems";
+import { ChapterContents, ChapterHeading, ChapterNotes, type CaseChapter } from "./CaseChapters";
 import { CaseSectionIndex } from "./CaseSectionIndex";
 import { initCaseMotion } from "./caseScrollStory";
 
 import { CaseNavMotion } from "./CaseNavMotion";
+const mirqaChapters = [
+  { id: "case-context", nl: "De vraag", en: "The question", title: { nl: "Van gebedstijd naar vertrektijd", en: "From prayer time to departure time" } },
+  { id: "case-decisions", nl: "Ontwerpkeuzes", en: "Design decisions", title: { nl: "Eén tijd om op te handelen", en: "One time to act on" } },
+  { id: "case-process", nl: "Onboarding", en: "Onboarding", title: { nl: "Begin met het gebed dat je wilt halen", en: "Start with the prayer you want to make" } },
+  { id: "case-evidence", nl: "Dagelijks gebruik", en: "Daily use", title: { nl: "Van moskeekeuze naar begeleiding", en: "From choosing a mosque to guidance" } },
+  { id: "case-outcome", nl: "Wat ik wil toetsen", en: "What I want to test", title: { nl: "Werkt het vertrekadvies in de praktijk?", en: "Does the departure advice work in practice?" } },
+] as const satisfies readonly CaseChapter[];
+
+const mirqaNotes = [
+  { title: { nl: "Waar het begon", en: "Where it started" }, body: { nl: "Ik rekende steeds opnieuw uit hoe laat ik naar de moskee moest vertrekken. Door werk of veranderende plannen raakte ik dat moment uit het oog.", en: "I kept recalculating when to leave for the mosque. Work or a change of plans could make me lose track of that moment." } },
+  { title: { nl: "De ontwerpvraag", en: "The design question" }, body: { nl: "Kan één vertrektijd helpen om je dag rond een gekozen gebed in te delen?", en: "Can one departure time help you arrange your day around a chosen prayer?" } },
+  { title: { nl: "Mijn bijdrage", en: "My contribution" }, body: { nl: "Ik bepaalde de productrichting en ontwierp het interfacesysteem, de onboarding, de moskeezoeker en de vertrekplanning.", en: "I set the product direction and designed the interface system, onboarding, mosque finder and departure planner." } },
+];
+
 const content = {
   nl: {
     kicker: "Concept in ontwikkeling",
@@ -226,25 +238,7 @@ const images = [
   "/projects/mirqa/mosque-list.jpg",
 ] as const;
 
-const cardScreenGroups = [
-  [
-    "/projects/mirqa/screens/onboarding-welcome.webp",
-    "/projects/mirqa/screens/onboarding-name.webp",
-    "/projects/mirqa/screens/onboarding-prayer.webp",
-    "/projects/mirqa/screens/onboarding-location.webp",
-  ],
-  [
-    "/projects/mirqa/screens/onboarding-mosque.webp",
-    "/projects/mirqa/screens/mosque-map.webp",
-    "/projects/mirqa/screens/mosque-list.webp",
-  ],
-  [
-    "/projects/mirqa/screens/home.webp",
-    "/projects/mirqa/screens/plan.webp",
-    "/projects/mirqa/screens/reflection.webp",
-    "/projects/mirqa/screens/guide.webp",
-  ],
-] as const;
+const mosqueScreens = ["onboarding-mosque", "mosque-map", "mosque-list"] as const;
 
 export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
   const nextCase = nextVisibleCase("mirqa");
@@ -288,7 +282,7 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         </a>
         <a href={localeHref("/#werk", locale)} aria-label={locale === "en" ? "All case studies" : "Alle cases"}><ArrowLeft aria-hidden="true" /> <span className="tc-nav-terug-tekst">{locale === "en" ? "All case studies" : "Alle cases"}</span></a>
         <div className="tc-nav-actions"><span>{casePosition("mirqa")} / {caseCount}</span><LanguageSwitcher locale={locale} path="/cases/mirqa" /></div>
-        <CaseSectionIndex locale={locale} />
+        <CaseSectionIndex locale={locale} sections={mirqaChapters} />
       </nav>
 
       <header className="tc-hero" id="case-overview">
@@ -313,19 +307,14 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         </figure>
       </header>
 
-      <section className="tc-snapshot" id="case-context" aria-labelledby="mirqa-snapshot-title">
-        <header>
-          <p>{copy.snapshotKicker}</p>
-          <h2 id="mirqa-snapshot-title">{copy.snapshotTitle}</h2>
-        </header>
-        <div className="tc-snapshot-grid">
-          <div><span>{locale === "en" ? "Problem" : "Probleem"}</span><p>{copy.cards[0].note}</p></div>
-          <div><span>{locale === "en" ? "Solution" : "Oplossing"}</span><p>{copy.cards[2].note}</p></div>
-          <div><span>{locale === "en" ? "Status / next step" : "Status / volgende stap"}</span><p>{copy.cards[5].note}</p></div>
-        </div>
+      <div className="tc-story-chapters">
+      <ChapterContents chapters={mirqaChapters} locale={locale} />
+      <section className="tc-story-chapter" id="case-context" aria-labelledby="case-context-heading">
+        <ChapterHeading chapter={mirqaChapters[0]} number={1} locale={locale} />
+        <ChapterNotes notes={mirqaNotes} locale={locale} />
       </section>
 
-      <CaseDecisions locale={locale} system={projectVisualSystem("mirqa", locale)} visual={{
+      <CaseDecisions locale={locale} heading={<ChapterHeading chapter={mirqaChapters[1]} number={2} locale={locale} titleId="case-decisions-title" />} system={projectVisualSystem("mirqa", locale)} visual={{
         title: locale === "en" ? "One time to act on, then the details" : "Eerst de vertrektijd, dan de berekening",
         body: locale === "en"
           ? "I gave the departure time the largest type on Home, against a dark card. On the light panel below, clay marks the reminder button. Plan uses the same accent for the departure time, with smaller, regularly spaced figures for the minutes and prayer times that explain it."
@@ -338,66 +327,74 @@ export function MirqaExperience({ locale = "nl" }: { locale?: Locale }) {
         {
           title: locale === "en" ? "Put departure time on the home screen" : "De vertrektijd op het homescherm",
           body: locale === "en"
-            ? "I wanted to plan my day around leaving for the mosque. I kept recalculating when to leave, and work or a change of plans could make me lose track of time. That is why I put one departure time on the home screen and made it possible to set a reminder for that moment."
-            : "Ik wilde mijn dag kunnen indelen rond het vertrek naar de moskee. Ik rekende steeds opnieuw uit hoe laat ik weg moest, en door werk of veranderende plannen raakte ik dat moment uit het oog. Daarom zette ik één vertrektijd op het homescherm, met een herinnering die je voor dat moment kunt instellen.",
+            ? "I combined prayer time, travel, preparation and a buffer into a single departure time. The reminder uses that time, and Plan lets people adjust the assumptions behind it."
+            : "Ik bracht gebedstijd, reistijd, voorbereiding en rustmarge samen in één vertrektijd. De herinnering volgt dat moment. In Plan zijn de onderdelen van de berekening aan te passen.",
         },
         ...copy.cards.slice(3, 4).map(({ title, body }) => ({ title, body })),
       ]} />
 
-      <section className="tc-deck" id="case-process" aria-label={copy.storyLabel}>
-        {[copy.cards[0], copy.cards[1], copy.cards[2]].map((card, index) => (
-          <article className={`tc-card-shell tc-tone-${card.tone}`} id={`chapter-${index + 1}`} key={card.eyebrow} style={{ "--tc-index": index + 1 } as CSSProperties}>
-            <div className="tc-card">
-              <span className="tc-card-dim" aria-hidden="true" />
-              <div className="tc-card-copy">
-                <div className="tc-card-index"><span>0{index + 1}</span><span>03</span></div>
-                <p className="tc-mask tc-card-eyebrow"><span>{card.eyebrow}</span></p>
-                <h2 className="tc-mask"><span>{card.title}</span></h2>
-                <p className="tc-mask tc-card-body"><span>{card.body}</span></p>
-                <p className="tc-mask tc-card-note"><span>{card.note}</span></p>
-                {index === 0 && (
-                  <>
-                    <div className="tc-feature-row"><span><CheckCircle2 aria-hidden="true" /> {copy.featureLabels[0]}</span><span><BellOff aria-hidden="true" /> {copy.featureLabels[1]}</span><span><AlarmClock aria-hidden="true" /> {copy.featureLabels[2]}</span></div>
-                    <a className="tc-mirqa-evidence-link" href="#case-evidence">{locale === "en" ? "View onboarding details" : "Bekijk de onboarding in detail"} <ArrowUpRight aria-hidden="true" size={16} /></a>
-                  </>
-                )}
-              </div>
-              <figure
-                className={`tc-card-media tc-mirqa-screen-composition tc-mirqa-screen-composition-${index + 1}`}
-                role="img"
-                aria-label={card.imageAlt}
-              >
-                {cardScreenGroups[index].map((src, screenIndex) => (
-                  <span className={`tc-mirqa-screen tc-mirqa-screen-${screenIndex + 1}`} key={src} aria-hidden="true">
-                    <Image src={screenSource(src)} alt="" fill sizes="(max-width: 760px) 34vw, 22vw" />
-                  </span>
-                ))}
-              </figure>
-            </div>
-          </article>
-        ))}
-      </section>
-
-      <section className="tc-proof" id="case-evidence" aria-labelledby="mirqa-proof-title">
-        <header className="tc-proof-heading">
-          <p>{copy.proofKicker}</p>
-          <h2 id="mirqa-proof-title">{copy.proofTitle[0]}<br />{copy.proofTitle[1]}<br /><em>{copy.proofTitle[2]}</em></h2>
-          <p>{copy.proofBody}</p>
-        </header>
-        <div className="tc-proof-grid">
+      <section className="tc-story-chapter" id="case-process" aria-labelledby="case-process-heading">
+        <ChapterHeading chapter={mirqaChapters[2]} number={3} locale={locale} />
+        <p className="tc-story-chapter-lead">{copy.cards[0].body}</p>
+        <p className="tc-story-hand-note">{locale === "en" ? "One decision on each screen" : "Eén beslissing per scherm"}</p>
+        <div className="tc-mirqa-onboarding-grid">
           {proofImages.map((src, index) => (
-            <figure className="tc-proof-frame" key={src}>
-              <div className="tc-proof-media"><Image src={src} alt={`${copy.proofLabels[index]}. MIRQA`} fill sizes="(max-width: 760px) 82vw, 44vw" /></div>
+            <figure key={src}>
+              <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer" aria-label={copy.proofLabels[index]}>
+                <Image src={src} alt="" width={1226} height={976} sizes="(max-width: 760px) 90vw, 42vw" />
+              </a>
               <figcaption>{copy.proofLabels[index]}</figcaption>
             </figure>
           ))}
         </div>
       </section>
 
-      <section className="tc-contribution" id="case-outcome">
-        <p>{copy.contributionKicker}</p>
-        <div><h2>{copy.contributionTitle}</h2><p>{copy.contributionBody}</p></div>
+      <section className="tc-story-chapter" id="case-evidence" aria-labelledby="case-evidence-heading">
+        <ChapterHeading chapter={mirqaChapters[3]} number={4} locale={locale} />
+        <p className="tc-story-chapter-lead">{copy.cards[3].body}</p>
+        <div className="tc-mirqa-mosque-grid">
+          {mosqueScreens.map((name, index) => {
+            const src = screenSource(`/projects/mirqa/screens/${name}.webp`);
+            const label = (locale === "en" ? ["Usual mosque", "Map", "List"] : ["Vaste moskee", "Kaart", "Lijst"])[index];
+            return (
+              <figure key={name}>
+                <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer" aria-label={label}>
+                  <Image src={src} alt="" width={640} height={1392} sizes="(max-width: 760px) 27vw, 230px" />
+                </a>
+                <figcaption>{label}</figcaption>
+              </figure>
+            );
+          })}
+        </div>
+        <div className="tc-story-delivery tc-mirqa-follow-up">
+          <div>
+            <h3>{locale === "en" ? "After the visit" : "Na het bezoek"}</h3>
+            <p>{locale === "en"
+              ? "Reflection helps people notice patterns. The guide keeps practical information for mosque visits in one place."
+              : "Terugblik helpt patronen te herkennen. De gids brengt praktische informatie voor het moskeebezoek samen."}</p>
+          </div>
+          <div className="tc-mirqa-mosque-grid tc-mirqa-follow-up-grid">
+            {["reflection", "guide"].map((name, index) => {
+              const src = screenSource(`/projects/mirqa/screens/${name}.webp`);
+              const label = (locale === "en" ? ["Reflection", "Guide"] : ["Terugblik", "Gids"])[index];
+              return (
+                <figure key={name}>
+                  <a className="tc-hijama-process-image" href={src} target="_blank" rel="noreferrer" aria-label={label}>
+                    <Image src={src} alt="" width={640} height={1392} sizes="(max-width: 760px) 40vw, 220px" />
+                  </a>
+                  <figcaption>{label}</figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        </div>
       </section>
+
+      <section className="tc-story-chapter" id="case-outcome" aria-labelledby="case-outcome-heading">
+        <ChapterHeading chapter={mirqaChapters[4]} number={5} locale={locale} />
+        <p className="tc-story-chapter-lead">{copy.cards[5].body}</p>
+      </section>
+      </div>
 
       <footer className="tc-footer">
         <p>{copy.footerKicker}</p>

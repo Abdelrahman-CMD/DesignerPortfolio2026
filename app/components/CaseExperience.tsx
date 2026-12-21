@@ -7,11 +7,25 @@ import ArrowLeft from "lucide-react/icons/arrow-left";
 import ArrowUpRight from "lucide-react/icons/arrow-up-right";
 import { LanguageSwitcher, Locale, localeHref, translateText } from "../i18n";
 import { CaseResearchEvidence } from "./CaseResearchEvidence";
+import { ChapterContents, ChapterHeading, ChapterNotes, type CaseChapter } from "./CaseChapters";
 import { CaseSectionIndex } from "./CaseSectionIndex";
 import { CaseStyleGuide, type CaseStyleGuideData } from "./CaseStyleGuide";
 import { initCaseMotion } from "./caseScrollStory";
 import { TareeqiDemo } from "./TareeqiDemo";
 import { CaseNavMotion } from "./CaseNavMotion";
+
+const tareeqiChapters = [
+  { id: "case-context", nl: "De vraag", en: "The question", title: { nl: "Wat pelgrims over een plek willen weten", en: "What pilgrims need to know about a place" } },
+  { id: "case-process", nl: "Ontwerpkeuzes", en: "Design decisions", title: { nl: "Hoe reizigers een plek kiezen", en: "How travellers choose a place" } },
+  { id: "case-evidence", nl: "Verkenningen", en: "Explorations", title: { nl: "Van eerste schets naar interface", en: "From rough sketch to interface" } },
+  { id: "case-outcome", nl: "Klikdemo", en: "Interactive demo", title: { nl: "Vind een rustige plek in Medina", en: "Find a quiet spot in Medina" } },
+] as const satisfies readonly CaseChapter[];
+
+const tareeqiNotes = [
+  { title: { nl: "Waar het begon", en: "Where it started" }, body: { nl: "Tips over rustige plekken, boekwinkels en voorzieningen voor gezinnen zitten verspreid over berichten en gesprekken.", en: "Tips about quiet spots, bookshops and family facilities are scattered across posts and conversations." } },
+  { title: { nl: "De ontwerpvraag", en: "The design question" }, body: { nl: "Kan een pelgrim op basis van tijd, gezelschap en behoefte bepalen welke plek op dat moment past?", en: "Can a pilgrim use their time, company and needs to decide which place suits the moment?" } },
+  { title: { nl: "Mijn bijdrage", en: "My contribution" }, body: { nl: "Ik schetste de route van stadskeuze tot plek, ontwierp de kaart en werkte één zoekroute uit als klikdemo.", en: "I sketched the journey from choosing a city to finding a place, designed the map and built one journey as an interactive demo." } },
+];
 
 const tareeqiStyleGuide: CaseStyleGuideData = {
   project: "Tareeqi",
@@ -109,7 +123,7 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
         </a>
         <a href={localeHref("/#werk", locale)} aria-label={tx("Alle cases")}><ArrowLeft aria-hidden="true" /> <span className="tc-nav-terug-tekst">{tx("Alle cases")}</span></a>
         <div className="tc-nav-actions"><span>{casePosition("tareeqi")} / {caseCount}</span><LanguageSwitcher locale={locale} path="/cases/tareeqi" /></div>
-        <CaseSectionIndex locale={locale} />
+        <CaseSectionIndex locale={locale} sections={tareeqiChapters} />
       </nav>
 
       <header className="tc-hero" id="case-overview">
@@ -141,22 +155,15 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
         </figure>
       </header>
 
-      <section className="tc-snapshot" id="case-context" aria-labelledby="tc-snapshot-title">
-        <header>
-          <p>Context</p>
-          <h2 id="tc-snapshot-title">{locale === "en" ? "What pilgrims need to know about a place" : "Wat pelgrims over een plek willen weten"}</h2>
-        </header>
-        <div className="tc-snapshot-grid">
-          <article><span>{tx("Probleem")}</span><p>{locale === "en" ? "Useful details about quiet places, bookshops and family facilities are scattered across tips and posts." : "Informatie over rustige plekken, boekwinkels en voorzieningen voor gezinnen zit verspreid over tips en berichten."}</p></article>
-          <article><span>{locale === "en" ? "Design question" : "Ontwerpvraag"}</span><p>{locale === "en" ? "Can a traveller use the time, company and needs of the moment to narrow down where to go?" : "Kan een reiziger op basis van tijd, gezelschap en behoeften bepalen welke plek nu past?"}</p></article>
-        </div>
+      <div className="tc-story-chapters">
+      <ChapterContents chapters={tareeqiChapters} locale={locale} />
+      <section className="tc-story-chapter" id="case-context" aria-labelledby="case-context-heading">
+        <ChapterHeading chapter={tareeqiChapters[0]} number={1} locale={locale} />
+        <ChapterNotes notes={tareeqiNotes} locale={locale} />
       </section>
 
-      <section className="tc-tareeqi-flow" id="case-process" aria-labelledby="tareeqi-flow-title">
-        <header className="tc-tareeqi-chapter">
-          <p>{locale === "en" ? "Design decisions" : "Ontwerpbeslissingen"}</p>
-          <h2 id="tareeqi-flow-title">{locale === "en" ? "How travellers choose a place" : "Hoe reizigers een plek kiezen"}</h2>
-        </header>
+      <section className="tc-tareeqi-flow tc-story-chapter" id="case-process" aria-labelledby="tareeqi-flow-title">
+        <ChapterHeading chapter={tareeqiChapters[1]} number={2} locale={locale} titleId="tareeqi-flow-title" />
         {decisions.map(({ key, title, reason }) => (
           <article className={`tc-tareeqi-step tc-tareeqi-step-${key}`} key={key}>
             <header>
@@ -199,14 +206,9 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
         <CaseStyleGuide data={localizedStyleGuide} locale={locale} />
       </section>
 
-      <CaseResearchEvidence variant="tareeqi" locale={locale} />
-
-      <section className="tc-tareeqi-flow tc-tareeqi-iterations" id="case-evidence" aria-labelledby="tareeqi-iterations-title">
-        <header className="tc-tareeqi-chapter">
-          <p>{locale === "en" ? "Design process" : "Ontwerpproces"}</p>
-          <h2 id="tareeqi-iterations-title">{locale === "en" ? "From rough sketch to interface" : "Van eerste schets naar interface"}</h2>
-        </header>
-
+      <section className="tc-tareeqi-flow tc-tareeqi-iterations tc-story-chapter" id="case-evidence" aria-labelledby="tareeqi-iterations-title">
+        <ChapterHeading chapter={tareeqiChapters[2]} number={3} locale={locale} titleId="tareeqi-iterations-title" />
+        <p className="tc-story-hand-note">{locale === "en" ? "The city and the map were on the same sheet from the start" : "Stad en kaart stonden vanaf het begin op hetzelfde blad"}</p>
         <figure>
           <figcaption>
             <h3>{locale === "en" ? "Original sketch" : "Originele schets"}</h3>
@@ -227,10 +229,15 @@ export function CaseExperience({ locale = "nl" }: { locale?: Locale }) {
             <figcaption><h4>{locale === "en" ? "Illustrated tiles" : "Geïllustreerde tegels"}</h4><p>{locale === "en" ? "Numbers and line illustrations sit above the headings. An extra block below the grid lists supporting features." : "Nummers en lijnillustraties staan boven de koppen. Onder het raster staat een extra blok met ondersteunende functies."}</p></figcaption>
           </figure>
         </div>
+        <CaseResearchEvidence variant="tareeqi" locale={locale} />
         <p>{locale === "en" ? "The features described in these tiles, including offline access, are concept proposals." : "De functies in deze tegels, waaronder offline toegang, zijn conceptvoorstellen."}</p>
       </section>
 
-      <TareeqiDemo locale={locale} mapImage={mapImage} />
+      <section className="tc-story-chapter tc-tareeqi-flow" id="case-outcome" aria-labelledby="case-outcome-heading">
+        <ChapterHeading chapter={tareeqiChapters[3]} number={4} locale={locale} />
+        <TareeqiDemo locale={locale} mapImage={mapImage} />
+      </section>
+      </div>
 
       <footer className="tc-footer">
         <p>{tx("Volgende case / Concept Solution")}</p>

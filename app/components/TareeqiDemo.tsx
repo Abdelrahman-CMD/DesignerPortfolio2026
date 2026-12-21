@@ -6,7 +6,6 @@ import type { Locale } from "../i18n";
 
 const copy = {
   nl: {
-    title: "Vind een rustige plek in Medina",
     intro: "Stel dat je na het gebed nog een uur vrij hebt. Probeer in deze klikdemo een plek te vinden waar je even kunt zitten.",
     start: "Start de demo",
     steps: [
@@ -24,7 +23,6 @@ const copy = {
     subject: "Feedback op de Tareeqi-demo",
   },
   en: {
-    title: "Find a quiet spot in Medina",
     intro: "Imagine you have an hour free after prayer. Try using this clickable demo to find somewhere to sit for a while.",
     start: "Start the demo",
     steps: [
@@ -53,8 +51,7 @@ export function TareeqiDemo({ locale, mapImage }: { locale: Locale; mapImage: st
   const mailto = `mailto:dhr_abdelrahman@outlook.com?subject=${encodeURIComponent(text.subject)}&body=${encodeURIComponent(feedback.trim())}`;
 
   return (
-    <section className="tc-tareeqi-flow tc-tareeqi-demo" id="case-outcome" aria-labelledby="tareeqi-demo-title">
-      <h2 id="tareeqi-demo-title">{text.title}</h2>
+    <div className="tc-tareeqi-demo">
       <p>{text.intro}</p>
       {step < 0 ? (
         <button type="button" className="tc-tareeqi-action" onClick={() => setStep(0)}>{text.start}</button>
@@ -84,6 +81,6 @@ export function TareeqiDemo({ locale, mapImage }: { locale: Locale; mapImage: st
           <p>{text.sendHint}</p>
         </div>
       )}
-    </section>
+    </div>
   );
 }

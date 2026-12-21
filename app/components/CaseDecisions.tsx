@@ -1,16 +1,18 @@
+import type { ReactNode } from "react";
 import { CaseStyleGuide, type CaseStyleGuideData } from "./CaseStyleGuide";
 import { CaseDecisionVisual, type DecisionVisual } from "./CaseDecisionVisual";
 import type { Locale } from "../i18n";
 
-export function CaseDecisions({ locale, items, visual, system }: {
+export function CaseDecisions({ locale, items, visual, system, heading }: {
   locale: Locale;
   visual: DecisionVisual;
   system: CaseStyleGuideData;
+  heading?: ReactNode;
   items: readonly { title: string; body: string }[];
 }) {
   return (
     <section className="tc-decisions" id="case-decisions" aria-labelledby="case-decisions-title">
-      <h2 id="case-decisions-title">{locale === "en" ? "Design decisions" : "Ontwerpbeslissingen"}</h2>
+      {heading ?? <h2 id="case-decisions-title">{locale === "en" ? "Design decisions" : "Ontwerpbeslissingen"}</h2>}
       <div className={`tc-decisions-grid${items.length === 2 ? " tc-decisions-grid-pair" : ""}`}>
         {items.map(({ title, body }) => (
           <article key={title}>

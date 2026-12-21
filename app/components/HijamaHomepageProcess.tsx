@@ -53,13 +53,10 @@ export function HijamaHomepageProcess({ locale }: { locale: Locale }) {
   const openLabel = en ? "Open full image" : "Bekijk volledig beeld";
 
   return (
-    <section className="tc-hijama-process" id="hijama-homepage-process" aria-labelledby="hijama-homepage-process-title">
-      <header>
-        <h2 id="hijama-homepage-process-title">{en ? "From three homepage sketches to one wireframe" : "Van drie homepageschetsen naar één wireframe"}</h2>
-        <p>{en
-          ? "I shared three homepage directions with Nora. In the next Figma handoff, I explain that I combined the sections she found interesting into one wireframe. That version puts treatments, prices, reviews, booking and questions in one page flow."
-          : "Ik legde Nora drie richtingen voor de homepage voor. In de volgende Figma-presentatie beschrijf ik hoe ik de secties die haar aanspraken samenbracht in één wireframe. Daarin volgen behandelingen, tarieven, ervaringen, een afspraak en vragen elkaar op één pagina."}</p>
-      </header>
+    <div className="tc-hijama-process">
+      <p>{en
+        ? "I shared three directions with Nora and combined the sections she responded to in one wireframe. In that version, treatments, pricing, reviews, booking and questions follow one another on the same page."
+        : "Ik legde Nora drie richtingen voor en bracht de secties die haar aanspraken samen in één wireframe. Daarin volgen behandelingen, tarieven, ervaringen, een afspraak en vragen elkaar op één pagina."}</p>
 
       <div className="tc-hijama-process-sketches">
         {sketches.map(({ src, width, height, title, description }) => (
@@ -75,6 +72,7 @@ export function HijamaHomepageProcess({ locale }: { locale: Locale }) {
         ))}
       </div>
 
+      <p className="tc-story-hand-note">{en ? "Three directions came together here" : "Hier kwamen de drie richtingen samen"}</p>
       <div className="tc-hijama-process-comparison">
         {comparison.map(({ src, width, height, title, description }) => (
           <figure key={src}>
@@ -89,9 +87,6 @@ export function HijamaHomepageProcess({ locale }: { locale: Locale }) {
         ))}
       </div>
 
-      <p className="tc-hijama-process-note">{en
-        ? "These are differences between the wireframe and the live site. The Figma handoff links Nora’s feedback to the decision to combine the sketches."
-        : "Dit zijn verschillen tussen het wireframe en de live site. De Figma-toelichting koppelt Nora’s feedback aan het samenvoegen van de schetsen."}</p>
-    </section>
+    </div>
   );
 }

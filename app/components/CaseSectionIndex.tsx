@@ -54,7 +54,9 @@ const abonneerNiets = () => () => {};
 const opDeClient = () => true;
 const opDeServer = () => false;
 
-const secties = [
+export type CaseSection = { id: string; nl: string; en: string };
+
+const standaardSecties = [
   { id: "case-overview", nl: "Overzicht", en: "Overview" },
   { id: "case-context", nl: "Context", en: "Context" },
   { id: "case-process", nl: "Proces", en: "Process" },
@@ -62,7 +64,9 @@ const secties = [
   { id: "case-outcome", nl: "Bijdrage", en: "Contribution" },
 ] as const;
 
-export function CaseSectionIndex({ locale }: { locale: Locale }) {
+export function CaseSectionIndex({ locale, sections }: { locale: Locale; sections?: readonly CaseSection[] }) {
+  const secties = sections ?? standaardSecties;
+  const leeslijn = sections ? 0.26 : 0.5;
   const en = locale === "en";
   const [open, setOpen] = useState(false);
   const gehydrateerd = useSyncExternalStore(abonneerNiets, opDeClient, opDeServer);
@@ -106,13 +110,14 @@ export function CaseSectionIndex({ locale }: { locale: Locale }) {
       frame = 0;
       const grenzen = secties.map((sectie) => {
         const el = document.getElementById(sectie.id);
-        return el ? el.getBoundingClientRect().top + window.scrollY : null;
+        const kop = sections ? el?.querySelector("header") ?? el : el;
+        return kop ? kop.getBoundingClientRect().top + window.scrollY : null;
       });
       if (grenzen[0] === null) return;
 
       /* Gerekend in scrollposities en niet in documentposities. Een hoofdstuk
-         begint als zijn kop het midden van het scherm passeert - dat is waar
-         je leest - maar die drempel wordt afgekapt op de laatste scrollpositie
+         begint als zijn kop de leeslijn passeert. Die drempel wordt
+         afgekapt op de laatste scrollpositie
          die er bestaat.
 
          Zonder dat afkappen haalde het laatste segment de 100% nooit: onderaan
@@ -121,18 +126,12 @@ export function CaseSectionIndex({ locale }: { locale: Locale }) {
          beneden was. Dat is precies zo verwarrend als het klinkt. */
       const laatste = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const aanzet = grenzen.map((top) =>
-        top === null ? null : Math.min(laatste, Math.max(0, top - window.innerHeight / 2)),
+        top === null ? null : Math.min(laatste, Math.max(0, top - window.innerHeight * leeslijn)),
       );
       let hier = 0;
 
-      secties.forEach((sectie, index) => {
-        const start = aanzet[index];
-        if (start === null) return;
-        const volgende = aanzet.slice(index + 1).find((g) => g !== null) ?? laatste;
-        const lengte = Math.max(1, volgende - start);
-        const deel = Math.min(1, Math.max(0, (window.scrollY - start) / lengte));
-        if (deel > 0 && deel < 1) hier = index;
-        else if (deel >= 1) hier = Math.min(secties.length - 1, index + 1);
+      aanzet.forEach((start, index) => {
+        if (start !== null && window.scrollY >= start) hier = index;
       });
 
       /* De rand van de pil toont de voortgang door de hele case, niet door het
@@ -172,7 +171,7 @@ export function CaseSectionIndex({ locale }: { locale: Locale }) {
       window.removeEventListener("resize", bijScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [secties, sections, leeslijn]);
 
   /* De kleuren van de case staan op <main class="tc-page tc-page-...">, maar de
      pil hangt in een portaal aan document.body en valt daar dus buiten. Ze
@@ -336,12 +335,17 @@ export function CaseSectionIndex({ locale }: { locale: Locale }) {
       const sectie = document.getElementById(naar);
       if (!sectie) return;
       const stil = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (sections) {
+        sectie.scrollIntoView({ block: "start", behavior: stil ? "instant" : "smooth" });
+        return;
+      }
+
       window.scrollTo({
         top: sectie.getBoundingClientRect().top + window.scrollY,
         behavior: stil ? "auto" : "smooth",
       });
     };
-  }, [open]);
+  }, [open, sections]);
 
   const ga = (id: string) => (event: { preventDefault: () => void }) => {
     event.preventDefault();
