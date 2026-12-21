@@ -20,6 +20,7 @@ const tareeqiStyleGuide: CaseStyleGuideData = {
   displayFont: "Canela Text",
   displayUse: "Headlines / verhalen",
   interfaceFont: "Inter + Work Sans",
+  interfaceSpecimen: { fonts: [{ family: "Inter", weight: 500 }, { family: "Work Sans", weight: 500 }] },
   interfaceUse: "Interface / navigatie",
   variant: "tareeqi",
   colors: [

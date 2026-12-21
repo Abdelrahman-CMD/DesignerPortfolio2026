@@ -1,16 +1,37 @@
 import Image from "next/image";
 
+type Specimen =
+  | { fonts: readonly { family: string; weight: number }[] }
+  | { src: string; width: number; height: number };
+
 export type CaseStyleGuideData = {
   project: string;
   logo?: string;
   logoAlt?: string;
   displayFont: string;
   displayUse: string;
+  displaySpecimen?: Specimen;
   interfaceFont: string;
   interfaceUse: string;
+  interfaceSpecimen?: Specimen;
   colors: { name: string; value: string; ink: string; use?: string }[];
   variant: "tareeqi" | "guidance" | "ayn" | "bayn" | "hijama" | "mirqa" | "atotz" | "oppas";
 };
+
+function TypeSpecimen({ specimen }: { specimen: Specimen }) {
+  if ("src" in specimen) {
+    return <Image className="tc-style-specimen-image" src={specimen.src} alt="" width={specimen.width}
+      height={specimen.height} sizes="(max-width: 720px) 25vw, 15vw" />;
+  }
+
+  return (
+    <div className="tc-style-specimen-glyphs" data-paired={specimen.fonts.length > 1 ? "" : undefined} aria-hidden="true">
+      {specimen.fonts.map(({ family, weight }) => (
+        <strong key={family} title={family} style={{ fontFamily: `"${family}"`, fontWeight: weight }}>Aa</strong>
+      ))}
+    </div>
+  );
+}
 
 export function CaseStyleGuide({ data, locale }: { data: CaseStyleGuideData; locale?: "nl" | "en" }) {
   const full = locale !== undefined;
@@ -27,14 +48,15 @@ export function CaseStyleGuide({ data, locale }: { data: CaseStyleGuideData; loc
       </header>
 
       <div className="tc-style-type" aria-label={`${data.project} · ${typeLabel}`}>
-        <article>
-          <strong aria-hidden="true">Aa</strong>
-          <div><b>{data.displayFont}</b><span>{data.displayUse}</span></div>
-        </article>
-        <article>
-          <strong aria-hidden="true">{data.variant === "mirqa" && full ? "20:03" : "Aa"}</strong>
-          <div><b>{data.interfaceFont}</b><span>{data.interfaceUse}</span></div>
-        </article>
+        {[
+          { name: data.displayFont, use: data.displayUse, specimen: data.displaySpecimen },
+          { name: data.interfaceFont, use: data.interfaceUse, specimen: data.interfaceSpecimen },
+        ].map(({ name, use, specimen }) => (
+          <article key={name} className={full && !specimen ? "tc-style-type-text-only" : undefined}>
+            {full ? (specimen && <TypeSpecimen specimen={specimen} />) : <strong aria-hidden="true">Aa</strong>}
+            <div><b>{name}</b><span>{use}</span></div>
+          </article>
+        ))}
       </div>
 
       <div className="tc-style-colors" aria-label={`${data.project} · ${paletteLabel}`}>

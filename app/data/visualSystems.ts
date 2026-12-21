@@ -17,8 +17,10 @@ export function projectVisualSystem(variant: "atotz" | "oppas" | "hijama" | "mir
       return {
         variant, project: "AtotZ Detachering",
         displayFont: "Poppins",
+        displaySpecimen: { fonts: [{ family: "Poppins", weight: 700 }] },
         displayUse: en ? "A heavy weight gives the short homepage heading a firm rhythm." : "Een zwaar gewicht geeft de korte hoofdkop ritme en nadruk.",
         interfaceFont: "Baron Neue Black",
+        interfaceSpecimen: { src: "/projects/live/atotz/wordmark-detail.jpg", width: 320, height: 86 },
         interfaceUse: en ? "Distinctive capitals mark the wordmark." : "De uitgesproken kapitalen geven het woordmerk zijn vorm.",
         colors: palette(locale, [
           ["#1C2A3A", "#FFFFFF", ["Nachtblauw", "Sectorknoppen en zakelijke basis"], ["Navy", "Sector buttons and brand base"]],
@@ -31,8 +33,10 @@ export function projectVisualSystem(variant: "atotz" | "oppas" | "hijama" | "mir
       return {
         variant, project: "Oppas by Chaima",
         displayFont: "Fraunces",
+        displaySpecimen: { fonts: [{ family: "Fraunces", weight: 500 }] },
         displayUse: en ? "Serif headings use italics to pick out words such as ‘calm’." : "Verhalende koppen met cursief op woorden als ‘Rustige’.",
         interfaceFont: "Manrope",
+        interfaceSpecimen: { fonts: [{ family: "Manrope", weight: 500 }] },
         interfaceUse: en ? "Prices, navigation and availability keep a consistent voice." : "Een vaste stijl voor tarieven, navigatie en beschikbaarheid.",
         colors: palette(locale, [
           ["#FBF6EA", "#342D27", ["Warm papier", "Achtergrond voor de huiselijke illustraties"], ["Warm paper", "Background for illustrations of home life"]],
@@ -45,8 +49,10 @@ export function projectVisualSystem(variant: "atotz" | "oppas" | "hijama" | "mir
       return {
         variant, project: "Hijama ’N Cups", logo: "/projects/hijama-2026/logo.webp",
         displayFont: "Chillax",
+        displaySpecimen: { fonts: [{ family: "Chillax", weight: 600 }] },
         displayUse: en ? "Rounded letters distinguish treatment names and section headings." : "Ronde lettervormen geven behandelnamen en sectiekoppen een eigen karakter.",
         interfaceFont: "Montserrat",
+        interfaceSpecimen: { fonts: [{ family: "Montserrat", weight: 600 }] },
         interfaceUse: en ? "A second sans-serif used in supporting text on the site." : "Een tweede schreefloze letter voor ondersteunende tekst op de site.",
         colors: palette(locale, [
           ["#DAE5DD", "#183320", ["Saliegroen", "Groepeert de behandelingen"], ["Sage", "Groups the treatments"]],
@@ -59,8 +65,10 @@ export function projectVisualSystem(variant: "atotz" | "oppas" | "hijama" | "mir
       return {
         variant, project: "MIRQA", logo: "/projects/mirqa/app-icon.png",
         displayFont: en ? "Serif headings" : "Koppen met schreef",
+        displaySpecimen: { src: `/projects/mirqa/type/${locale}-heading.jpg`, width: en ? 544 : 300, height: en ? 84 : 46 },
         displayUse: en ? "Give the departure message and reading sections an editorial tone." : "Geven de vertrekboodschap en leesteksten een redactionele toon.",
         interfaceFont: en ? "Departure figures" : "Cijfers voor vertrektijd",
+        interfaceSpecimen: { src: `/projects/mirqa/type/${locale}-time.jpg`, width: en ? 544 : 300, height: en ? 130 : 72 },
         interfaceUse: en ? "Large digits lead on Home. Smaller, evenly spaced figures support comparison in Plan." : "Grote cijfers leiden op Home. Kleinere, gelijkmatig gespatieerde cijfers helpen vergelijken in Plan.",
         colors: palette(locale, [
           ["#FCF9F3", "#28231D", ["Warm ivoor", "Rustige achtergrond voor schermen"], ["Warm ivory", "Quiet background for screens"]],
