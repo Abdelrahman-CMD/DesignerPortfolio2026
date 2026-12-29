@@ -251,7 +251,15 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   assert.equal(baynResponse.status, 200);
   for (const locale of ["nl", "en"]) {
     for (const slug of ["guidance-travel", "ayn-al-hikmah", "bayn-signal"]) {
-      assert.equal((await render(`/${locale}/cases/${slug}`)).status, 200);
+      const response = await render(`/${locale}/cases/${slug}`);
+      assert.equal(response.status, 200);
+      const html = await response.text();
+      assert.equal((html.match(/class="tc-story-chapter-heading"/g) ?? []).length, 5);
+      assert.match(html, /id="case-decisions"/);
+      assert.match(html, /class="tc-story-brief-notes"/);
+      assert.match(html, /tc-style-board-full/);
+      assert.doesNotMatch(html, /tc-deep-dive|tc-case-style-details/);
+      assert.ok(html.indexOf('id="case-decisions"') < html.indexOf('id="case-process"'));
     }
   }
 
@@ -311,10 +319,10 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   assert.doesNotMatch(tareeqiSource, /from "next\/link"/);
   assert.doesNotMatch(guidanceSource, /from "next\/link"/);
   assert.match(guidanceSource, /guidance-2026\/landing-desktop\.webp/);
-  assert.match(guidanceSource, /styleGuide: true/);
-  assert.match(aynSource, /styleGuide: true/);
+  assert.match(guidanceSource, /ConceptCaseExperience/);
+  assert.match(aynSource, /ConceptCaseExperience/);
   assert.match(baynSource, /bayn-2026\/landing-mobile\.webp/);
-  assert.match(baynSource, /styleGuide: true/);
+  assert.match(baynSource, /ConceptCaseExperience/);
   assert.match(hijamaHtml, /hijama-2026%2Fprocess%2Fhome-wireframe\.jpg/);
   assert.match(hijamaHtml, /hijama-2026%2Fhome-tablet\.webp/);
   assert.match(tareeqiSource, /<CaseStyleGuide data={localizedStyleGuide}/);
