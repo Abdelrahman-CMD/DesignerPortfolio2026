@@ -1,13 +1,17 @@
-const portfolioCases = [
+const portfolioCases: readonly {
+  slug: string;
+  name: string;
+  placement: "featured" | "accordion" | "hidden";
+}[] = [
   { slug: "atotz-detachering", name: "AtotZ Detachering", placement: "featured" },
   { slug: "oppas-by-chaima", name: "Oppas by Chaima", placement: "featured" },
   { slug: "hijaman-cups", name: "Hijama ’N Cups", placement: "featured" },
   { slug: "tareeqi", name: "Tareeqi", placement: "accordion" },
   { slug: "mirqa", name: "MIRQA", placement: "accordion" },
-  { slug: "bayn-signal", name: "Bayn Signal", placement: "hidden" },
-  { slug: "ayn-al-hikmah", name: "Ayn Al-Hikmah", placement: "hidden" },
-  { slug: "guidance-travel", name: "Guidance Travel", placement: "hidden" },
-] as const;
+  { slug: "bayn-signal", name: "Bayn Signal", placement: "accordion" },
+  { slug: "ayn-al-hikmah", name: "Ayn Al-Hikmah", placement: "accordion" },
+  { slug: "guidance-travel", name: "Guidance Travel", placement: "accordion" },
+];
 
 export const visibleCases = portfolioCases.filter((project) => project.placement !== "hidden");
 

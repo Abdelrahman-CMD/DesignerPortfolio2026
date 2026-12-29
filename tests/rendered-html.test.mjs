@@ -63,7 +63,7 @@ test("server-renders the complete portfolio homepage", async () => {
   assert.match(html, /mailto:studio@abdelrahman\.nl/);
   assert.match(html, /https:\/\/wa\.me\/31621572124/);
   assert.doesNotMatch(html, /instagram/i);
-  assert.equal((html.match(/class="link-icon"/g) ?? []).length, 14);
+  assert.equal((html.match(/class="link-icon"/g) ?? []).length, 17);
   assert.equal((html.match(/href="\/nl\/cv"/g) ?? []).length, 2);
   assert.match(html, /class="mind-title-handwrite"/);
   assert.match(html, /class="story-route-runner" data-label="Studio"/);
@@ -74,7 +74,7 @@ test("server-renders the complete portfolio homepage", async () => {
   assert.match(html, /class="method-horizontal"/);
   assert.doesNotMatch(html, /class="method-grid"/);
   assert.equal((html.match(/class="project-entry /g) ?? []).length, 3);
-  assert.equal((html.match(/class="more-work-row(?: is-active)?"/g) ?? []).length, 2);
+  assert.equal((html.match(/class="more-work-row(?: is-active)?"/g) ?? []).length, 5);
   assert.match(html, /class="project-grid"/);
   assert.deepEqual(
     [...html.matchAll(/class="(?:project-card-link|more-work-link)" href="([^"]+)"/g)].map((match) => match[1]),
@@ -84,6 +84,9 @@ test("server-renders the complete portfolio homepage", async () => {
       "/nl/cases/hijaman-cups",
       "/nl/cases/tareeqi",
       "/nl/cases/mirqa",
+      "/nl/cases/bayn-signal",
+      "/nl/cases/ayn-al-hikmah",
+      "/nl/cases/guidance-travel",
     ],
   );
   assert.deepEqual(
@@ -92,7 +95,7 @@ test("server-renders the complete portfolio homepage", async () => {
   );
   assert.equal((html.match(/class="project-parallax-media"/g) ?? []).length, 3);
   assert.match(html, /Meer projecten/);
-  assert.match(html, /02<\/strong> (?:<!-- -->)?Conceptprojecten/);
+  assert.match(html, /05<\/strong> (?:<!-- -->)?Conceptprojecten/);
   assert.match(html, /03<\/strong> (?:<!-- -->)?Klantprojecten/);
   assert.match(html, /class="case-cursor"/);
   assert.match(html, /Geselecteerd werk/);
@@ -244,11 +247,11 @@ test("uses bounded raster assets on the homepage and case pages", async () => {
   assert.equal((tareeqiHtml.match(/class="is-(?:high|mid|low)"/g) ?? []).length, 5);
   assert.match(tareeqiHtml, /id="tareeqi-flow-title"/);
 
-  assert.equal(aynResponse.status, 404);
-  assert.equal(baynResponse.status, 404);
+  assert.equal(aynResponse.status, 200);
+  assert.equal(baynResponse.status, 200);
   for (const locale of ["nl", "en"]) {
     for (const slug of ["guidance-travel", "ayn-al-hikmah", "bayn-signal"]) {
-      assert.equal((await render(`/${locale}/cases/${slug}`)).status, 404);
+      assert.equal((await render(`/${locale}/cases/${slug}`)).status, 200);
     }
   }
 
@@ -542,8 +545,8 @@ test("keeps the work connected to the person in structured data", async () => {
   assert.doesNotMatch(JSON.stringify(person), /Senior/);
 
   const list = graph.find((node) => node["@type"] === "ItemList");
-  assert.equal(list.numberOfItems, 5);
-  assert.equal(list.itemListElement.length, 5);
+  assert.equal(list.numberOfItems, 8);
+  assert.equal(list.itemListElement.length, 8);
   assert.equal(list.itemListElement[0].position, 1);
   assert.match(list.itemListElement[0].url, /\/nl\/cases\/atotz-detachering$/);
 });
